@@ -19,6 +19,8 @@ from . import config
 ENDPOINT = "https://open.neis.go.kr/hub/acaInsTiInfo"
 PAGE_SIZE = 1000
 TIMEOUT = 20
+RETRIES = 4
+RETRY_BASE_DELAY = 3.0
 
 # NEIS 응답 필드 → 내부 필드. 응답에 없는 키는 조용히 무시한다.
 FIELD_MAP = {
@@ -61,9 +63,25 @@ def _request(page: int, atpt_code: str, admst_zone: str | None) -> dict:
     }
     if admst_zone:
         params["ADMST_ZONE_NM"] = admst_zone
-    resp = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    # NEIS 는 가끔 읽기 시간 초과·5xx 를 낸다. 한 번의 일시 장애로 야간 수집
+    # 전체가 죽지 않도록 지수 백오프로 재시도한다. 4xx 는 재시도하지 않는다.
+    last: Exception | None = None
+    for attempt in range(RETRIES):
+        try:
+            resp = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
+            if resp.status_code >= 500:
+                raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
+            resp.raise_for_status()
+            return resp.json()
+        except (requests.Timeout, requests.ConnectionError) as e:
+            last = e
+        except requests.HTTPError as e:
+            if e.response is None or e.response.status_code < 500:
+                raise
+            last = e
+        if attempt < RETRIES - 1:
+            time.sleep(RETRY_BASE_DELAY * (2 ** attempt))
+    raise NeisError(f"NEIS 요청 {RETRIES}회 실패: {last}") from last
 
 
 def _rows(payload: dict) -> tuple[list[dict], int]:
