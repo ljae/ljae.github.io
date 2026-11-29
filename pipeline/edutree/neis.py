@@ -61,9 +61,23 @@ def _request(page: int, atpt_code: str, admst_zone: str | None) -> dict:
     }
     if admst_zone:
         params["ADMST_ZONE_NM"] = admst_zone
-    resp = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    # NEIS 는 가끔 읽기 시간 초과·5xx 를 낸다. 한 번의 시간 초과로 야간 수집 전체가
+    # 죽으면 그날 랭킹이 갱신되지 않는다(2026-11-28). 짧게 물러서며 다시 시도한다.
+    last: Exception | None = None
+    for attempt in range(5):
+        try:
+            resp = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
+            if resp.status_code >= 500 or resp.status_code == 429:
+                raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
+            resp.raise_for_status()
+            return resp.json()
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError, ValueError) as exc:
+            if isinstance(exc, requests.HTTPError) and exc.response is not None \
+                    and exc.response.status_code < 500 and exc.response.status_code != 429:
+                raise
+            last = exc
+            time.sleep(min(60, 5 * 2 ** attempt))
+    raise NeisError(f"NEIS 요청이 5번 연속 실패했습니다: {last}")
 
 
 def _rows(payload: dict) -> tuple[list[dict], int]:
