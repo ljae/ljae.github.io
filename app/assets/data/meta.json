@@ -1,49 +1,49 @@
 {
   "mode": "live",
-  "generatedAt": "2026-11-27T23:23:18.762240+00:00",
-  "evaluatedCount": 2785,
-  "registryCount": 5375,
-  "mentionCount": 122044,
+  "generatedAt": "2026-11-29T07:14:44.092936+00:00",
+  "evaluatedCount": 2924,
+  "registryCount": 5382,
+  "mentionCount": 125430,
   "naverBudget": 400,
   "scoringVersion": "2026-09-19.5",
   "rankingQuality": {
     "version": "2026-09-19.5",
-    "mentions": 122044,
-    "validMentions": 32719,
-    "datedMentions": 19110,
-    "datedShare": 0.5841,
-    "excludedMentions": 89325,
+    "mentions": 125430,
+    "validMentions": 33106,
+    "datedMentions": 19308,
+    "datedShare": 0.5832,
+    "excludedMentions": 92324,
     "exclusionReasons": {
-      "author_burst": 2594,
-      "directory_information": 1311,
+      "author_burst": 2792,
+      "directory_information": 1295,
       "marketplace": 46,
-      "near_duplicate": 1924,
-      "news": 4881,
-      "promotional": 2250,
-      "question_answer": 6756,
-      "question_only": 1938,
-      "self_promotion": 1869,
-      "sponsored": 85,
-      "web_information": 65671
+      "near_duplicate": 2079,
+      "news": 4906,
+      "promotional": 2331,
+      "question_answer": 6950,
+      "question_only": 1972,
+      "self_promotion": 1913,
+      "sponsored": 86,
+      "web_information": 67954
     },
     "sources": {
-      "daum_blog": 8252,
+      "daum_blog": 8208,
       "daum_cafe": 1423,
-      "naver_blog": 9452,
-      "naver_cafe": 13592
+      "naver_blog": 9678,
+      "naver_cafe": 13797
     },
     "cohorts": {
       "banpo:arts": {
-        "evaluated": 202,
-        "withEvidence": 166,
+        "evaluated": 210,
+        "withEvidence": 171,
         "ranked": 30,
         "incomplete": 0
       },
       "banpo:english": {
-        "evaluated": 165,
-        "withEvidence": 133,
+        "evaluated": 170,
+        "withEvidence": 134,
         "ranked": 34,
-        "incomplete": 118
+        "incomplete": 123
       },
       "banpo:etc": {
         "evaluated": 52,
@@ -52,70 +52,70 @@
         "incomplete": 0
       },
       "banpo:korean": {
-        "evaluated": 56,
-        "withEvidence": 41,
+        "evaluated": 59,
+        "withEvidence": 42,
         "ranked": 3,
-        "incomplete": 52
+        "incomplete": 55
       },
       "banpo:math": {
-        "evaluated": 139,
-        "withEvidence": 109,
+        "evaluated": 147,
+        "withEvidence": 115,
         "ranked": 20,
-        "incomplete": 114
+        "incomplete": 122
       },
       "banpo:science": {
-        "evaluated": 31,
-        "withEvidence": 24,
+        "evaluated": 33,
+        "withEvidence": 25,
         "ranked": 2,
-        "incomplete": 29
+        "incomplete": 31
       },
       "daechi:arts": {
-        "evaluated": 147,
-        "withEvidence": 109,
-        "ranked": 16,
+        "evaluated": 151,
+        "withEvidence": 113,
+        "ranked": 17,
         "incomplete": 0
       },
       "daechi:english": {
-        "evaluated": 161,
-        "withEvidence": 120,
+        "evaluated": 168,
+        "withEvidence": 121,
         "ranked": 54,
-        "incomplete": 95
+        "incomplete": 102
       },
       "daechi:etc": {
-        "evaluated": 45,
-        "withEvidence": 33,
-        "ranked": 9,
+        "evaluated": 46,
+        "withEvidence": 34,
+        "ranked": 8,
         "incomplete": 0
       },
       "daechi:korean": {
-        "evaluated": 70,
-        "withEvidence": 58,
-        "ranked": 11,
-        "incomplete": 58
+        "evaluated": 71,
+        "withEvidence": 59,
+        "ranked": 13,
+        "incomplete": 57
       },
       "daechi:math": {
-        "evaluated": 188,
-        "withEvidence": 163,
-        "ranked": 58,
-        "incomplete": 118
+        "evaluated": 196,
+        "withEvidence": 167,
+        "ranked": 59,
+        "incomplete": 125
       },
       "daechi:science": {
-        "evaluated": 30,
-        "withEvidence": 21,
+        "evaluated": 31,
+        "withEvidence": 22,
         "ranked": 5,
-        "incomplete": 23
+        "incomplete": 24
       },
       "jamsil:arts": {
-        "evaluated": 157,
-        "withEvidence": 109,
+        "evaluated": 166,
+        "withEvidence": 113,
         "ranked": 28,
         "incomplete": 0
       },
       "jamsil:english": {
-        "evaluated": 104,
+        "evaluated": 109,
         "withEvidence": 70,
         "ranked": 17,
-        "incomplete": 80
+        "incomplete": 85
       },
       "jamsil:etc": {
         "evaluated": 23,
@@ -124,16 +124,16 @@
         "incomplete": 0
       },
       "jamsil:korean": {
-        "evaluated": 60,
+        "evaluated": 63,
         "withEvidence": 39,
         "ranked": 5,
-        "incomplete": 53
+        "incomplete": 56
       },
       "jamsil:math": {
-        "evaluated": 119,
-        "withEvidence": 83,
+        "evaluated": 127,
+        "withEvidence": 85,
         "ranked": 11,
-        "incomplete": 98
+        "incomplete": 105
       },
       "jamsil:science": {
         "evaluated": 11,
@@ -142,16 +142,16 @@
         "incomplete": 9
       },
       "mokdong:arts": {
-        "evaluated": 220,
-        "withEvidence": 116,
+        "evaluated": 228,
+        "withEvidence": 118,
         "ranked": 26,
         "incomplete": 0
       },
       "mokdong:english": {
-        "evaluated": 144,
-        "withEvidence": 98,
-        "ranked": 26,
-        "incomplete": 108
+        "evaluated": 151,
+        "withEvidence": 99,
+        "ranked": 27,
+        "incomplete": 114
       },
       "mokdong:etc": {
         "evaluated": 39,
@@ -160,114 +160,123 @@
         "incomplete": 0
       },
       "mokdong:korean": {
-        "evaluated": 87,
-        "withEvidence": 50,
-        "ranked": 16,
-        "incomplete": 70
+        "evaluated": 89,
+        "withEvidence": 49,
+        "ranked": 15,
+        "incomplete": 73
       },
       "mokdong:math": {
-        "evaluated": 168,
-        "withEvidence": 114,
+        "evaluated": 178,
+        "withEvidence": 118,
         "ranked": 31,
-        "incomplete": 133
+        "incomplete": 142
       },
       "mokdong:science": {
-        "evaluated": 44,
-        "withEvidence": 23,
+        "evaluated": 47,
+        "withEvidence": 25,
         "ranked": 4,
-        "incomplete": 39
+        "incomplete": 41
       }
     },
     "identityGates": {
-      "irrelevant": 744803,
-      "elsewhere": 4153,
-      "other_region": 9016,
+      "irrelevant": 800008,
+      "elsewhere": 4235,
+      "other_region": 9971,
       "shared": 0,
-      "sibling": 2582,
-      "rehomed": 958,
-      "foreign_dong": 1127,
-      "brand_unknown": 2815,
+      "sibling": 2593,
+      "rehomed": 963,
+      "foreign_dong": 1314,
+      "brand_unknown": 3095,
       "branches": 534,
-      "local_unknown": 14931,
-      "brand_home": 293
+      "local_unknown": 13758,
+      "brand_home": 294
     },
     "filterVersion": "2026-09-19.5",
     "sourceHealth": {
       "naver_cafe": {
-        "requests": 2083,
-        "results": 39322,
+        "requests": 2049,
+        "results": 30109,
         "errors": 0,
         "status": "available",
-        "checkedAt": "2026-11-27T22:46:31.408242+00:00"
+        "checkedAt": "2026-11-29T06:49:36.348982+00:00"
       },
       "naver_blog": {
-        "requests": 1441,
-        "results": 124148,
+        "requests": 1295,
+        "results": 115820,
         "errors": 0,
         "status": "available",
-        "checkedAt": "2026-11-27T22:46:35.838102+00:00"
+        "checkedAt": "2026-11-29T06:49:40.433714+00:00"
       },
       "naver_kin": {
-        "requests": 1587,
-        "results": 16185,
+        "requests": 1492,
+        "results": 9381,
         "errors": 0,
         "status": "available",
-        "checkedAt": "2026-11-27T22:46:40.571073+00:00"
+        "checkedAt": "2026-11-29T06:49:46.135329+00:00"
       },
       "naver_web": {
-        "requests": 443,
-        "results": 39074,
+        "requests": 423,
+        "results": 39413,
         "errors": 0,
         "status": "available",
-        "checkedAt": "2026-11-27T22:46:41.833522+00:00"
+        "checkedAt": "2026-11-29T06:49:47.345065+00:00"
       },
       "naver_news": {
-        "requests": 500,
-        "results": 4923,
+        "requests": 547,
+        "results": 4504,
         "errors": 0,
         "status": "available",
-        "checkedAt": "2026-11-27T22:46:43.958276+00:00"
+        "checkedAt": "2026-11-29T06:49:49.115237+00:00"
       },
       "daum_cafe": {
-        "requests": 1312,
-        "results": 13391,
-        "errors": 0,
-        "status": "available",
-        "checkedAt": "2026-11-27T22:57:17.932487+00:00"
+        "requests": 6,
+        "results": 0,
+        "errors": 6,
+        "failures": {
+          "network_error": 6
+        },
+        "status": "network_error",
+        "checkedAt": "2026-11-29T06:51:53.293869+00:00"
       },
       "daum_blog": {
-        "requests": 1312,
-        "results": 36109,
-        "errors": 0,
-        "status": "available",
-        "checkedAt": "2026-11-27T22:57:19.736553+00:00"
+        "requests": 6,
+        "results": 0,
+        "errors": 6,
+        "failures": {
+          "network_error": 6
+        },
+        "status": "network_error",
+        "checkedAt": "2026-11-29T06:52:08.312840+00:00"
       },
       "daum_web": {
-        "requests": 400,
-        "results": 13034,
-        "errors": 0,
-        "status": "available",
-        "checkedAt": "2026-11-27T22:57:20.244518+00:00"
+        "requests": 7,
+        "results": 0,
+        "errors": 7,
+        "failures": {
+          "network_error": 7
+        },
+        "status": "network_error",
+        "checkedAt": "2026-11-29T06:52:38.992069+00:00"
       }
     }
   },
   "gradeTargetAudit": {
     "version": "2026-09-20.3",
-    "auditedAt": "2026-11-27",
-    "total": 5375,
+    "auditedAt": "2026-11-29",
+    "total": 5382,
     "statuses": {
-      "registered_courses": 911,
-      "unknown": 4074,
+      "registered_courses": 913,
+      "unknown": 4075,
       "curated_stages": 57,
-      "review_mentions": 286,
-      "directory_guidance": 12,
+      "review_mentions": 291,
+      "directory_guidance": 11,
       "official_guidance": 35
     },
     "bandBasisCounts": {
-      "registered": 2251,
-      "curated": 147,
-      "reviews": 454,
-      "directory": 33,
+      "registered": 2254,
+      "curated": 148,
+      "reviews": 463,
+      "directory": 31,
       "official": 80
     }
   },
@@ -275,52 +284,52 @@
     "valid": true,
     "errors": [],
     "warnings": [],
-    "total": 5375,
-    "withAnyGrade": 1301,
+    "total": 5382,
+    "withAnyGrade": 1307,
     "subjects": {
-      "english": 1096,
+      "english": 1098,
+      "general": 1095,
       "etc": 181,
-      "math": 1213,
-      "arts": 1254,
-      "general": 1093,
-      "korean": 555,
-      "science": 183
+      "math": 1216,
+      "arts": 1255,
+      "korean": 553,
+      "science": 185
     },
     "bands": {
       "arts:elem_high": 93,
       "arts:elem_low": 105,
       "arts:high": 41,
       "arts:middle": 53,
-      "english:elem_high": 182,
+      "english:elem_high": 183,
       "english:elem_low": 199,
-      "english:high": 217,
-      "english:middle": 231,
+      "english:high": 216,
+      "english:middle": 232,
       "etc:elem_high": 7,
       "etc:elem_low": 12,
       "etc:high": 9,
       "etc:middle": 7,
-      "general:elem_high": 21,
-      "general:elem_low": 22,
-      "general:high": 44,
+      "general:elem_high": 20,
+      "general:elem_low": 21,
+      "general:high": 43,
       "general:middle": 24,
       "korean:elem_high": 93,
       "korean:elem_low": 92,
-      "korean:high": 106,
-      "korean:middle": 97,
-      "math:elem_high": 246,
+      "korean:high": 109,
+      "korean:middle": 98,
+      "math:elem_high": 247,
       "math:elem_low": 245,
-      "math:high": 339,
-      "math:middle": 319,
+      "math:high": 340,
+      "math:middle": 323,
       "science:elem_high": 19,
       "science:elem_low": 19,
-      "science:high": 59,
-      "science:middle": 64
+      "science:high": 60,
+      "science:middle": 66
     },
     "bandBasisCounts": {
-      "registered": 2251,
-      "curated": 147,
-      "reviews": 454,
-      "directory": 33,
+      "registered": 2254,
+      "curated": 148,
+      "reviews": 463,
+      "directory": 31,
       "official": 80
     },
     "rankedWithoutGrade": {}
@@ -338,34 +347,34 @@
   "minSampleForRank": 10,
   "reputationPriorCount": 12,
   "recencyHalflifeDays": 180,
-  "datedShare": 0.951,
-  "realDatedShare": 0.403,
+  "datedShare": 0.953,
+  "realDatedShare": 0.397,
   "sources": {
     "official": "NEIS 학원교습소정보 (open.neis.go.kr)",
     "community": "네이버 검색 API"
   },
   "evidenceQuality": {
-    "academies": 2785,
-    "withEvidence": 1965,
-    "rows": 7010,
-    "nameInExcerpt": 7009,
-    "inTitle": 4164,
+    "academies": 2924,
+    "withEvidence": 2013,
+    "rows": 7113,
+    "nameInExcerpt": 7112,
+    "inTitle": 4218,
     "spacedName": 0,
     "basis": {
-      "region": 5662,
-      "direct": 1348
+      "region": 5733,
+      "direct": 1380
     }
   },
   "coverage": {
-    "evaluated": 2785,
-    "withMentions": 1959,
-    "ranked": 392
+    "evaluated": 2924,
+    "withMentions": 2007,
+    "ranked": 395
   },
   "evidenceContinuity": {
-    "rawRows": 809263,
-    "evidenceRows": 365182,
-    "checkpointAsset": "evidence-cache-20261127T232553Z-a13cb4fbb3e4.aes",
-    "checkpointSha256": "a13cb4fbb3e48339c7d3f617b46a12d5a6d1d631d5e2dae6cff7c5c72bb66c28",
+    "rawRows": 811975,
+    "evidenceRows": 386625,
+    "checkpointAsset": "evidence-cache-20261129T071651Z-4dcb41f84451.aes",
+    "checkpointSha256": "4dcb41f84451c8bd668530cd7643d47967493a2b358e03f3167dc763ef81e493",
     "verified": true
   }
 }

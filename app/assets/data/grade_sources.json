@@ -783,27 +783,6 @@
   ]
  },
  {
-  "academyId": "3000052956",
-  "name": "대치넥서스수학학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 중1~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/68ede4dedf10845045ea7ebf",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
   "academyId": "3000037112",
   "name": "인비젼영어학원",
   "scope": "학원명·등록번호·주소를 대조한 학년 안내",

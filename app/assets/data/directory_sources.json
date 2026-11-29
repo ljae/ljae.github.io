@@ -152,25 +152,6 @@
   ]
  },
  {
-  "academyId": "3000052956",
-  "name": "대치넥서스수학학원",
-  "scope": "학원 소개 페이지 · 등록명과 주소 대조",
-  "caveat": "학원 측 안내로, 독립적인 수강 후기가 아닙니다. 순위 점수에는 반영하지 않습니다. 현재 운영 여부는 학원에 확인해 주세요. 최근 자동 재확인에 실패해 마지막 검증 자료와 확인일을 유지합니다.",
-  "notes": [
-   {
-    "topic": "운영·일정",
-    "title": "강남엄마 학원 소개",
-    "summary": "대상: 중1~고3; 과목: 수학",
-    "url": "https://www.gangmom.kr/institute/68ede4dedf10845045ea7ebf",
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "parserVersion": 1,
-    "sourceScope": "branch",
-    "subjects": []
-   }
-  ]
- },
- {
   "academyId": "3000050852",
   "name": "메멘토수학학원",
   "scope": "학원 소개 페이지 · 등록명과 주소 대조",
