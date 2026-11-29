@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-11-29T07:14:44.092936+00:00",
+ "generatedAt": "2026-11-29T22:36:58.382864+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -72,6 +72,23 @@
    "dates": [
     "2026-11-30",
     "2026-12-24"
+   ],
+   "bands": []
+  },
+  {
+   "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
+   "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
+   "postedAt": "2026-11-29",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "수리 개강",
+   "source": "blog",
+   "dates": [
+    "2026-11-30",
+    "2026-12-04",
+    "2026-12-05"
    ],
    "bands": []
   },
