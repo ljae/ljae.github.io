@@ -176,9 +176,59 @@ def page(title: str, desc: str, canonical: str, body: str,
 """
 
 
-def search_metadata(a, model, region, treatment_ids):
-    """Small factual snippet pilot; preserve ordinary pages as controls."""
+def ranked_scores(a) -> dict:
+    """Subject scores that carry a published rank (same values the app shows)."""
+    return {k: v for k, v in (a.get('subjectScores') or {}).items()
+            if isinstance(v, dict) and v.get('isRanked') and v.get('rankInRegion')}
+
+
+def evidence_metadata(a, model, region):
+    """Title and snippet from recorded facts only: subject, review count, rank, address.
+
+    Search Console (2026-11-30): impressions came almost only from academy-name
+    searches at position ~9 with a 2.3% click rate, and every page carried the same
+    generic sentence. The snippet now says what this page knows that others do not.
+    """
     name = model['displayName']
+    subjects = [row['label'] for row in model['subjects'] if row['id'] != 'general']
+    subj = '·'.join(subjects)
+    score = a.get('score') or {}
+    sample = score.get('sampleSize') or 0
+    ranked = ranked_scores(a)
+    head = f"{name} | {region} {subj} 학원".rstrip() if subj else f"{name} | {region} 학원"
+    if sample:
+        title = f"{head} · 후기 근거 {sample}건 | 학원실록"
+    else:
+        title = f"{head} 정보 | 학원실록"
+    parts = [f"{region} {name}" + (f"({subj})" if subj else "") + "."]
+    for key, s in sorted(ranked.items(), key=lambda kv: kv[1]['rankInRegion']):
+        label = SUBJECTS.get(key, key)
+        parts.append(f"{region} {label} 후기 순위 {s['rankInRegion']}위/{s.get('regionRankedCount') or '?'}곳"
+                     f"(표본 {s.get('sampleSize', 0)}건).")
+        break
+    else:
+        if sample:
+            parts.append(f"커뮤니티 후기 근거 {sample}건(표본 부족으로 순위 제외).")
+    if model['grades']:
+        parts.append('대상: ' + ', '.join(g['label'] for g in model['grades']) + '.')
+    if model['address']:
+        parts.append(f"주소 {model['address']}.")
+    if model['contact']['phone']:
+        parts.append("전화번호·공식 등록 정보 확인.")
+    else:
+        parts.append("공식 등록 정보 확인.")
+    return title, ' '.join(parts)
+
+
+def search_metadata(a, model, region, treatment_ids, control_ids=frozenset()):
+    """Small factual snippet pilot; pilot controls keep the original wording.
+
+    Pages outside the pilot use evidence_metadata(). The pilot (2026-11-09, review
+    after 28 days) keeps its treatment and control groups unchanged until reviewed.
+    """
+    name = model['displayName']
+    if str(a['id']) not in treatment_ids and str(a['id']) not in control_ids:
+        return evidence_metadata(a, model, region)
     title = f"{name} · {region} 학원 정보 | 학원실록"
     desc = f"{region} {name}의 주소와 공시 등록 정보를 살펴보세요."
     if str(a['id']) in treatment_ids:
@@ -206,6 +256,7 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
     evaluated_ids = {str(a["id"]) for a in academies}
     pilot = json.loads((ROOT/'pipeline/data/search_content_pilot.json').read_text())
     treatment_ids = set(pilot['treatmentIds'])
+    control_ids = set(pilot.get('controlIds') or [])
     groups = {}
     for a in all_entities:
         for subject in a.get("subjects") or []:
@@ -224,7 +275,7 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         rid = model["regionId"]
         reg = region_name.get(rid, "")
         subs = " · ".join(x["label"] for x in model["subjects"])
-        title, desc = search_metadata(a, model, reg, treatment_ids)
+        title, desc = search_metadata(a, model, reg, treatment_ids, control_ids)
         body = [f'<h1>{esc(name)}</h1>', f'<p class="sub">{esc(reg)} · {esc(subs)}</p>']
         grade_text = "<br>".join(f'{esc(g["label"])} <small>({esc(g["basisLabel"])})</small>'
                                   for g in model["grades"]) or "대상 학년 미확인"
@@ -247,6 +298,10 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
             address_link = "https://map.naver.com/p/search/" + quote(a["address"], safe="")
             body.append(f'<a class="cta secondary" href="{address_link}" rel="noopener noreferrer">주소로 위치 찾기</a>')
         body.append(f'<a class="cta secondary" href="{SITE}/g/{esc(rid)}.html">{esc(reg)} 다른 학원 찾기</a></div></section>')
+        subject_links = [f'<a href="{SITE}/g/{esc(rid)}/{esc(s)}.html">{esc(reg)} {esc(SUBJECTS[s])}학원 순위·목록</a>'
+                         for s in (a.get("subjects") or []) if s in SUBJECTS and s != "general"]
+        if subject_links:
+            body.append('<p class="note">' + ' · '.join(subject_links) + '</p>')
         if phone or homepage:
             body.append('<p class="note">수집 자료의 연락처 · 지점별 원출처 대조일과 최근 연결 여부 미확인. 현재 모집·수강료 외 교재·테스트 비용과 납부 조건은 해당 학원에 직접 물어보세요.</p>')
         if not phone and not homepage:
@@ -427,7 +482,44 @@ def browse_page(out: Path, regions, academies, registry, tracks) -> list[str]:
     return [url]
 
 
-def subject_pages(out: Path, regions, academies, registry) -> list[str]:
+def _ranked_section(rows, subject, region_name, label) -> tuple[list[str], list[dict]]:
+    """The ranked layer for one region × subject, then the same split by grade band.
+
+    Unknown grades stay out of band lists (CLAUDE.md 2026-09-20) and are counted.
+    """
+    ranked = sorted(((a, ranked_scores(a)[subject]) for a in rows if subject in ranked_scores(a)),
+                    key=lambda r: (r[1]['rankInRegion'], str(r[0]['id'])))
+    if not ranked:
+        return [], []
+
+    def item(a, s):
+        name = a.get('displayName') or a['name']
+        thin = '' if (s.get('sampleSize') or 0) >= 10 else ' · 표본 부족'
+        return (f'<li><a href="/a/{esc(a["id"])}.html">{s["rankInRegion"]}위 {esc(name)}</a>'
+                f'<small>후기 근거 {s.get("sampleSize", 0)}건 · 트리스코어 {s.get("total", 0):.0f}{thin}</small></li>')
+
+    html = [f'<section class="panel" aria-labelledby="ranked-list"><h2 id="ranked-list">'
+            f'{esc(region_name)} {esc(label)}학원 후기 순위 {len(ranked)}곳</h2>',
+            '<p class="note">커뮤니티 후기 신호로 계산한 추정 지표이며 이용자 별점이나 추천이 아닙니다. '
+            f'표본 수를 함께 적습니다. <a href="{SITE}/method.html">산식과 한계</a></p><ol class="related">']
+    html += [item(a, s) for a, s in ranked[:20]]
+    html.append('</ol>')
+    unknown = 0
+    for band, band_label in BANDS.items():
+        in_band = [(a, s) for a, s in ranked
+                   if band in ((a.get('gradeBandsBySubject') or {}).get(subject) or [])]
+        if in_band:
+            html.append(f'<h3>{esc(region_name)} {esc(band_label)} {esc(label)}학원</h3><ol class="related">')
+            html += [item(a, s) for a, s in in_band[:10]]
+            html.append('</ol>')
+    unknown = sum(1 for a, _ in ranked if not ((a.get('gradeBandsBySubject') or {}).get(subject)))
+    if unknown:
+        html.append(f'<p class="note">대상 학년을 아직 확인하지 못한 {unknown}곳은 학년별 목록에서 뺐습니다.</p>')
+    html.append('</section>')
+    return html, [a for a, _ in ranked]
+
+
+def subject_pages(out: Path, regions, academies, registry, meta=None) -> list[str]:
     """Stable topic URLs expose the full directory, including unscored academies.
 
     Each current group has fewer than 600 entries. Render the complete lightweight
@@ -441,17 +533,30 @@ def subject_pages(out: Path, regions, academies, registry) -> list[str]:
         (out / 'g' / rid).mkdir(parents=True, exist_ok=True)
         for subject, rows in groups.items():
             label = SUBJECTS[subject]
-            heading = f"{name} {label} 학원 목록"
-            title = f"{heading} — 주소·등록 정보 | 학원실록"
-            desc = f"{name} 지역의 {label} 학원·교습소 {len(rows):,}곳을 이름순으로 살펴보세요. 주소와 등록 정보를 확인하고 상세 페이지에서 대상 학년과 연락처의 확인 상태를 비교할 수 있습니다."
+            ranked_html, ranked_rows = (_ranked_section(rows, subject, name, label)
+                                        if subject != 'general' else ([], []))
+            stamp = ((meta or {}).get('generatedAt') or '')[:7].replace('-', '.')
+            if ranked_rows:
+                heading = f"{name} {label}학원 순위 · 후기 근거"
+                title = (f"{name} {label}학원 순위 {len(ranked_rows)}곳 · 전체 {len(rows):,}곳 목록"
+                         + (f" ({stamp})" if stamp else "") + " | 학원실록")
+                top = ', '.join(f"{i + 1}위 {a.get('displayName') or a['name']}"
+                                for i, a in enumerate(ranked_rows[:3]))
+                desc = (f"{name} {label} 학원·교습소 {len(rows):,}곳 중 후기 근거로 순위를 매긴 "
+                        f"{len(ranked_rows)}곳: {top}. 예비초~초3·초4~초6·중등·고등별 순위와 표본 수, "
+                        "전체 목록을 함께 봅니다.")
+            else:
+                heading = f"{name} {label} 학원 목록"
+                title = f"{heading} — 주소·등록 정보 | 학원실록"
+                desc = f"{name} 지역의 {label} 학원·교습소 {len(rows):,}곳을 이름순으로 살펴보세요. 주소와 등록 정보를 확인하고 상세 페이지에서 대상 학년과 연락처의 확인 상태를 비교할 수 있습니다."
             url = f'{SITE}/g/{rid}/{subject}.html'
-            body = [f'<h1>{esc(heading)}</h1>', f'<p class="sub">{esc(desc)}</p>',
+            body = [f'<h1>{esc(heading)}</h1>', f'<p class="sub">{esc(desc)}</p>', *ranked_html,
                     '<p class="note">이름순 목록이며 추천 순위가 아닙니다. 과목은 공개 자료의 분류입니다. 현재 모집 학년·과정은 학원에 직접 확인하세요.</p>',
                     '<nav aria-label="같은 학군의 다른 과목"><ul class="directory-links">']
             for other, group in groups.items():
                 current = ' aria-current="page"' if other == subject else ''
                 body.append(f'<li><a href="/g/{esc(rid)}/{other}.html"{current}>{esc(SUBJECTS[other])} {len(group):,}곳</a></li>')
-            body.append(f'</ul></nav><section aria-labelledby="academy-list"><h2 id="academy-list">학원·교습소 {len(rows):,}곳</h2><ul class="related">')
+            body.append(f'</ul></nav><section aria-labelledby="academy-list"><h2 id="academy-list">{esc(name)} {esc(label)} 학원·교습소 전체 {len(rows):,}곳 (이름순)</h2><ul class="related">')
             items = []
             for academy in rows:
                 aid = str(academy['id'])
@@ -854,7 +959,9 @@ def automatic_aliases(previous: dict | None, entities: dict, aliases: dict) -> d
         for i in a.get('registrationIds') or []:
             owners.setdefault(str(i), set()).add(eid)
     auto = {}
-    for aid in sorted(_previous_academy_ids(previous)):
+    # Every absorbed registration, not only ones already in the page record: Google
+    # still requests old ids removed before the record existed (395 x 404, 2026-11-30).
+    for aid in sorted(_previous_academy_ids(previous) | set(owners)):
         if aid in entities or aid in aliases:
             continue
         found = owners.get(aid) or set()
@@ -949,7 +1056,7 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
             urls.append(f"{SITE}/openedu/{existing}")
     urls += method_page(out, meta)
     urls += browse_page(out, regions, academies, registry, tracks)
-    urls += subject_pages(out, regions, academies, registry)
+    urls += subject_pages(out, regions, academies, registry, meta)
     urls += region_pages(out, regions, academies, registry, schools, meta)
     urls += track_pages(out, tracks, academies)
     urls += school_pages(out, schools, regions)

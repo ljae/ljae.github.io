@@ -139,12 +139,28 @@ def test_search_snippet_pilot_uses_recorded_facts_and_keeps_controls():
     assert '영어' in title and a['address'] in desc
     assert '공식 안내' in desc
     assert '후기' not in title+desc and '추천' not in title+desc
-    old_title,old_desc=seo.search_metadata(a,m,'반포',set())
+    old_title,old_desc=seo.search_metadata(a,m,'반포',set(),{'100'})
     assert old_title=='테스트학원 · 반포 학원 정보 | 학원실록'
     assert old_desc=='반포 테스트학원의 주소와 공시 등록 정보를 살펴보세요. 대상: 영어 고등.'
     a['gradeTarget']={};a['subjects']=['general'];a['tel']=None
     title,desc=seo.search_metadata(a,academy_model(a,evaluated=False),'반포',{'100'})
     assert '대상:' not in desc and '영어' not in desc and '전화:' not in desc
+
+
+def test_pages_outside_the_pilot_say_what_the_page_knows():
+    a = academy('200'); a['address'] = '서울특별시 서초구 예시로 10'
+    a['score'] = {'sampleSize': 14}
+    a['subjectScores'] = {'english': {'isRanked': True, 'rankInRegion': 3,
+                                      'regionRankedCount': 40, 'sampleSize': 14}}
+    title, desc = seo.search_metadata(a, academy_model(a, evaluated=True), '반포', set(), set())
+    assert title == '테스트학원 | 반포 영어 학원 · 후기 근거 14건 | 학원실록'
+    assert '반포 영어 후기 순위 3위/40곳(표본 14건)' in desc and a['address'] in desc
+    a['subjectScores'] = {}
+    _, desc = seo.search_metadata(a, academy_model(a, evaluated=True), '반포', set(), set())
+    assert '표본 부족으로 순위 제외' in desc and '순위 3위' not in desc
+    a['score'] = {}
+    title, desc = seo.search_metadata(a, academy_model(a, evaluated=False), '반포', set(), set())
+    assert '후기' not in title + desc and '추천' not in title + desc
 
 
 def test_analytics_instrumentation_does_not_fake_article_freshness():
