@@ -21,6 +21,7 @@
 """
 from __future__ import annotations
 
+from datetime import date
 import html
 import json
 import sys
@@ -812,6 +813,90 @@ def write_llms_txt(out: Path, counts: dict, meta) -> None:
 """, encoding="utf-8")
 
 
+def _notice_page(out: Path, aid: str, name: str | None, checked_at: str) -> None:
+    url = f'{SITE}/a/{aid}.html'
+    title = name or '이 주소의 학원'
+    body = (f'<h1>{esc(title)}</h1><h2>최신 자료에서 확인하지 못했습니다</h2>'
+            '<p>이 주소에 있던 학원 정보를 현재 공개 목록에서 찾지 못했습니다. '
+            '자료 갱신에 따른 안내이며, 폐원이나 이전을 확인한 것은 아닙니다.</p>'
+            f'<p>자료 대조: {esc(checked_at)}</p>'
+            f'<a class="cta" href="{SITE}/#/rank">학원 이름으로 다시 찾기</a>')
+    html = page(f'{title} 정보 확인 안내 | 학원실록', '최신 학원 정보 확인 안내', url, body)
+    (out / 'a').mkdir(parents=True, exist_ok=True)
+    (out / 'a' / f'{aid}.html').write_text(html.replace('index, follow,', 'noindex, follow,'), encoding='utf-8')
+
+
+_ACADEMY_URL = re.compile(r'/a/(\d+)\.html$')
+# 한 번의 배포에서 자동 안내로 돌릴 수 있는 학원 주소의 상한. 넘으면 자료가 깨진
+# 것일 수 있으므로(등록부가 통째로 비는 등) 사람이 본다 — 이 검사의 본래 목적이다.
+AUTO_NOTICE_MIN_LIMIT = 25
+AUTO_NOTICE_SHARE = 0.01
+
+
+def _previous_academy_ids(previous: dict | None) -> set[str]:
+    ids = set()
+    for key in ('pages', 'compatibilityUrls', 'unavailableUrls'):
+        for url in (previous or {}).get(key, {}) or {}:
+            m = _ACADEMY_URL.search(urlsplit(url).path)
+            if m:
+                ids.add(m.group(1))
+    return ids
+
+
+def automatic_aliases(previous: dict | None, entities: dict, aliases: dict) -> dict:
+    """An old page id that is now a registration of exactly one entity is that entity.
+
+    validate_aliases() checks the same membership for reviewed rows; nothing here
+    needs judgment, so it no longer waits for a hand-written record.
+    """
+    owners: dict[str, set[str]] = {}
+    for eid, a in entities.items():
+        for i in a.get('registrationIds') or []:
+            owners.setdefault(str(i), set()).add(eid)
+    auto = {}
+    for aid in sorted(_previous_academy_ids(previous)):
+        if aid in entities or aid in aliases:
+            continue
+        found = owners.get(aid) or set()
+        if len(found) == 1:
+            auto[aid] = next(iter(found))
+    return auto
+
+
+def automatic_notices(out: Path, previous: dict | None, entities: dict, aliases: dict,
+                      reviewed: dict, today: str, allow_removals: bool = False) -> tuple[dict, dict]:
+    """Old academy URLs whose id is in no current record get the standard notice page.
+
+    Returns (notices, names). Carried notices keep their first check date. A burst of
+    new notices beyond the limit is not automated: it looks like broken input data.
+    """
+    members = {str(i) for a in entities.values() for i in a.get('registrationIds') or []}
+    prev_unavailable = {}
+    for url, checked in ((previous or {}).get('unavailableUrls') or {}).items():
+        m = _ACADEMY_URL.search(urlsplit(url).path)
+        if m:
+            prev_unavailable[m.group(1)] = checked
+    prev_names = (previous or {}).get('academyNames') or {}
+    notices, names, fresh = {}, {}, []
+    for aid in sorted(_previous_academy_ids(previous)):
+        if aid in entities or aid in aliases or aid in reviewed or aid in members:
+            continue
+        checked = prev_unavailable.get(aid) or today
+        if aid not in prev_unavailable:
+            fresh.append(aid)
+        name = prev_names.get(aid)
+        _notice_page(out, aid, name, checked)
+        notices[aid] = checked
+        if name:
+            names[aid] = name
+    previous_pages = sum(1 for u in (previous or {}).get('pages', {}) if _ACADEMY_URL.search(urlsplit(u).path))
+    limit = max(AUTO_NOTICE_MIN_LIMIT, int(previous_pages * AUTO_NOTICE_SHARE))
+    if len(fresh) > limit and not allow_removals:
+        raise ValueError(f'MASS_ACADEMY_URL_REMOVAL: {len(fresh)} academy URLs vanished at once '
+                         f'(limit {limit}); check the input data before recording them: {fresh[:12]}')
+    return notices, names
+
+
 def unavailable_academy_pages(out: Path, entries: list[dict], entities: dict, aliases: dict) -> dict:
     """Keep reviewed old URLs useful without republishing stale academy facts."""
     notices = {}
@@ -827,16 +912,7 @@ def unavailable_academy_pages(out: Path, entries: list[dict], entities: dict, al
             continue
         if aid in members:
             raise ValueError(f'UNREVIEWED_MERGED_ID: {aid}')
-        url = f'{SITE}/a/{aid}.html'
-        body = (f'<h1>{esc(row["name"])}</h1><h2>최신 자료에서 확인하지 못했습니다</h2>'
-                '<p>이 주소에 있던 학원 정보를 현재 공개 목록에서 찾지 못했습니다. '
-                '자료 갱신에 따른 안내이며, 폐원이나 이전을 확인한 것은 아닙니다.</p>'
-                f'<p>자료 대조: {esc(row["reviewedAt"])}</p>'
-                f'<a class="cta" href="{SITE}/#/rank">학원 이름으로 다시 찾기</a>')
-        html = page(f'{row["name"]} 정보 확인 안내 | 학원실록',
-                    '최신 학원 정보 확인 안내', url, body)
-        (out / 'a').mkdir(parents=True, exist_ok=True)
-        (out / 'a' / f'{aid}.html').write_text(html.replace('index, follow,', 'noindex, follow,'), encoding='utf-8')
+        _notice_page(out, aid, row["name"], row['reviewedAt'])
         notices[aid] = row['reviewedAt']
     return notices
 
@@ -862,6 +938,8 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     entities = {str(a["id"]): a for a in list(academies) + list(registry)}
     alias_data = json.loads((ROOT / "pipeline/data/url_aliases.json").read_text())
     aliases = validate_aliases(alias_data["entries"], entities)
+    auto_aliases = automatic_aliases(previous, entities, aliases)
+    aliases = {**aliases, **auto_aliases}
     (out / "seo.css").write_text((ROOT / "pipeline/seo_templates/site.css").read_text(), encoding="utf-8")
     urls = [f"{SITE}/", f"{SITE}/openedu/"]
     if (out / "privacy/index.html").is_file():
@@ -878,9 +956,24 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     urls += academy_pages(out, academies, registry, regions, meta, aliases)
     lifecycle = json.loads((ROOT / 'pipeline/data/url_lifecycle.json').read_text())
     notices = unavailable_academy_pages(out, lifecycle['entries'], entities, aliases)
+    today = date.today().isoformat()
+    auto_notices, notice_names = automatic_notices(out, previous, entities, aliases, notices, today,
+                                                   allow_removals=allow_removals)
+    notices = {**notices, **auto_notices}
+    if auto_aliases or auto_notices:
+        carried = set((previous or {}).get('automaticRecords', {}).get('notices', {}))
+        print(f"URL 기록 자동 처리: 흡수된 등록 → 대표 학원 {len(auto_aliases)}건 · "
+              f"현재 자료에 없음 → 안내 페이지 {len(auto_notices)}건 (새로 {len(set(auto_notices) - carried)}건)")
 
     manifest = inventory(out, urls, previous=previous, aliases=aliases, notices=notices,
                          allow_removals=allow_removals, require_reachable=True)
+    # Names let a later notice page say which academy used to live at the URL.
+    manifest["academyNames"] = {**notice_names, **{
+        aid: (a.get("displayName") or a.get("name")) for aid, a in entities.items()
+        if a.get("displayName") or a.get("name")}}
+    manifest["automaticRecords"] = {
+        "aliases": auto_aliases, "notices": auto_notices,
+        "method": "previous_manifest_id_vs_current_entities_and_registration_membership"}
     write_sitemap(out, urls, manifest)
     save_manifest(manifest_path, manifest)
     # Only identity mappings are public. Search data and the private manifest stay outside _site.

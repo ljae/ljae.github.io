@@ -284,3 +284,39 @@ def test_reachability_gate_does_not_treat_app_hash_links_as_directory_links(tmp_
     (tmp_path / 'index.html').write_text(template.format('/a/100.html'))
     result = inventory(tmp_path, [home, detail], require_reachable=True)
     assert not result['issues']
+
+
+def test_mechanical_url_changes_are_recorded_without_a_hand_written_entry(tmp_path):
+    """11-29: one merged registration and six vanished ids blocked two deploys."""
+    url = 'https://openedu4u.com/'
+    (tmp_path/'index.html').write_text(f'<link rel="canonical" href="{url}">')
+    previous = {'pages': {f'https://openedu4u.com/a/{i}.html': {} for i in ('99', '98', '100')},
+                'academyNames': {'98': '사라진학원'}}
+    entities = {'100': {**academy(), 'registrationIds': ['100', '99']}}
+    aliases = seo.automatic_aliases(previous, entities, {})
+    assert aliases == {'99': '100'}
+    notices, names = seo.automatic_notices(tmp_path, previous, entities, aliases, {}, '2026-11-30')
+    assert notices == {'98': '2026-11-30'} and names == {'98': '사라진학원'}
+    html = (tmp_path/'a/98.html').read_text()
+    assert '사라진학원' in html and 'noindex, follow' in html
+    # The first check date is kept on later deployments.
+    later = {'pages': {}, 'unavailableUrls': {'https://openedu4u.com/a/98.html': '2026-11-30'}}
+    assert seo.automatic_notices(tmp_path, later, entities, aliases, {}, '2026-12-05')[0] == {'98': '2026-11-30'}
+    # A reviewed record or a recovered entity takes precedence.
+    assert seo.automatic_notices(tmp_path, previous, entities, aliases, {'98': '2026-11-01'}, '2026-11-30')[0] == {}
+    assert seo.automatic_notices(tmp_path, previous, {**entities, '98': academy('98')}, aliases, {}, '2026-11-30')[0] == {}
+
+
+def test_mass_academy_url_removal_still_needs_a_person(tmp_path):
+    previous = {'pages': {f'https://openedu4u.com/a/{i}.html': {} for i in range(1000, 1040)}}
+    with pytest.raises(ValueError, match='MASS_ACADEMY_URL_REMOVAL'):
+        seo.automatic_notices(tmp_path, previous, {}, {}, {}, '2026-11-30')
+    notices, _ = seo.automatic_notices(tmp_path, previous, {}, {}, {}, '2026-11-30', allow_removals=True)
+    assert len(notices) == 40
+
+
+def test_ambiguous_registration_owner_is_not_aliased():
+    previous = {'pages': {'https://openedu4u.com/a/99.html': {}}}
+    entities = {'100': {**academy(), 'registrationIds': ['99']},
+                '101': {**academy('101'), 'registrationIds': ['99']}}
+    assert seo.automatic_aliases(previous, entities, {}) == {}

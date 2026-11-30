@@ -2098,6 +2098,11 @@ def run(with_cafe: bool = False, from_cache: bool = False,
     # 언급 저장소 보존 — 게이트를 지난 글에 근거 표시를 남기고, 저장소를
     # 백업 한도 안의 크기 예산으로 줄인다(mention_store.retain). 실제 수집
     # 회차에만 한다 — 캐시 실행은 저장소에 쓰지 않는다.
+    # 출처 카드가 이번 통합으로 흡수된 id 를 가리키면 대표 id 로 옮긴다.
+    if mode == "live":
+        from . import source_notes_ids
+        source_notes_ids.remap(config.ROOT / "app/assets/research/source_notes.json",
+                               config.EXPORT_DIR)
     if mode == "live" and not from_cache:
         from . import mention_store
         with agent_cycle._lock():
