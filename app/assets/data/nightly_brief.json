@@ -1,72 +1,44 @@
 {
- "day": "2026-11-29",
- "previousDay": "2026-11-27",
- "generatedAt": "2026-11-29T22:36:58.382864+00:00",
- "ranked": 418,
- "rankedBefore": 392,
- "entered": 32,
- "left": 5,
- "moved": 236,
+ "day": "2026-12-01",
+ "previousDay": "2026-11-29",
+ "generatedAt": "2026-12-01T05:16:15.804661+00:00",
+ "ranked": 429,
+ "rankedBefore": 418,
+ "entered": 11,
+ "left": 0,
+ "moved": 157,
  "scoringChanged": false,
  "newFirsts": [
   {
-   "name": "이도국어학원",
-   "region": "대치",
-   "subject": "국어·논술",
-   "from": null,
-   "to": 1
-  },
-  {
-   "name": "스즈키바이올린교습소",
-   "region": "대치",
-   "subject": "예체능",
-   "from": 2,
-   "to": 1
-  },
-  {
-   "name": "디랩코딩학원",
+   "name": "범연기학원",
    "region": "목동",
    "subject": "기타",
-   "from": 3,
-   "to": 1
-  },
-  {
-   "name": "생각하는황소 목동",
-   "region": "목동",
-   "subject": "수학",
-   "from": 2,
-   "to": 1
-  },
-  {
-   "name": "잠실차이랑중국어학원",
-   "region": "잠실",
-   "subject": "국어·논술",
    "from": 2,
    "to": 1
   }
  ],
- "newFirstCount": 5,
+ "newFirstCount": 1,
  "topRises": [
   {
-   "name": "피큐브",
+   "name": "피아이서초어학원",
+   "region": "반포",
+   "subject": "영어",
+   "from": 28,
+   "to": 15
+  },
+  {
+   "name": "목동위드피아노학원",
    "region": "목동",
-   "subject": "수학",
-   "from": 29,
-   "to": 10
+   "subject": "예체능",
+   "from": 17,
+   "to": 12
   },
   {
-   "name": "수찬학원",
-   "region": "대치",
-   "subject": "수학",
-   "from": 39,
-   "to": 24
-  },
-  {
-   "name": "에이급수학학원",
-   "region": "대치",
-   "subject": "수학",
-   "from": 32,
-   "to": 22
+   "name": "목동야마하음악학원",
+   "region": "목동",
+   "subject": "예체능",
+   "from": 20,
+   "to": 15
   }
  ],
  "daechi": {
@@ -74,8 +46,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 42,
-  "homepageEvents": 11,
+  "calendarCount": 40,
+  "homepageEvents": 9,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -84,89 +56,6 @@
      "rises": []
     },
     "thisWeek": [
-     {
-      "title": "[대치동경찰대학시험학원]2028윈터스쿨[설명회,11/29(일),(2026수석합격....",
-      "url": "https://blog.naver.com/skyace789/224490350509",
-      "postedAt": "2026-11-24",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "경찰대학시험 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-11-29"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
-      "url": "https://blog.naver.com/tm_math/224496756617",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-24"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-04",
-       "2026-12-05"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치에이프릴어학원 · 26년 겨울학기 개강",
-      "url": "https://www.creverse.com/april/dogok",
-      "key": "https://www.creverse.com/april/dogok#26년 겨울학기 개강",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-11-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "에이프릴 개강",
-      "bands": [
-       "elem_low",
-       "elem_high"
-      ]
-     },
-     {
-      "title": "해법수학교실대치학원 · ※ 2027년 1분기 개강일: 11월 30일(월)",
-      "url": "http://www.hb-math.co.kr",
-      "key": "http://www.hb-math.co.kr#※ 2027년 1분기 개강일: 11월 30일(월)",
-      "postedAt": "2026-11-21",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-11-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "해법 개강",
-      "bands": []
-     },
      {
       "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
       "url": "https://blog.naver.com/dcskymath/224490260847",
@@ -183,23 +72,84 @@
        "2026-12-14"
       ],
       "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 매일반 개강 | 12/1 (화)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#매일반 개강 | 12/1 (화)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-01"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 월수반 개강 | 12/2 (수)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#월수반 개강 | 12/2 (수)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-02"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-04",
+       "2026-12-05"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치피엘학원 정은주t 심화문풀반개강",
+      "url": "https://blog.naver.com/hongbis/224476861546",
+      "postedAt": "2026-11-14",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "피엘 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-05",
+       "2026-12-06"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
+      "title": "대치동 중하위권 수학학원 '준토에듀수학학원', 입학테스트부터 3자....",
+      "url": "https://blog.naver.com/jeonrius_/224499682682",
+      "postedAt": "2026-12-01",
+      "kind": "test",
       "regions": [
-       "daechi",
-       "banpo"
+       "daechi"
       ],
-      "label": "수준 설명회",
+      "label": "준토 테스트",
       "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
+      "dates": [],
       "bands": []
      }
     ],
@@ -214,89 +164,6 @@
     },
     "thisWeek": [
      {
-      "title": "[대치동경찰대학시험학원]2028윈터스쿨[설명회,11/29(일),(2026수석합격....",
-      "url": "https://blog.naver.com/skyace789/224490350509",
-      "postedAt": "2026-11-24",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "경찰대학시험 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-11-29"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
-      "url": "https://blog.naver.com/tm_math/224496756617",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-24"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-04",
-       "2026-12-05"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치에이프릴어학원 · 26년 겨울학기 개강",
-      "url": "https://www.creverse.com/april/dogok",
-      "key": "https://www.creverse.com/april/dogok#26년 겨울학기 개강",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-11-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "에이프릴 개강",
-      "bands": [
-       "elem_low",
-       "elem_high"
-      ]
-     },
-     {
-      "title": "해법수학교실대치학원 · ※ 2027년 1분기 개강일: 11월 30일(월)",
-      "url": "http://www.hb-math.co.kr",
-      "key": "http://www.hb-math.co.kr#※ 2027년 1분기 개강일: 11월 30일(월)",
-      "postedAt": "2026-11-21",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-11-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "해법 개강",
-      "bands": []
-     },
-     {
       "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
       "url": "https://blog.naver.com/dcskymath/224490260847",
       "postedAt": "2026-11-24",
@@ -312,23 +179,84 @@
        "2026-12-14"
       ],
       "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 매일반 개강 | 12/1 (화)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#매일반 개강 | 12/1 (화)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-01"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 월수반 개강 | 12/2 (수)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#월수반 개강 | 12/2 (수)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-02"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-04",
+       "2026-12-05"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치피엘학원 정은주t 심화문풀반개강",
+      "url": "https://blog.naver.com/hongbis/224476861546",
+      "postedAt": "2026-11-14",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "피엘 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-05",
+       "2026-12-06"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
+      "title": "대치동 중하위권 수학학원 '준토에듀수학학원', 입학테스트부터 3자....",
+      "url": "https://blog.naver.com/jeonrius_/224499682682",
+      "postedAt": "2026-12-01",
+      "kind": "test",
       "regions": [
-       "daechi",
-       "banpo"
+       "daechi"
       ],
-      "label": "수준 설명회",
+      "label": "준토 테스트",
       "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
+      "dates": [],
       "bands": []
      }
     ],
@@ -343,23 +271,8 @@
     },
     "thisWeek": [
      {
-      "title": "[대치동경찰대학시험학원]2028윈터스쿨[설명회,11/29(일),(2026수석합격....",
-      "url": "https://blog.naver.com/skyace789/224490350509",
-      "postedAt": "2026-11-24",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "경찰대학시험 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-11-29"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치독수리의대관 예비고3 2028수능 입시전략설명회",
-      "url": "https://blog.naver.com/hongbis/224490628425",
+      "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
+      "url": "https://blog.naver.com/dcskymath/224490260847",
       "postedAt": "2026-11-24",
       "kind": "session",
       "regions": [
@@ -368,27 +281,42 @@
       "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-11-29"
+       "2026-12-01",
+       "2026-12-09",
+       "2026-12-14"
       ],
-      "bands": [
-       "middle",
-       "high"
-      ]
+      "bands": []
      },
      {
-      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
-      "url": "https://blog.naver.com/tm_math/224496756617",
-      "postedAt": "2026-11-29",
+      "title": "프린서플어학원 · 매일반 개강 | 12/1 (화)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#매일반 개강 | 12/1 (화)",
+      "postedAt": "2026-11-25",
       "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-01"
+      ],
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "blog",
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 월수반 개강 | 12/2 (수)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#월수반 개강 | 12/2 (수)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
       "dates": [
-       "2026-11-30",
-       "2026-12-24"
+       "2026-12-02"
       ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
       "bands": []
      },
      {
@@ -402,27 +330,95 @@
       "label": "수리 개강",
       "source": "blog",
       "dates": [
-       "2026-11-30",
        "2026-12-04",
        "2026-12-05"
       ],
       "bands": []
      },
      {
-      "title": "해법수학교실대치학원 · ※ 2027년 1분기 개강일: 11월 30일(월)",
-      "url": "http://www.hb-math.co.kr",
-      "key": "http://www.hb-math.co.kr#※ 2027년 1분기 개강일: 11월 30일(월)",
-      "postedAt": "2026-11-21",
+      "title": "개포동 예비 고1 영어 문법 특강｜12월 5일 개강, 어떤 학생에게 필요....",
+      "url": "https://blog.naver.com/sky-coach/224494388124",
+      "postedAt": "2026-11-27",
       "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-11-30"
-      ],
       "regions": [
        "daechi"
       ],
-      "label": "해법 개강",
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-05"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
+     },
+     {
+      "title": "대치피엘학원 정은주t 심화문풀반개강",
+      "url": "https://blog.naver.com/hongbis/224476861546",
+      "postedAt": "2026-11-14",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "피엘 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-05",
+       "2026-12-06"
+      ],
       "bands": []
+     }
+    ],
+    "news": [
+     {
+      "title": "대치동 중하위권 수학학원 '준토에듀수학학원', 입학테스트부터 3자....",
+      "url": "https://blog.naver.com/jeonrius_/224499682682",
+      "postedAt": "2026-12-01",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "준토 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     }
+    ],
+    "newAcademies": [],
+    "goneAcademies": []
+   },
+   "high": {
+    "label": "고등",
+    "ranking": {
+     "newFirsts": [
+      {
+       "name": "비욘드싱잉강남점학원",
+       "subject": "예체능",
+       "from": 2,
+       "to": 1
+      }
+     ],
+     "rises": []
+    },
+    "thisWeek": [
+     {
+      "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
+      "url": "https://www.gosiweek.com/article/1065600078444365",
+      "postedAt": "2026-11-23",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "재원 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-01",
+       "2026-12-30"
+      ],
+      "bands": [
+       "high"
+      ]
      },
      {
       "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
@@ -440,68 +436,6 @@
        "2026-12-14"
       ],
       "bands": []
-     }
-    ],
-    "news": [
-     {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "수준 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
-      "bands": []
-     }
-    ],
-    "newAcademies": [],
-    "goneAcademies": []
-   },
-   "high": {
-    "label": "고등",
-    "ranking": {
-     "newFirsts": [],
-     "rises": []
-    },
-    "thisWeek": [
-     {
-      "title": "[대치동경찰대학시험학원]2028윈터스쿨[설명회,11/29(일),(2026수석합격....",
-      "url": "https://blog.naver.com/skyace789/224490350509",
-      "postedAt": "2026-11-24",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "경찰대학시험 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-11-29"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치독수리의대관 예비고3 2028수능 입시전략설명회",
-      "url": "https://blog.naver.com/hongbis/224490628425",
-      "postedAt": "2026-11-24",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-11-29"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
      },
      {
       "title": "외대부고 하나고등학교 인재선발법 - 대치 SNT 설명회 요약본",
@@ -514,7 +448,6 @@
       "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-11-29",
        "2026-12-01"
       ],
       "bands": [
@@ -522,85 +455,80 @@
       ]
      },
      {
-      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
-      "url": "https://blog.naver.com/tm_math/224496756617",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-24"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2026-11-30",
-       "2026-12-04",
-       "2026-12-05"
-      ],
-      "bands": []
-     },
-     {
-      "title": "해법수학교실대치학원 · ※ 2027년 1분기 개강일: 11월 30일(월)",
-      "url": "http://www.hb-math.co.kr",
-      "key": "http://www.hb-math.co.kr#※ 2027년 1분기 개강일: 11월 30일(월)",
-      "postedAt": "2026-11-21",
+      "title": "프린서플어학원 · 매일반 개강 | 12/1 (화)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#매일반 개강 | 12/1 (화)",
+      "postedAt": "2026-11-25",
       "kind": "open",
       "source": "homepage",
       "dates": [
-       "2026-11-30"
+       "2026-12-01"
       ],
       "regions": [
        "daechi"
       ],
-      "label": "해법 개강",
+      "label": "프린서플 개강",
       "bands": []
+     },
+     {
+      "title": "프린서플어학원 · 월수반 개강 | 12/2 (수)",
+      "url": "https://www.pse-english.co.kr",
+      "key": "https://www.pse-english.co.kr#월수반 개강 | 12/2 (수)",
+      "postedAt": "2026-11-25",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-02"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "프린서플 개강",
+      "bands": []
+     },
+     {
+      "title": "[입시_설명회]2026.11-12.대찬김경태소장,두각,플라즈마(대치), 시대인....",
+      "url": "https://blog.naver.com/iwillbee/224493914950",
+      "postedAt": "2026-11-27",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-04"
+      ],
+      "bands": [
+       "high"
+      ]
      }
     ],
     "news": [
      {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
+      "title": "대치동 중하위권 수학학원 '준토에듀수학학원', 입학테스트부터 3자....",
+      "url": "https://blog.naver.com/jeonrius_/224499682682",
+      "postedAt": "2026-12-01",
+      "kind": "test",
       "regions": [
-       "daechi",
-       "banpo"
+       "daechi"
       ],
-      "label": "수준 설명회",
+      "label": "준토 테스트",
       "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
+      "dates": [],
       "bands": []
      },
      {
-      "title": "대치 메이드존, '2027 윈터스쿨' 12월 31일 개강… 고등·N수생 겨울방학...",
-      "url": "https://www.koreadaily.com/article/20261126224737677",
-      "postedAt": "2026-11-27",
+      "title": "2027 윈터스쿨 고등 한국사 6주 완성 개강 [대치명인학원 사직캠퍼스]",
+      "url": "https://blog.naver.com/myunginsajik/224498739661",
+      "postedAt": "2026-11-30",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "news",
-      "dates": [
-       "2026-12-31"
-      ],
+      "label": "명인사직 개강",
+      "source": "blog",
+      "dates": [],
       "bands": [
        "high"
       ]
