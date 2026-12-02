@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.57 · **스팸 배제**
-- 붙은 학원 2곳 · 과목 english·math
+- 붙은 학원 3곳 · 과목 english·math
 - 등급반 언급: advanced
 <!-- /auto:digest -->
 
@@ -30,6 +30,7 @@ stale_after:
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
 - [[../academies/29367|소자수학학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/3000028096|대찬시대학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000025674|프랜들리에듀학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->
 

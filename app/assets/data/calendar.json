@@ -5,95 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-01T05:16:15.804661+00:00",
+ "generatedAt": "2026-12-02T13:10:53.649378+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[입시_설명회]2026.12.1주_시대인재 반포",
-   "url": "https://blog.naver.com/iwillbee/224499395244",
-   "postedAt": "2026-12-01",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-01",
-    "2026-12-03"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
-   "url": "https://www.gosiweek.com/article/1065600078444365",
-   "postedAt": "2026-11-23",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "재원 개강",
-   "source": "news",
-   "dates": [
-    "2026-12-01",
-    "2026-12-30"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
-   "url": "https://blog.naver.com/dcskymath/224490260847",
-   "postedAt": "2026-11-24",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-01",
-    "2026-12-09",
-    "2026-12-14"
-   ],
-   "bands": []
-  },
-  {
-   "title": "외대부고 하나고등학교 인재선발법 - 대치 SNT 설명회 요약본",
-   "url": "https://blog.naver.com/snt_oxbridge/224490504831",
-   "postedAt": "2026-11-24",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-01"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "프린서플어학원 · 매일반 개강 | 12/1 (화)",
-   "url": "https://www.pse-english.co.kr",
-   "key": "https://www.pse-english.co.kr#매일반 개강 | 12/1 (화)",
-   "postedAt": "2026-11-25",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-01"
-   ],
-   "regions": [
-    "daechi"
-   ],
-   "label": "프린서플 개강",
-   "bands": []
-  },
   {
    "title": "송파 예비초 영어, 12월 2일 ECC·폴리 설명회와 원비 비교",
    "url": "https://blog.naver.com/zero0178/224496482173",
@@ -146,6 +60,38 @@
    ]
   },
   {
+   "title": "[입시_설명회]2026.12.1주_시대인재 반포",
+   "url": "https://blog.naver.com/iwillbee/224499395244",
+   "postedAt": "2026-12-01",
+   "kind": "session",
+   "regions": [
+    "banpo"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-03"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "대치동 프리미엄 수학 프로그램 학부모 설명회 신청 마감",
+   "url": "https://blog.naver.com/cellosolhee/224501754242",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-03"
+   ],
+   "bands": []
+  },
+  {
    "title": "목동 올바른 수학 설명회)+ 초고 12/3, 초저12/8 11am",
    "url": "https://blog.naver.com/dalbong13/224493642731",
    "postedAt": "2026-11-26",
@@ -160,6 +106,25 @@
     "2026-12-08"
    ],
    "bands": []
+  },
+  {
+   "title": "반포세정 · 다가오는 설명회",
+   "url": "https://banpo.sejungedu.com/",
+   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-03"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "반포세정 설명회",
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "[와이즈만 서초센터] 예비 초1 ~ 초3 교과 수학 신규 개강!",
@@ -282,6 +247,23 @@
    "bands": []
   },
   {
+   "title": "대치이강프리미엄학원, 2028학년도 대입 변화 대응 계열별 전략 설명회...",
+   "url": "https://dhnews.co.kr/news/view/1065574737120540",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "이강 설명회",
+   "source": "news",
+   "dates": [
+    "2026-12-06"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "송파메가스터디학원 · 12. 07(월) 개강",
    "url": "https://russelsp.megastudy.net/",
    "key": "https://russelsp.megastudy.net/#12. 07(월) 개강",
@@ -298,6 +280,58 @@
    "bands": [
     "high"
    ]
+  },
+  {
+   "title": "반포세정 · 예비고3 2028 성공입시전략설명회 4차 (논술긴급설명회)",
+   "url": "https://banpo.sejungedu.com/",
+   "key": "https://banpo.sejungedu.com/#예비고3 2028 성공입시전략설명회 4차 (논술긴급설명회)",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-08"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "반포세정 설명회",
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
+   "title": "[로지카 대치본원] 12월 7세 예비초등 설명회 신청",
+   "url": "https://blog.naver.com/logica_daechi/224501552592",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "로지카본원 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-09"
+   ],
+   "bands": [
+    "elem_low"
+   ]
+  },
+  {
+   "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
+   "url": "https://blog.naver.com/dcskymath/224490260847",
+   "postedAt": "2026-11-24",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-09",
+    "2026-12-14"
+   ],
+   "bands": []
   },
   {
    "title": "[목동 마녀수학] 2027학년도 중등부 설명회 | 고등수학 1등급을 위한 ....",
@@ -354,6 +388,23 @@
    "bands": []
   },
   {
+   "title": "잠실 고교입시 설명회 12월 12일, 잠실파크리오에 위치한 파머스영어....",
+   "url": "https://blog.naver.com/pamusjamsil/224500293982",
+   "postedAt": "2026-12-01",
+   "kind": "session",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "파머스 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-12"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "잠실 수학학원 겨울 입학테스트 2027 | CMS 11/30 마감·와이즈만 무료 12....",
    "url": "https://blog.naver.com/studiousweet/224490190953",
    "postedAt": "2026-11-24",
@@ -399,6 +450,24 @@
    "source": "blog",
    "dates": [
     "2026-12-14"
+   ],
+   "bands": []
+  },
+  {
+   "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
+   "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "씨사이트 설명회",
+   "source": "news",
+   "dates": [
+    "2026-12-16",
+    "2026-12-19",
+    "2026-12-23",
+    "2027-01-09"
    ],
    "bands": []
   },
@@ -559,6 +628,23 @@
    ]
   },
   {
+   "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
+   "url": "https://www.gosiweek.com/article/1065600078444365",
+   "postedAt": "2026-11-23",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "재원 개강",
+   "source": "news",
+   "dates": [
+    "2026-12-30"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "대치 메이드존, '2027 윈터스쿨' 12월 31일 개강… 고등·N수생 겨울방학...",
    "url": "https://www.koreadaily.com/article/20261126224737677",
    "postedAt": "2026-11-27",
@@ -630,6 +716,21 @@
    ]
   },
   {
+   "title": "[잠실수학학원] 개념폴리아 잠실 초등관 2027 정규반 1월4일개강 &초....",
+   "url": "https://blog.naver.com/gnpolya_js/224500072705",
+   "postedAt": "2026-12-01",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "개념폴리아 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
    "title": "대치동 예비중2 수학 | 함수학 MS반 공통수학2 1월 4일 개강 & 11/28 설....",
    "url": "https://blog.naver.com/hahmmath/224481192001",
    "postedAt": "2026-11-17",
@@ -645,6 +746,24 @@
    "bands": [
     "elem_high",
     "middle"
+   ]
+  },
+  {
+   "title": "러셀목동학원 · 01. 04(월) 개강",
+   "url": "https://russelmd.megastudy.net/",
+   "key": "https://russelmd.megastudy.net/#01. 04(월) 개강",
+   "postedAt": "2026-12-02",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-04"
+   ],
+   "regions": [
+    "mokdong"
+   ],
+   "label": "러셀 개강",
+   "bands": [
+    "high"
    ]
   },
   {
@@ -666,6 +785,21 @@
    ]
   },
   {
+   "title": "잠실 민트수학 겨울방학 특강｜1월 4일 개강 · 한 타임 3~4명 개별수....",
+   "url": "https://blog.naver.com/mintmath222/224501191944",
+   "postedAt": "2026-12-02",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "민트 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
    "title": "[커리큘럼] 뉴파인 반포본원 초중등관 \"12월\" 대개강 중3 수학 프로그....",
    "url": "https://blog.naver.com/newfine_elemid/224494895650",
    "postedAt": "2026-11-27",
@@ -681,6 +815,36 @@
    "bands": [
     "middle"
    ]
+  },
+  {
+   "title": "[목동심화수학] 토요 심화 수업 개강! 논술과 면접의 시대, 이제 수....",
+   "url": "https://blog.naver.com/leezmath_v/224501538881",
+   "postedAt": "2026-12-02",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "심화 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-09"
+   ],
+   "bands": []
+  },
+  {
+   "title": "[반포리브영어학원] 2027 겨울방학 문법특강 개강일 변경 안내 (1/11·1....",
+   "url": "https://blog.naver.com/banpo_riv_english/224501793440",
+   "postedAt": "2026-12-02",
+   "kind": "open",
+   "regions": [
+    "banpo"
+   ],
+   "label": "리브영 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-11"
+   ],
+   "bands": []
   },
   {
    "title": "공통수학1·2 20회로 끝내는 겨울방학, 반포 세정학원 1월 11일 개강",
