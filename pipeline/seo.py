@@ -1004,6 +1004,52 @@ def automatic_notices(out: Path, previous: dict | None, entities: dict, aliases:
     return notices, names
 
 
+def retired_academy_notices(out: Path, record: dict, entities: dict, aliases: dict,
+                            taken: dict) -> tuple[dict, dict]:
+    """Academy ids from earlier data snapshots that Google still requests.
+
+    The page record (page-manifest) began 2026-10-17, so ids that vanished before it
+    never got a notice and stayed 404. The checked-in record lists them with the last
+    known name; a current entity, alias or registration always wins.
+    """
+    members = {str(i) for a in entities.values() for i in a.get('registrationIds') or []}
+    checked = record.get('checkedAt') or date.today().isoformat()
+    notices, names = {}, {}
+    for aid, row in sorted((record.get('academies') or {}).items()):
+        if aid in entities or aid in aliases or aid in taken or aid in members:
+            continue
+        name = (row or {}).get('name')
+        _notice_page(out, aid, name, checked)
+        notices[aid] = checked
+        if name:
+            names[aid] = name
+    return notices, names
+
+
+def legacy_pages(out: Path, record: dict) -> int:
+    """Old non-academy paths: one successor gets a redirect page, several get a noindex hub."""
+    written = 0
+    for path, targets in sorted((record.get('legacyPages') or {}).items()):
+        file = out / path.lstrip('/')
+        live = [t for t in targets if (out / t.lstrip('/')).is_file()]
+        if file.exists() or not live:
+            continue
+        file.parent.mkdir(parents=True, exist_ok=True)
+        if len(live) == 1:
+            target = f'{SITE}{live[0]}'
+            html = page('이 페이지는 옮겨졌습니다 | 학원실록', '옮겨진 페이지 안내', target,
+                        f'<h1>이 페이지는 옮겨졌습니다</h1><a class="cta" href="{target}">새 주소로 가기</a>')
+            html = html.replace('<head>', f'<head><meta http-equiv="refresh" content="0; url={target}">', 1)
+        else:
+            links = ''.join(f'<li><a href="{SITE}{t}">{esc(t)}</a></li>' for t in live)
+            html = page('이 페이지는 나뉘었습니다 | 학원실록', '나뉜 페이지 안내', f'{SITE}{path}',
+                        f'<h1>이 페이지는 학년 구간별로 나뉘었습니다</h1><ul>{links}</ul>')
+            html = html.replace('index, follow,', 'noindex, follow,')
+        file.write_text(html, encoding='utf-8')
+        written += 1
+    return written
+
+
 def unavailable_academy_pages(out: Path, entries: list[dict], entities: dict, aliases: dict) -> dict:
     """Keep reviewed old URLs useful without republishing stale academy facts."""
     notices = {}
@@ -1067,6 +1113,12 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     auto_notices, notice_names = automatic_notices(out, previous, entities, aliases, notices, today,
                                                    allow_removals=allow_removals)
     notices = {**notices, **auto_notices}
+    retired_record = json.loads((ROOT / 'pipeline/data/retired_urls.json').read_text())
+    retired, retired_names = retired_academy_notices(out, retired_record, entities, aliases, notices)
+    notices = {**notices, **retired}
+    notice_names = {**retired_names, **notice_names}
+    legacy = legacy_pages(out, retired_record)
+    print(f"옛 주소 안내: 이전 자료의 학원 {len(retired)}건 · 옮겨진 페이지 {legacy}건")
     if auto_aliases or auto_notices:
         carried = set((previous or {}).get('automaticRecords', {}).get('notices', {}))
         print(f"URL 기록 자동 처리: 흡수된 등록 → 대표 학원 {len(auto_aliases)}건 · "

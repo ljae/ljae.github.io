@@ -336,3 +336,33 @@ def test_ambiguous_registration_owner_is_not_aliased():
     entities = {'100': {**academy(), 'registrationIds': ['99']},
                 '101': {**academy('101'), 'registrationIds': ['99']}}
     assert seo.automatic_aliases(previous, entities, {}) == {}
+
+
+def test_ids_from_before_the_page_record_get_a_notice_not_a_404(tmp_path):
+    """12-02: 223 ids removed before the page record (10-17) stayed 404 in Search Console."""
+    record = {'checkedAt': '2026-12-02', 'academies': {
+        '97': {'name': '옛학원', 'lastSeen': '2026-09-01'},
+        '99': {'name': '흡수된관', 'lastSeen': '2026-09-01'},
+        '100': {'name': '돌아온학원', 'lastSeen': '2026-09-01'}}}
+    entities = {'100': {**academy(), 'registrationIds': ['100', '99']}}
+    notices, names = seo.retired_academy_notices(tmp_path, record, entities, {'99': '100'}, {})
+    assert notices == {'97': '2026-12-02'} and names == {'97': '옛학원'}
+    html = (tmp_path/'a/97.html').read_text()
+    assert '옛학원' in html and 'noindex, follow' in html
+    assert seo.retired_academy_notices(tmp_path, record, entities, {}, {'97': '2026-11-30'})[0] == {}
+
+
+def test_moved_and_split_pages_point_to_their_successors(tmp_path):
+    for p in ('openedu/assessment.html', 't/math_elem_low.html', 't/math_elem_high.html'):
+        (tmp_path/p).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path/p).write_text('x')
+    record = {'legacyPages': {'/assessment.html': ['/openedu/assessment.html'],
+                              '/t/math_elementary.html': ['/t/math_elem_low.html', '/t/math_elem_high.html'],
+                              '/t/gone.html': ['/t/missing.html']}}
+    assert seo.legacy_pages(tmp_path, record) == 2
+    moved = (tmp_path/'assessment.html').read_text()
+    assert 'url=https://openedu4u.com/openedu/assessment.html' in moved
+    assert 'rel="canonical" href="https://openedu4u.com/openedu/assessment.html"' in moved
+    split = (tmp_path/'t/math_elementary.html').read_text()
+    assert 'noindex, follow' in split and '/t/math_elem_low.html' in split and '/t/math_elem_high.html' in split
+    assert not (tmp_path/'t/gone.html').exists()
