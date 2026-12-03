@@ -5,42 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-02T13:10:53.649378+00:00",
+ "generatedAt": "2026-12-03T17:13:20.884231+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "송파 예비초 영어, 12월 2일 ECC·폴리 설명회와 원비 비교",
-   "url": "https://blog.naver.com/zero0178/224496482173",
-   "postedAt": "2026-11-29",
-   "kind": "session",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-02"
-   ],
-   "bands": [
-    "elem_low"
-   ]
-  },
-  {
-   "title": "프린서플어학원 · 월수반 개강 | 12/2 (수)",
-   "url": "https://www.pse-english.co.kr",
-   "key": "https://www.pse-english.co.kr#월수반 개강 | 12/2 (수)",
-   "postedAt": "2026-11-25",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-02"
-   ],
-   "regions": [
-    "daechi"
-   ],
-   "label": "프린서플 개강",
-   "bands": []
-  },
   {
    "title": "[목동 정이조 본원_중등영어]12월 학기 개강! 겨울방학, 영어 실력을 ....",
    "url": "https://blog.naver.com/cyjenglish20/224479434628",
@@ -388,6 +355,21 @@
    "bands": []
   },
   {
+   "title": "[청담어학원 목동] 무료입학테스트 기간 연장 안내 (~12/12 토)",
+   "url": "https://blog.naver.com/cdi_mokdong/224503044487",
+   "postedAt": "2026-12-03",
+   "kind": "test",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "청담 테스트",
+   "source": "blog",
+   "dates": [
+    "2026-12-12"
+   ],
+   "bands": []
+  },
+  {
    "title": "잠실 고교입시 설명회 12월 12일, 잠실파크리오에 위치한 파머스영어....",
    "url": "https://blog.naver.com/pamusjamsil/224500293982",
    "postedAt": "2026-12-01",
@@ -454,6 +436,21 @@
    "bands": []
   },
   {
+   "title": "`노피곰 대치메가메타학원 설명회`",
+   "url": "https://blog.naver.com/nopigom9330/224503121626",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "메가메타 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-15"
+   ],
+   "bands": []
+  },
+  {
    "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
    "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
    "postedAt": "2026-12-02",
@@ -472,6 +469,43 @@
    "bands": []
   },
   {
+   "title": "[중등본관] 12/17(목) 저녁 7:30 예비중1 VIP 설명회 - 목동 수학학원",
+   "url": "https://blog.naver.com/adfontes_math/224503111013",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-17"
+   ],
+   "bands": [
+    "elem_high",
+    "middle"
+   ]
+  },
+  {
+   "title": "목동 THE플랜 예비중2.3 과학학습 설명회)+ 12/17(목) 7pm",
+   "url": "https://blog.naver.com/dalbong13/224503309934",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-17",
+    "2027-02-03"
+   ],
+   "bands": [
+    "elem_high",
+    "middle"
+   ]
+  },
+  {
    "title": "지니국어논술 반포 학부모 설명회 한 번 더 합니다.",
    "url": "https://blog.naver.com/jinibanpo/224496649788",
    "postedAt": "2026-11-29",
@@ -485,6 +519,24 @@
     "2026-12-19"
    ],
    "bands": []
+  },
+  {
+   "title": "[반포새움 예비고3 영어] 12/20 개강, 기말 후 2주 그냥 보내기 아깝다....",
+   "url": "https://blog.naver.com/jinnayingjia/224501616240",
+   "postedAt": "2026-12-02",
+   "kind": "open",
+   "regions": [
+    "banpo"
+   ],
+   "label": "새움예비고3 개강",
+   "source": "blog",
+   "dates": [
+    "2026-12-20"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "[커리큘럼] 뉴파인 반포본원 초중등관 \"12월\" 대개강 중2 수학 프로그....",
@@ -534,6 +586,23 @@
     "banpo"
    ],
    "label": "해커스 설명회",
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
+   "url": "https://blog.naver.com/duxenglishilsan/224503062928",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-23"
+   ],
    "bands": [
     "high"
    ]
@@ -832,6 +901,21 @@
    "bands": []
   },
   {
+   "title": "목동씨사이트학원, 2028학년도 약술형 논술 개념반 1월 개강",
+   "url": "http://www.beyondpost.co.kr/view.php?ud=20261203092100825037600e7ec7_30",
+   "postedAt": "2026-12-03",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "씨사이트 개강",
+   "source": "news",
+   "dates": [
+    "2027-01-09"
+   ],
+   "bands": []
+  },
+  {
    "title": "[반포리브영어학원] 2027 겨울방학 문법특강 개강일 변경 안내 (1/11·1....",
    "url": "https://blog.naver.com/banpo_riv_english/224501793440",
    "postedAt": "2026-12-02",
@@ -858,6 +942,21 @@
    "source": "blog",
    "dates": [
     "2027-01-11"
+   ],
+   "bands": []
+  },
+  {
+   "title": "[정이조영어학원 목동본원]3월 개강 학부모 설명회",
+   "url": "https://blog.naver.com/cyjenglish20/224503188835",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "정이조영본원 설명회",
+   "source": "blog",
+   "dates": [
+    "2027-01-16"
    ],
    "bands": []
   }
