@@ -357,6 +357,27 @@
   ]
  },
  {
+  "academyId": "3000032508",
+  "name": "엠리젠앤리젠영어학원",
+  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
+  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
+  "notes": [
+   {
+    "topic": "대상 학년",
+    "title": "대상 학년 확인 근거",
+    "summary": "공식 페이지는 엠:리젠 프로그램을 초4~6으로 표시하고 해당 관을 오목로 300으로 명시합니다. 본관의 중·고등 시간표를 이 관에 옮기지 않았습니다.",
+    "url": "https://www.xn--oy2b23tugp1f.com/Location",
+    "shortSummary": null,
+    "checkedAt": "2026-09-20",
+    "kind": "official",
+    "sourceScope": "brand",
+    "subjects": [
+     "english"
+    ]
+   }
+  ]
+ },
+ {
   "academyId": "9929",
   "name": "청담어학원",
   "scope": "학원명·등록번호·주소를 대조한 학년 안내",
@@ -797,27 +818,6 @@
     "checkedAt": "2026-09-19",
     "kind": "directory",
     "sourceScope": "branch",
-    "subjects": [
-     "english"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000032508",
-  "name": "엠리젠앤리젠영어학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "공식 페이지는 엠:리젠 프로그램을 초4~6으로 표시하고 해당 관을 오목로 300으로 명시합니다. 본관의 중·고등 시간표를 이 관에 옮기지 않았습니다.",
-    "url": "https://www.xn--oy2b23tugp1f.com/Location",
-    "shortSummary": null,
-    "checkedAt": "2026-09-20",
-    "kind": "official",
-    "sourceScope": "brand",
     "subjects": [
      "english"
     ]
