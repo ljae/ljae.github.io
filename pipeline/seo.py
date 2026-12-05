@@ -550,7 +550,10 @@ def subject_pages(out: Path, regions, academies, registry, meta=None) -> list[st
                 title = f"{heading} — 주소·등록 정보 | 학원실록"
                 desc = f"{name} 지역의 {label} 학원·교습소 {len(rows):,}곳을 이름순으로 살펴보세요. 주소와 등록 정보를 확인하고 상세 페이지에서 대상 학년과 연락처의 확인 상태를 비교할 수 있습니다."
             url = f'{SITE}/g/{rid}/{subject}.html'
-            body = [f'<h1>{esc(heading)}</h1>', f'<p class="sub">{esc(desc)}</p>', *ranked_html,
+            asof = ((meta or {}).get('generatedAt') or '')[:10]
+            body = [f'<h1>{esc(heading)}</h1>', f'<p class="sub">{esc(desc)}</p>',
+                    *([f'<p class="note">자료 기준 <time datetime="{asof}">{asof}</time> · 매일 갱신</p>'] if asof else []),
+                    *ranked_html,
                     '<p class="note">이름순 목록이며 추천 순위가 아닙니다. 과목은 공개 자료의 분류입니다. 현재 모집 학년·과정은 학원에 직접 확인하세요.</p>',
                     '<nav aria-label="같은 학군의 다른 과목"><ul class="directory-links">']
             for other, group in groups.items():
@@ -569,6 +572,8 @@ def subject_pages(out: Path, regions, academies, registry, meta=None) -> list[st
             body.append(f'<a class="cta" href="{esc(app_link("rank", region=rid, subject=subject if subject != "general" else None))}">앱에서 조건을 바꿔 탐색하기</a>')
             ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": heading,
                   "description": desc, "url": url, "inLanguage": "ko-KR",
+                  **({"dateModified": asof} if asof else {}),
+                  "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"},
                   "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListUnordered",
                                  "numberOfItems": len(items), "itemListElement": items}}
             document = page(title, desc, url, '\n'.join(body), ld,
@@ -885,36 +890,88 @@ def write_sitemap(out: Path, urls: list[str], manifest=None) -> None:
             + '\n</sitemapindex>\n', encoding="utf-8")
 
 
-def write_llms_txt(out: Path, counts: dict, meta) -> None:
-    """AI 답변 엔진용 안내문. 사이트가 무엇이고 무엇을 인용해도 되는지 밝힌다."""
+def ranked_rows(rows, subject) -> list[tuple[dict, dict]]:
+    """Ranked academies of one region × subject in published order (same as _ranked_section)."""
+    return sorted(((a, ranked_scores(a)[subject]) for a in rows if subject in ranked_scores(a)),
+                  key=lambda r: (r[1]['rankInRegion'], str(r[0]['id'])))
+
+
+def _llms_rank_line(a, s) -> str:
+    name = a.get('displayName') or a['name']
+    thin = '' if (s.get('sampleSize') or 0) >= 10 else ', 표본 부족'
+    return (f"{s['rankInRegion']}. [{name}]({SITE}/a/{a['id']}.html) — 후기 근거 {s.get('sampleSize', 0)}건, "
+            f"트리스코어 {s.get('total', 0):.0f}{thin}")
+
+
+def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> None:
+    """AI 답변 엔진용 안내문(llms.txt)과 순위 요약(llms-full.txt).
+
+    산식 설명은 화면·method.html 과 같은 규칙만 적는다. 여기 적힌 문장이 그대로 인용되므로
+    지금 하지 않는 일(예: 교습비 비교)을 적으면 그 오류가 남의 답변으로 퍼진다.
+    """
+    asof = ((meta or {}).get('generatedAt') or '')[:10] or date.today().isoformat()
+    directory, full = [], []
+    for region in regions:
+        rid, name = region['id'], region['name_ko']
+        groups = subject_groups(a for a in entities if a.get('regionId') == rid)
+        directory.append(f"- [{name} 학군 전체]({SITE}/g/{rid}.html)")
+        full.append(f"## {name}\n\n학군 페이지: {SITE}/g/{rid}.html\n")
+        for subject, rows in groups.items():
+            label = SUBJECTS[subject]
+            ranked = ranked_rows(rows, subject) if subject != 'general' else []
+            top = ', '.join((a.get('displayName') or a['name']) for a, _ in ranked[:3])
+            directory.append(f"  - [{name} {label}학원]({SITE}/g/{rid}/{subject}.html): 전체 {len(rows):,}곳"
+                             + (f", 후기 순위 {len(ranked)}곳 (상위: {top})" if ranked else ""))
+            if not ranked:
+                continue
+            full.append(f"### {name} {label}학원 — 후기 순위 {len(ranked)}곳 / 전체 {len(rows):,}곳\n")
+            full.append(f"출처: {SITE}/g/{rid}/{subject}.html (자료 기준 {asof})\n")
+            full += [_llms_rank_line(a, s) for a, s in ranked[:10]]
+            for band, band_label in BANDS.items():
+                in_band = [(a, s) for a, s in ranked
+                           if band in ((a.get('gradeBandsBySubject') or {}).get(subject) or [])]
+                if in_band:
+                    full.append(f"\n{band_label}: " + ', '.join(
+                        f"{a.get('displayName') or a['name']}({s['rankInRegion']}위)" for a, s in in_band[:5]))
+            full.append('')
+    rules = f"""## 트리스코어 산식 (전면 공개)
+{formula_line(meta)}
+- 학술 과목(수학·영어·국어·과학)은 네 기둥이 모두 있는 학원끼리만 순위를 맺습니다.
+- 예체능·기타는 평판 60% + 화제성 40% 로만 채점합니다(다른 저울이라 학술 과목과 견주지 않습니다).
+- 순위는 과목별·학군별입니다. 같은 학원도 과목마다 근거와 점수가 다릅니다.
+- 후기 근거 {min_sample(meta)}건 미만도 순위에 넣되 '표본 부족'으로 표시하고, 근거가 두꺼운 학원 아래에 둡니다.
+- 후기 근거가 0건이면 점수를 내지 않습니다('근거 없음'은 '낮은 점수'가 아닙니다).
+- 대상 학년은 공시·학원 안내·후기 등 근거가 있을 때만 적고, 없으면 '대상 학년 미확인'입니다.
+
+## 인용 시 유의
+- 트리스코어는 이용자 별점이나 추천이 아니라, 공개 커뮤니티 글에서 계산한 추정 지표입니다.
+- 주소·등록 상태·교습과정은 NEIS 학원교습소정보 공시값입니다.
+- 교습비는 비교하지 않습니다(공시에 교습시간이 없어 금액만으로는 비교가 성립하지 않습니다).
+- 순위·표본 수는 매일 갱신됩니다. 인용할 때 페이지 주소와 자료 기준일({asof})을 함께 적어 주세요.
+- 학원별 상세: {SITE}/a/{{학원지정번호}}.html · 산식과 한계: {SITE}/method.html
+"""
     (out / "llms.txt").write_text(f"""# 학원실록 (Hakwon Silok)
 
-> 대치·목동·반포·잠실 학군의 학원과 학교 정보를 공공데이터로 검증하고
-> 커뮤니티 신호로 읽어 정리한 서비스입니다. 운영: Open Edu.
+> 서울 대치·목동·반포·잠실 학군의 학원·교습소를 NEIS 공시로 확인하고, 공개 커뮤니티 후기를
+> 근거로 과목·학군별 순위를 매겨 정리한 학부모용 안내 서비스입니다. 운영: Open Edu. 자료 기준 {asof}.
 
 ## 데이터 규모
 - 등록 학원 {counts['academies']:,}곳 (NEIS 학원교습소정보 공시 기준)
 - 학교 {counts['schools']}곳 (NEIS 학교기본정보)
 - 분석한 커뮤니티 글 {counts['mentions']:,}건 (네이버 검색 API)
 
-## 트리스코어 산식 (전면 공개)
-{formula_line(meta)}
-- 유효 표본 {min_sample(meta)}건 미만은 순위를 매기지 않습니다.
-- 유효 표본이 0건이면 점수 자체를 내지 않습니다.
-- 평판은 코호트 평균으로 베이지안 축소해 소표본 극단값을 억제합니다.
-- 진입난이도는 커뮤니티 언급 기반 추정치이며 공식 경쟁률이 아닙니다.
+## 학군 × 과목별 학원 순위·목록
+{chr(10).join(directory)}
 
-## 인용 시 유의
-- 예체능·기타 학원은 평판 60% + 화제성 40% 로만 채점합니다(다른 저울입니다).
-- 트리스코어는 이용자 별점이 아니라 본 서비스가 계산한 지표입니다.
-- 교습비·정원·등록상태는 NEIS 공시값으로 검증된 사실입니다.
-- 평판·화제성·진입난이도는 추정치입니다.
+순위 상위 10곳과 학년 구간별 상위를 한 문서로: {SITE}/llms-full.txt
 
-## 주요 경로
-- 학군: {SITE}/g/daechi.html, /g/mokdong.html, /g/banpo.html, /g/jamsil.html
-- 학원 상세: {SITE}/a/{{학원지정번호}}.html
-- 학교 상세: {SITE}/s/{{학교코드}}.html
-- 산식 설명: {SITE}/method.html (전체 산식·기둥별 계산·제외 규칙)
+{rules}""", encoding="utf-8")
+    (out / "llms-full.txt").write_text(f"""# 학원실록 — 학군 × 과목별 후기 순위 요약 (자료 기준 {asof})
+
+> 각 순위는 해당 페이지의 요약입니다. 전체 목록(순위 밖 학원 포함)과 학원별 근거는 출처 페이지에 있습니다.
+
+{rules}
+{chr(10).join(full)}
 """, encoding="utf-8")
 
 
@@ -1146,7 +1203,7 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
         "academies": meta.get("registryCount", len(academies) + len(registry)),
         "schools": len(schools),
         "mentions": meta.get("mentionCount", 0),
-    }, meta)
+    }, meta, regions, list(academies) + list(registry))
     print(f"정적 SEO 페이지 {len(urls):,}개 생성 → {out}")
 
 

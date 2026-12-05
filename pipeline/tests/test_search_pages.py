@@ -366,3 +366,16 @@ def test_moved_and_split_pages_point_to_their_successors(tmp_path):
     split = (tmp_path/'t/math_elementary.html').read_text()
     assert 'noindex, follow' in split and '/t/math_elem_low.html' in split and '/t/math_elem_high.html' in split
     assert not (tmp_path/'t/gone.html').exists()
+
+
+def test_llms_txt_states_only_current_rules_and_lists_topic_pages(tmp_path):
+    a = {**academy(), 'subjectScores': {'english': {'isRanked': True, 'rankInRegion': 1, 'sampleSize': 4, 'total': 61.2}},
+         'gradeBandsBySubject': {'english': ['high']}}
+    seo.write_llms_txt(tmp_path, {'academies': 1, 'schools': 0, 'mentions': 0},
+                       {'generatedAt': '2026-12-01T05:00:00+00:00'}, [{'id': 'banpo', 'name_ko': '반포'}], [a])
+    text = (tmp_path/'llms.txt').read_text()
+    assert 'https://openedu4u.com/g/banpo/english.html' in text and '2026-12-01' in text
+    assert '교습비는 비교하지 않습니다' in text and '교습비·정원·등록상태는' not in text
+    assert '미만은 순위를 매기지 않습니다' not in text
+    full = (tmp_path/'llms-full.txt').read_text()
+    assert '1. [테스트학원](https://openedu4u.com/a/100.html) — 후기 근거 4건, 트리스코어 61, 표본 부족' in full

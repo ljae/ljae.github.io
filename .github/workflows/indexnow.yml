@@ -1,0 +1,32 @@
+name: IndexNow ping
+
+# After a successful deploy, tell Bing (and other IndexNow engines) which pages changed.
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every sitemap URL"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for Pages to serve the new build
+        run: sleep 90
+      - name: Ping IndexNow
+        run: python3 pipeline/growth/indexnow.py ${{ inputs.all && '--all' || '' }}

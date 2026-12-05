@@ -5,4 +5,20 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
+# AI 검색·답변 엔진. 공개 페이지는 인용되라고 만든 것이다 — 막지 않는다.
+# 학습 수집기(GPTBot·ClaudeBot·Google-Extended 등)도 허용한다. 막으려면 여기서 Disallow 로 바꾼다.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+
+# 사이트 안내(AI 답변 엔진용): https://openedu4u.com/llms.txt · https://openedu4u.com/llms-full.txt
 Sitemap: https://openedu4u.com/sitemap.xml
