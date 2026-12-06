@@ -434,3 +434,19 @@ def test_site_chrome_does_not_move_semantic_lastmod(tmp_path):
     without = re.sub(r'<!-- site-chrome:start -->.*?<!-- site-chrome:end -->', '', with_chrome, flags=re.S)
     assert '/search.js' in with_chrome and 'role="search"' in with_chrome
     assert semantic_hash(with_chrome) == semantic_hash(without)
+
+
+def test_not_found_page_forwards_app_routes_to_hash_addresses():
+    """/rank 같은 앱 화면 주소는 정적 파일이 없어 404 가 된다. 404 가 앱 주소로 넘긴다."""
+    html = seo.not_found_page()
+    head = html[html.index("<head>"):html.index("</head>")]
+    script = head[head.index("<script>"):head.index("</script>")]
+    assert head.index("<script>") < head.index("<meta charset")  # 그리기 전에 넘긴다
+    pattern = re.search(r"if\((/.*/)\.test\(p\)\)", script).group(1)[1:-1]
+    rx = re.compile(pattern.replace("\\/", "/"))
+    for path in ("/rank", "/map", "/tree", "/calendar", "/academy/123", "/board/abc"):
+        assert rx.search(path), path
+    for path in ("/a/123.html", "/explore", "/rankings", ""):
+        assert not rx.search(path), path
+    assert "location.replace('/#'+p+location.search)" in script
+    assert "noindex, follow," in html

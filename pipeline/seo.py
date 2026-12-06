@@ -1323,6 +1323,28 @@ def retired_academy_notices(out: Path, record: dict, entities: dict, aliases: di
     return notices, names
 
 
+# 앱 화면 주소. 앱은 해시 주소(/#/rank)를 쓰므로 /rank 는 정적 파일이 없어 404 가 된다.
+# 404 페이지가 이 경로들만 앱 주소로 넘긴다 — 새 정적 페이지를 만들지 않으므로
+# 사이트 목록·사이트맵 검사와 부딪히지 않는다. 앱 라우터(app/lib/core/router.dart)에
+# 화면을 더하면 여기도 더할 것.
+APP_ROUTES = ("rank", "map", "tree", "calendar", "method", "board", "compare",
+              "feedback", "tell", "sources")
+APP_ROUTE_FORWARD = (
+    r"<script>(function(){var p=location.pathname.replace(/\/+$/,'');"
+    r"if(/^\/(" + "|".join(APP_ROUTES) + r")$|^\/(academy|board)\/[^/]+$/.test(p))"
+    r"location.replace('/#'+p+location.search);})();</script>"
+)
+
+
+def not_found_page() -> str:
+    html = page("페이지를 찾을 수 없습니다 | 학원실록", "학원 이름과 지역으로 다시 찾아보세요.",
+                f"{SITE}/404.html", '<h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.</p>'
+                f'<a class="cta" href="{SITE}/">학원 이름으로 다시 찾기</a>')
+    html = html.replace('index, follow,', 'noindex, follow,')
+    # 앱 화면이면 그리기 전에 넘긴다(head 맨 앞).
+    return html.replace('<head>', '<head>' + APP_ROUTE_FORWARD, 1)
+
+
 def legacy_pages(out: Path, record: dict) -> int:
     """Old non-academy paths: one successor gets a redirect page, several get a noindex hub."""
     written = 0
@@ -1445,10 +1467,7 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     # Only identity mappings are public. Search data and the private manifest stay outside _site.
     (out / "assets/assets/data/url_aliases.json").parent.mkdir(parents=True, exist_ok=True)
     (out / "assets/assets/data/url_aliases.json").write_text(json.dumps(aliases), encoding="utf-8")
-    not_found = page("페이지를 찾을 수 없습니다 | 학원실록", "학원 이름과 지역으로 다시 찾아보세요.",
-                     f"{SITE}/404.html", '<h1>페이지를 찾을 수 없습니다</h1><p>주소가 바뀌었거나 없는 페이지입니다.</p>'
-                     f'<a class="cta" href="{SITE}/">학원 이름으로 다시 찾기</a>')
-    (out / "404.html").write_text(not_found.replace('index, follow,', 'noindex, follow,'), encoding="utf-8")
+    (out / "404.html").write_text(not_found_page(), encoding="utf-8")
     print(f"정적 SEO 페이지 {len(urls):,}개 생성 → {out}")
 
 
