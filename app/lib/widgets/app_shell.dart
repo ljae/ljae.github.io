@@ -146,7 +146,8 @@ class _TopBar extends StatelessWidget {
     return Container(
       height: layout.barHeight,
       decoration: BoxDecoration(
-        color: AppColors.surfaceOn(dark),
+        // 첫 화면은 탐색판과 같은 순흑. 다른 화면은 판면 색 그대로.
+        color: location == '/' ? Colors.black : AppColors.surfaceOn(dark),
         // 계선 한 줄이 아니라 **굵은 획**으로 닫는다. 판면의 윗변이다.
         border: Border(
           bottom: BorderSide(
@@ -481,9 +482,14 @@ class _BottomBar extends StatelessWidget {
       child: Container(
         height: 62,
         decoration: BoxDecoration(
-          color: AppColors.surfaceOn(dark),
+          color: location == '/' ? Colors.black : AppColors.surfaceOn(dark),
           border: Border(
-            top: BorderSide(color: AppColors.inkOn(dark), width: AppRule.thin),
+            top: BorderSide(
+              color: location == '/'
+                  ? AppColors.ruleOn(dark)
+                  : AppColors.inkOn(dark),
+              width: AppRule.thin,
+            ),
           ),
         ),
         child: Row(
