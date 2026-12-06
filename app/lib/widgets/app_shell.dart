@@ -643,4 +643,7 @@ class AcademySearch extends SearchDelegate<String> {
 
 /// 탐색판 얼굴(순흑 · 카드 · 과목 그림)을 쓰는 화면. 첫 화면 · 학원 탐색 · 학원 상세.
 bool darkExplorePath(String path) =>
-    path == '/' || path == '/rank' || path.startsWith('/academy/');
+    path == '/' ||
+    path == '/rank' ||
+    path == '/map' ||
+    path.startsWith('/academy/');

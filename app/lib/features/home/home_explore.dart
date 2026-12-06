@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
+import '../../widgets/academy_mark.dart';
 
 /// 첫 화면의 탐색판 — 왼쪽 필터 + 카드 격자. 정적 /explore/ 와 같은 얼굴이다.
 ///
@@ -678,6 +679,17 @@ class RankCard extends StatelessWidget {
                               colors: [Color(0xCC000000), Color(0x00000000)],
                               stops: [0.0, 0.75],
                             ),
+                          ),
+                        ),
+                        // 학원마다 제 얼굴. 로고가 확인된 곳은 로고, 아니면
+                        // 글자 표식 — 모두 같은 크기의 정사각형이다.
+                        Positioned(
+                          top: narrowCard ? 10 : 14,
+                          right: narrowCard ? 10 : 14,
+                          child: AcademyMark(
+                            id: academy.id,
+                            name: academy.displayName,
+                            size: narrowCard || small ? 36 : 44,
                           ),
                         ),
                         Padding(

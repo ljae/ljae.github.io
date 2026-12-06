@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
+import '../../widgets/academy_mark.dart';
 import '../home/home_explore.dart';
 
 /// 학원 상세 머리 — 탐색판(첫 화면·학원 탐색)과 같은 얼굴.
@@ -200,15 +201,23 @@ class AcademyHero extends ConsumerWidget {
                         ),
                       ),
                     if (rank != null) const SizedBox(height: 10),
-                    Text(
-                      name,
-                      style: TextStyle(
-                        fontSize: narrow ? 28 : 40,
-                        height: 1.2,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -1.2,
-                        color: Colors.white,
-                      ),
+                    Row(
+                      children: [
+                        AcademyMark(id: id, name: name, size: narrow ? 48 : 64),
+                        SizedBox(width: narrow ? 12 : 16),
+                        Flexible(
+                          child: Text(
+                            name,
+                            style: TextStyle(
+                              fontSize: narrow ? 28 : 40,
+                              height: 1.2,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -1.2,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 14),
                     Wrap(
