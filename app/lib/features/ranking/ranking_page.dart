@@ -8,9 +8,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../data/source_notes.dart';
-import '../../widgets/academy_card.dart';
-import '../../widgets/annals.dart';
-import '../../widgets/subject_bar.dart';
+import '../home/home_explore.dart';
 import '../../widgets/common.dart';
 
 class RankingPage extends ConsumerStatefulWidget {
@@ -86,7 +84,10 @@ class _RankingPageState extends ConsumerState<RankingPage> {
                   a.address ?? '',
                 ].any((v) => v.toLowerCase().contains(_query)));
         ranked = ranked.where(matches).toList();
-        switch (_sort) {
+        final sort = !_isAcademic(subject) && _sort == _Sort.selectivity
+            ? _Sort.score
+            : _sort;
+        switch (sort) {
           case _Sort.score:
             break;
           case _Sort.positive:
@@ -162,74 +163,120 @@ class _RankingPageState extends ConsumerState<RankingPage> {
         final region = data.regionById[sel.regionId];
         final text = Theme.of(context).textTheme;
 
-        // 랭킹은 100곳이 넘는다. 카드마다 막대가 넷이라 한 번에 다 만들면
-        // 첫 스크롤이 걸린다. 보이는 것만 만든다.
-        return CustomScrollView(
+        final regionLabel = region?.nameKo ?? '전체 학군';
+        final notifier = ref.read(selectionProvider.notifier);
+        final width = MediaQuery.sizeOf(context).width;
+        final wide = width >= 1000;
+        final pad = width < 640 ? 16.0 : 40.0;
+        // 비학술 과목에는 진입난이도가 없다. 그 정렬을 고른 채 과목을 바꾸면
+        // 기본 정렬로 본다.
+        final sorts = [
+          (_Sort.score, '순위순'),
+          if (_isAcademic(subject)) (_Sort.selectivity, '진입난이도순'),
+          (_Sort.positive, '긍정률순'),
+          (_Sort.sample, '근거 많은 순'),
+        ];
+        final hasNotes = ranked.any(
+          (a) => !a.scoreFor(subject).isRanked && demandNotes[a.id] != null,
+        );
+
+        // 랭킹은 100곳이 넘는다. 보이는 카드만 만든다(SliverGrid).
+        final scroll = CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.only(top: AppSpace.lg),
-                child: ContentWidth(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      SectionHeader(
-                        '${region?.nameKo ?? "전체 학군"} 학원 탐색',
-                        kicker: spaced('학원 탐색'),
-                        subtitle:
-                            '선택한 학군·과목·학년의 학원을 보여줍니다. 대상 학년 미확인 학원은 별도 목록에서 확인할 수 있습니다.',
+                padding: EdgeInsets.fromLTRB(pad, wide ? 32 : 16, pad, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (!wide) ...[
+                      ExploreFacets(
+                        data: data,
+                        selection: sel,
+                        notifier: notifier,
+                        sidebar: false,
                       ),
-                      RankingDataNotice(generatedAt: data.meta.generatedAt),
-                      TextField(
+                      const SizedBox(height: 16),
+                    ],
+                    Text(
+                      '$regionLabel · ${gradeBandNames[sel.gradeBand] ?? ''} · ${subjectNames[subject] ?? ''}',
+                      style: text.headlineSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.8,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      '선택한 학군·과목·학년의 학원을 보여줍니다. 과목을 고르지 않은 전체 순위는 두지 않습니다 — 수학 학원과 미술 학원을 한 줄에 세우면 그 순위가 무엇을 뜻하는지 설명할 수 없습니다.',
+                      style: text.bodySmall,
+                    ),
+                    const SizedBox(height: 12),
+                    RankingDataNotice(generatedAt: data.meta.generatedAt),
+                    const SizedBox(height: 8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
+                      child: TextField(
                         onChanged: (value) =>
                             setState(() => _query = value.trim().toLowerCase()),
-                        decoration: const InputDecoration(
-                          labelText: '학원 목록 검색',
-                          hintText: '학원 이름·별칭 또는 도로명',
-                          prefixIcon: Icon(Icons.search),
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      // 과목을 고르지 않은 '전체 랭킹'은 두지 않는다.
-                      // 수학 학원과 미술 학원을 한 줄에 세우면 그 순위가
-                      // 무엇을 뜻하는지 설명할 수 없다.
-                      SubjectBar(
-                        selected: subject,
-                        onChanged: (v) => setState(() {
-                          if (v == null) return; // 랭킹은 '전체'를 두지 않는다
-                          ref.read(selectionProvider.notifier).setSubject(v);
-                          // 비학술 과목에는 없는 정렬이라 기본으로 되돌린다.
-                          if (!_isAcademic(v) && (_sort == _Sort.selectivity)) {
-                            _sort = _Sort.score;
-                          }
-                        }),
-                      ),
-                      const SizedBox(height: AppSpace.sm),
-                      _FilterBar(
-                        academic: _isAcademic(subject),
-                        sort: _sort,
-                        onlyVerified: _onlyVerified,
-                        onSort: (v) => setState(() => _sort = v),
-                        onVerified: (v) => setState(() => _onlyVerified = v),
-                      ),
-                      const SizedBox(height: AppSpace.md),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              '총 $total곳 · 순위 대상 ${ranked.where((a) => a.scoreFor(subject).isRanked).length}곳 · 대상 학년 미확인 ${unknownHits.length}곳',
-                              style: text.bodySmall,
+                        decoration: InputDecoration(
+                          hintText: '이 목록에서 학원 이름·별칭·도로명 찾기',
+                          prefixIcon: const Icon(Icons.search),
+                          filled: true,
+                          fillColor: const Color(0xFF1C1F26),
+                          isDense: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide.none,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide.none,
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(999),
+                            borderSide: BorderSide(
+                              color: AppColors.accentOn(true),
                             ),
                           ),
-                          TextButton(
-                            onPressed: () => context.go('/method'),
-                            child: const Text('평가 기준'),
-                          ),
-                        ],
+                        ),
                       ),
-                      const SizedBox(height: AppSpace.md),
-                    ],
-                  ),
+                    ),
+                    const SizedBox(height: 18),
+                    Wrap(
+                      spacing: 18,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        for (final (s, label) in sorts)
+                          _SortTab(
+                            label: label,
+                            selected: sort == s,
+                            onTap: () => setState(() => _sort = s),
+                          ),
+                        _VerifiedToggle(
+                          selected: _onlyVerified,
+                          onTap: () =>
+                              setState(() => _onlyVerified = !_onlyVerified),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            '총 $total곳 · 순위 대상 ${ranked.where((a) => a.scoreFor(subject).isRanked).length}곳 · 대상 학년 미확인 ${unknownHits.length}곳',
+                            style: text.bodySmall,
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () => context.go('/method'),
+                          child: const Text('평가 기준'),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                 ),
               ),
             ),
@@ -249,35 +296,45 @@ class _RankingPageState extends ConsumerState<RankingPage> {
                 ),
               ),
             if (ranked.isNotEmpty)
-              SliverList.builder(
-                itemCount: ranked.length,
-                itemBuilder: (context, i) {
-                  final academy = ranked[i];
-                  final marketNote = demandNotes[academy.id];
-                  final hasScoreRank = academy.scoreFor(subject).isRanked;
-                  return ContentWidth(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AcademyCard(
-                          key: ValueKey(academy.id),
-                          academy: academy,
-                          subject: subject,
-                          index: i,
-                          rank: rankOf[academy.id],
-                        ),
-                        if (!hasScoreRank && marketNote != null)
-                          Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                            child: Text(
-                              marketNote,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                },
+              SliverPadding(
+                padding: EdgeInsets.symmetric(horizontal: pad),
+                sliver: SliverLayoutBuilder(
+                  builder: (context, c) {
+                    final w = c.crossAxisExtent;
+                    final columns = w >= 1000
+                        ? 4
+                        : w >= 700
+                        ? 3
+                        : 2;
+                    final gap = w < 500 ? 12.0 : 22.0;
+                    final cardW = (w - (columns - 1) * gap) / columns;
+                    final tileH = cardW / (cardW < 200 ? 1.15 : 1.6);
+                    return SliverGrid(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: columns,
+                        crossAxisSpacing: gap,
+                        mainAxisSpacing: 26,
+                        mainAxisExtent: tileH + 150 + (hasNotes ? 52 : 0),
+                      ),
+                      delegate: SliverChildBuilderDelegate(
+                        childCount: ranked.length,
+                        (context, i) {
+                          final academy = ranked[i];
+                          return RankCard(
+                            key: ValueKey(academy.id),
+                            academy: academy,
+                            subject: subject,
+                            rank: rankOf[academy.id],
+                            regionLabel: regionLabel,
+                            note: academy.scoreFor(subject).isRanked
+                                ? null
+                                : demandNotes[academy.id],
+                          );
+                        },
+                      ),
+                    );
+                  },
+                ),
               ),
             if (unscoredHits.isNotEmpty) ...[
               _listHeader(
@@ -312,6 +369,33 @@ class _RankingPageState extends ConsumerState<RankingPage> {
                   ),
                 ),
               ),
+            const SliverToBoxAdapter(child: SizedBox(height: 48)),
+          ],
+        );
+        if (!wide) return scroll;
+        // 넓은 화면: 왼쪽 필터는 제자리에 두고 목록만 스크롤한다.
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 260,
+              child: SingleChildScrollView(
+                child: ExploreFacets(
+                  data: data,
+                  selection: sel,
+                  notifier: notifier,
+                  sidebar: true,
+                ),
+              ),
+            ),
+            Expanded(
+              child: DecoratedBox(
+                decoration: const BoxDecoration(
+                  border: Border(left: BorderSide(color: AppColors.darkLine)),
+                ),
+                child: scroll,
+              ),
+            ),
           ],
         );
       },
@@ -360,66 +444,65 @@ class _RankingPageState extends ConsumerState<RankingPage> {
   }
 }
 
-/// 상세 필터 줄. 데이터가 실제로 있는 축만 내놓는다 —
-/// 시설·셔틀 같은 항목은 수집원(NEIS)에 없으므로 필터로 만들지 않는다.
-/// 없는 데이터로 필터를 만들면 빈 화면만 남는다.
-class _FilterBar extends StatelessWidget {
-  final bool academic;
-  final _Sort sort;
-  final bool onlyVerified;
-  final ValueChanged<_Sort> onSort;
-  final ValueChanged<bool> onVerified;
-  const _FilterBar({
-    required this.academic,
-    required this.sort,
-    required this.onlyVerified,
-    required this.onSort,
-    required this.onVerified,
+class _SortTab extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  const _SortTab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        PopupMenuButton<_Sort>(
-          tooltip: '정렬 기준 선택',
-          initialValue: sort,
-          onSelected: onSort,
-          itemBuilder: (_) => [
-            const PopupMenuItem(value: _Sort.score, child: Text('트리스코어순')),
-            if (academic)
-              const PopupMenuItem(
-                value: _Sort.selectivity,
-                child: Text('진입난이도순'),
-              ),
-            const PopupMenuItem(value: _Sort.positive, child: Text('긍정률순')),
-            const PopupMenuItem(value: _Sort.sample, child: Text('근거 많은 순')),
-          ],
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.sort, size: 18),
-                const SizedBox(width: 8),
-                Text(switch (sort) {
-                  _Sort.score => '트리스코어순',
-                  _Sort.selectivity => '진입난이도순',
-                  _Sort.positive => '긍정률순',
-                  _Sort.sample => '근거 많은 순',
-                }),
-                const Icon(Icons.expand_more, size: 18),
-              ],
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    button: true,
+    child: InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 14.5,
+            fontWeight: FontWeight.w800,
+            color: selected ? AppColors.inkOn(true) : const Color(0xFF5D626D),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// 공식 검증(NEIS 대조) 학원만 보기. 정렬 줄 끝의 알약 하나.
+class _VerifiedToggle extends StatelessWidget {
+  final bool selected;
+  final VoidCallback onTap;
+  const _VerifiedToggle({required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    selected: selected,
+    button: true,
+    child: Material(
+      color: selected ? AppColors.inkOn(true) : const Color(0xFF1C1F26),
+      shape: const StadiumBorder(),
+      child: InkWell(
+        customBorder: const StadiumBorder(),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 7),
+          child: Text(
+            selected ? '✓ 공시 확인' : '공시 확인',
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w700,
+              color: selected ? Colors.black : AppColors.inkOn(true),
             ),
           ),
         ),
-        const Spacer(),
-        FilterChip(
-          label: const Text('공시 확인'),
-          selected: onlyVerified,
-          onSelected: onVerified,
-        ),
-      ],
-    );
-  }
+      ),
+    ),
+  );
 }

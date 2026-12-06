@@ -82,7 +82,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                 _explore();
               });
             }
-            return ListView(
+            final pinned = MediaQuery.sizeOf(context).width >= 1000;
+            final list = ListView(
               children: [
                 if (Env.parentOpeningEnabled)
                   ParentOpening(onExplore: _explore, onSearch: _search),
@@ -92,6 +93,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                   selection: selection,
                   notifier: notifier,
                   onSearch: _search,
+                  pinnedFacets: pinned,
                 ),
                 ContentWidth(
                   child: Padding(
@@ -184,6 +186,34 @@ class _HomePageState extends ConsumerState<HomePage> {
                         ),
                       ],
                     ),
+                  ),
+                ),
+              ],
+            );
+            if (!pinned) return list;
+            // 넓은 화면: 왼쪽 필터는 제자리, 목록만 스크롤한다.
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: 260,
+                  child: SingleChildScrollView(
+                    child: ExploreFacets(
+                      data: data,
+                      selection: selection,
+                      notifier: notifier,
+                      sidebar: true,
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: DecoratedBox(
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: AppColors.darkLine),
+                      ),
+                    ),
+                    child: list,
                   ),
                 ),
               ],

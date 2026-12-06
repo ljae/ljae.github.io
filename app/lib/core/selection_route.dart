@@ -45,6 +45,11 @@ class SelectionRoute extends ConsumerStatefulWidget {
 class _SelectionRouteState extends ConsumerState<SelectionRoute> {
   bool _ready = false;
   bool _applying = false;
+
+  /// 이 위젯이 선택을 따라 직접 고쳐 쓴 주소. 그 주소로 돌아온 것은 새 화면이
+  /// 아니므로 로딩을 다시 띄우지 않는다 — 띄우면 목록이 떨어졌다 붙으며 스크롤이
+  /// 맨 위로 튄다(왼쪽 필터를 누를 때마다 첫 화면으로 올라가던 원인).
+  Uri? _written;
   final _bucket = PageStorageBucket();
 
   @override
@@ -57,6 +62,7 @@ class _SelectionRouteState extends ConsumerState<SelectionRoute> {
   void didUpdateWidget(covariant SelectionRoute oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.uri != widget.uri) {
+      if (widget.uri == _written) return;
       _ready = false;
       _schedule();
     }
@@ -80,7 +86,8 @@ class _SelectionRouteState extends ConsumerState<SelectionRoute> {
     ref.listen(selectionProvider, (_, next) {
       if (_applying ||
           !_ready ||
-          GoRouter.of(context).routeInformationProvider.value.uri != widget.uri) {
+          GoRouter.of(context).routeInformationProvider.value.uri !=
+              widget.uri) {
         return;
       }
       final params = {
@@ -91,13 +98,18 @@ class _SelectionRouteState extends ConsumerState<SelectionRoute> {
       };
       if (params.containsKey('track')) params['track'] = next.trackId;
       final updated = widget.uri.replace(queryParameters: params);
-      if (updated != widget.uri) context.go(updated.toString());
+      if (updated != widget.uri) {
+        _written = updated;
+        context.go(updated.toString());
+      }
     });
     if (!_ready) return const ContentLoading();
     return PageStorage(
       bucket: _bucket,
       child: KeyedSubtree(
-        key: PageStorageKey(widget.uri.toString()),
+        // 조건(쿼리)이 아니라 화면(경로)마다 하나. 조건을 바꿀 때마다 새 키가
+        // 되면 저장된 스크롤 위치를 못 찾아 맨 위에서 다시 시작한다.
+        key: PageStorageKey(widget.uri.path),
         child: widget.child,
       ),
     );

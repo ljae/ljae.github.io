@@ -114,7 +114,7 @@ class _AppShellState extends ConsumerState<AppShell> {
     );
     // 첫 화면은 탐색판(정적 /explore/ 와 같은 어두운 얼굴)이라 머리띠까지 어둡게 맞춘다.
     // 다른 화면은 사용자의 밝기 설정을 그대로 따른다.
-    if (GoRouterState.of(context).uri.path != '/') return scaffold;
+    if (!darkExplorePath(GoRouterState.of(context).uri.path)) return scaffold;
     return Theme(
       data: buildTheme(
         dark: true,
@@ -147,7 +147,9 @@ class _TopBar extends StatelessWidget {
       height: layout.barHeight,
       decoration: BoxDecoration(
         // 첫 화면은 탐색판과 같은 순흑. 다른 화면은 판면 색 그대로.
-        color: location == '/' ? Colors.black : AppColors.surfaceOn(dark),
+        color: darkExplorePath(location)
+            ? Colors.black
+            : AppColors.surfaceOn(dark),
         // 계선 한 줄이 아니라 **굵은 획**으로 닫는다. 판면의 윗변이다.
         border: Border(
           bottom: BorderSide(
@@ -482,10 +484,12 @@ class _BottomBar extends StatelessWidget {
       child: Container(
         height: 62,
         decoration: BoxDecoration(
-          color: location == '/' ? Colors.black : AppColors.surfaceOn(dark),
+          color: darkExplorePath(location)
+              ? Colors.black
+              : AppColors.surfaceOn(dark),
           border: Border(
             top: BorderSide(
-              color: location == '/'
+              color: darkExplorePath(location)
                   ? AppColors.ruleOn(dark)
                   : AppColors.inkOn(dark),
               width: AppRule.thin,
@@ -636,3 +640,6 @@ class AcademySearch extends SearchDelegate<String> {
     );
   }
 }
+
+/// 탐색판 얼굴(순흑 · 왼쪽 필터 · 카드 격자)을 쓰는 화면. 첫 화면과 학원 탐색.
+bool darkExplorePath(String path) => path == '/' || path == '/rank';
