@@ -13,6 +13,7 @@ import 'package:edutree/data/parent_decision.dart';
 import 'package:edutree/data/repository.dart';
 import 'package:edutree/data/riding_plan.dart';
 import 'package:edutree/data/source_notes.dart';
+import 'package:edutree/features/home/home_explore.dart';
 import 'package:edutree/features/home/home_page.dart';
 import 'package:edutree/widgets/parent_journey.dart';
 import 'package:edutree/widgets/academy_card.dart';
@@ -229,7 +230,7 @@ void main() {
       expect(find.byType(ParentConcernBar), findsNothing);
       expect(find.text('숙제 부담부터 살펴보고 있어요'), findsNothing);
       expect(
-        tester.getTopLeft(find.text('어디에서, 무엇을 배우나요?')).dy,
+        tester.getTopLeft(find.byType(HomeExplore)).dy,
         inInclusiveRange(0, 250),
       );
       expect(find.text('학원명 또는 별칭을 입력하세요'), findsNothing);
