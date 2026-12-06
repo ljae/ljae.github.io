@@ -70,7 +70,7 @@ class _AppShellState extends ConsumerState<AppShell> {
       dataProvider.select((d) => d.value?.meta.isDemo == true),
     );
 
-    return Scaffold(
+    final scaffold = Scaffold(
       appBar: PreferredSize(
         // 머리띠 3px 이 늘 맨 위에 있다. 높이 계산에 반드시 더할 것 —
         // 빼먹으면 헤더가 3px 만큼 잘린다.
@@ -111,6 +111,15 @@ class _AppShellState extends ConsumerState<AppShell> {
           : null,
       // 상단에 메뉴를 못 넣는 폭에서는 하단 바가 대신한다.
       bottomNavigationBar: layout.showNav ? null : const _BottomBar(),
+    );
+    // 첫 화면은 탐색판(정적 /explore/ 와 같은 어두운 얼굴)이라 머리띠까지 어둡게 맞춘다.
+    // 다른 화면은 사용자의 밝기 설정을 그대로 따른다.
+    if (GoRouterState.of(context).uri.path != '/') return scaffold;
+    return Theme(
+      data: buildTheme(
+        dark: true,
+      ).copyWith(scaffoldBackgroundColor: Colors.black),
+      child: scaffold,
     );
   }
 }
