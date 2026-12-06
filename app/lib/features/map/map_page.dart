@@ -11,6 +11,7 @@ import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/annals_controls.dart';
 import '../../widgets/common.dart';
+import '../../widgets/explore_banner.dart';
 import 'naver_map.dart';
 
 /// 학군지도.
@@ -93,12 +94,20 @@ class _MapPageState extends ConsumerState<MapPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SectionHeader(
-                    '${region?.nameKo ?? ''} 학군지도',
+                  // 탐색판 얼굴의 머리. 수치는 지금 보이는 목록의 길이 그대로다.
+                  ExploreBanner(
+                    image: 'assets/brand/tile_map.webp',
+                    title: '${region?.nameKo ?? ''} 학군지도',
                     subtitle:
                         '학군은 학원이 아니라 학교로 정해집니다. '
                         '초·중·고 위치를 보고, 필요하면 학원을 겹쳐 보세요.',
+                    tags: [
+                      '학교 ${schools.length}곳',
+                      if (_showApartments) '아파트 ${apartments.length}단지',
+                      if (_showAcademies) '학원 ${academies.length}곳',
+                    ],
                   ),
+                  const SizedBox(height: AppSpace.lg),
                   // 학교급 탭과 겹쳐 보기 토글. 넓으면 한 줄, 좁으면 두 줄.
                   //
                   // 토글 둘이 고정폭(약 175px)이라 한 줄에 두면 375px 에서
