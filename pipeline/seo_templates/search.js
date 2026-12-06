@@ -89,13 +89,14 @@
   function search(d, opt) {
     var ts = tokens(opt.q), out = [], facets = facetWords(d);
     // '대치 수학' 이면 수학 순위로 줄 세운다(필터에 과목이 없을 때).
-    var subj = opt.subject || ts.map(function (t) { return facets[t]; }).filter(function (v) { return typeof v === 'string'; })[0] || '';
+    var R = [].concat(opt.region || []), SB = [].concat(opt.subject || []), BD = [].concat(opt.band || []);
+    var subj = (SB.length === 1 ? SB[0] : '') || ts.map(function (t) { return facets[t]; }).filter(function (v) { return typeof v === 'string'; })[0] || '';
     d.academies.forEach(function (a) {
-      if (opt.region && a.region !== opt.region) return;
-      if (opt.subject && (a.subjects || []).indexOf(opt.subject) < 0) return;
-      if (opt.band) {
-        var g = a.grades || {}, keys = opt.subject ? [opt.subject] : Object.keys(g);
-        if (!keys.some(function (k) { return (g[k] || []).indexOf(opt.band) >= 0; })) return;
+      if (R.length && R.indexOf(a.region) < 0) return;
+      if (SB.length && !SB.some(function (s) { return (a.subjects || []).indexOf(s) >= 0; })) return;
+      if (BD.length) {
+        var g = a.grades || {}, keys = SB.length ? SB : Object.keys(g);
+        if (!keys.some(function (k) { return BD.some(function (b) { return (g[k] || []).indexOf(b) >= 0; }); })) return;
       }
       var rank = subj ? (a.ranks || {})[subj] : a._best;
       if (opt.ranked && !rank) return;
@@ -171,50 +172,90 @@
   }
 
   // ---------- /explore/ ----------
-  function explore(form) {
-    var tbody = document.getElementById('explore-rows'), status = document.getElementById('explore-status');
-    if (!tbody) return;
-    var fields = ['q', 'region', 'subject', 'band', 'sort', 'ranked'], timer = null, LIMIT = 300;
-    var initialRows = tbody.innerHTML, initialStatus = status.textContent;
-    var params = new URLSearchParams(location.search);
-    fields.forEach(function (f) {
-      var el = form.elements[f]; if (!el || !params.has(f)) return;
-      if (el.type === 'checkbox') el.checked = params.get(f) === '1'; else el.value = params.get(f);
+  var TONE = { math: 's-math', english: 's-english', korean: 's-korean', science: 's-science', arts: 's-arts', etc: 's-etc' };
+  function card(d, x, q) {
+    var a = x.a, r = x.rank, g = a.grades || {}, bands = [];
+    (x.subject && g[x.subject] ? [x.subject] : Object.keys(g)).forEach(function (k) {
+      (g[k] || []).forEach(function (b) { if (bands.indexOf(b) < 0) bands.push(b); });
     });
-    var header = document.getElementById('site-q');
-    if (header && params.get('q')) header.value = params.get('q');
+    var order = Object.keys(d.bands);
+    bands.sort(function (p, q2) { return order.indexOf(p) - order.indexOf(q2); });
+    var tone = TONE[x.subject] || TONE[(a.subjects || [])[0]] || 's-general';
+    var reg = esc(d.regions[a.region] || '');
+    var top = r ? '<span class="rk">' + r.rank + '</span><span class="rk-l">' + reg + ' ' + esc(d.subjects[x.subject] || '') + ' · ' + (r.of || '?') + '곳 중</span>'
+                : '<span class="rk none">—</span><span class="rk-l">' + reg + ' · 순위 없음</span>';
+    var subs = (a.subjects || []).filter(function (s) { return s !== 'general'; }).map(function (s) { return d.subjects[s]; }).join(', ');
+    var sample = r ? r.sample : (a.sample || 0);
+    return '<li class="card"><a href="' + esc(a.url) + '"><div class="card-top ' + tone + '">' + top + '</div>'
+      + '<div class="card-body"><b class="card-name">' + mark(a.name, q) + '</b>'
+      + '<span class="card-sub">' + esc(subs || '과목 미확인') + '</span>'
+      + '<span class="card-meta">' + (sample ? '후기 근거 ' + sample + '건' : '후기 근거 없음') + (r && r.thinSample ? '<span class="tag">표본 부족</span>' : '') + '</span>'
+      + '<span class="chips">' + bands.map(function (b) { return '<span class="chip">' + esc(d.bands[b]) + '</span>'; }).join('') + '</span>'
+      + '</div></a></li>';
+  }
+
+  function explore(form) {
+    var grid = document.getElementById('explore-rows'), status = document.getElementById('explore-status');
+    var header = document.getElementById('site-q'), sortBtns = document.querySelectorAll('.sort [data-sort]');
+    if (!grid) return;
+    var initialRows = grid.innerHTML, initialStatus = status.textContent, timer = null, LIMIT = 240, sort = '';
+    var MULTI = ['region', 'subject', 'band'];
+    var params = new URLSearchParams(location.search);
+    MULTI.forEach(function (f) {
+      var vals = (params.get(f) || '').split(',').filter(Boolean);
+      form.querySelectorAll('input[name=' + f + ']').forEach(function (el) { el.checked = vals.indexOf(el.value) >= 0; });
+    });
+    form.querySelector('input[name=ranked]').checked = params.get('ranked') === '1';
+    sort = params.get('sort') || '';
+    if (header) header.value = params.get('q') || '';
     function opts() {
-      var o = {};
-      fields.forEach(function (f) { var el = form.elements[f]; o[f] = el.type === 'checkbox' ? el.checked : el.value; });
+      var o = { q: header ? header.value : '', sort: sort, ranked: form.querySelector('input[name=ranked]').checked };
+      MULTI.forEach(function (f) {
+        o[f] = Array.prototype.filter.call(form.querySelectorAll('input[name=' + f + ']'), function (el) { return el.checked; })
+          .map(function (el) { return el.value; });
+      });
       return o;
     }
     function sync(o) {
       var p = new URLSearchParams();
-      fields.forEach(function (f) { if (o[f]) p.set(f, o[f] === true ? '1' : o[f]); });
+      if (o.q) p.set('q', o.q);
+      MULTI.forEach(function (f) { if (o[f].length) p.set(f, o[f].join(',')); });
+      if (o.ranked) p.set('ranked', '1');
+      if (o.sort) p.set('sort', o.sort);
       var qs = p.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
+      sortBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sort') === o.sort ? 'true' : 'false'); });
+    }
+    // 필터마다 '그 필터만 빼고' 걸었을 때의 수 — 고르면 몇 곳이 되는지 미리 보인다.
+    function counts(d, o) {
+      MULTI.concat(['ranked']).forEach(function (f) {
+        var base = Object.assign({}, o, { q: o.q });
+        base[f] = f === 'ranked' ? false : [];
+        var res = search(d, base);
+        form.querySelectorAll('[data-count^="' + f + ':"]').forEach(function (el) {
+          var v = el.getAttribute('data-count').split(':')[1], n = 0;
+          res.forEach(function (x) {
+            var a = x.a;
+            if (f === 'region' ? a.region === v
+              : f === 'subject' ? (a.subjects || []).indexOf(v) >= 0
+              : f === 'band' ? Object.keys(a.grades || {}).some(function (k) { return a.grades[k].indexOf(v) >= 0; })
+              : !!a._best) n++;
+          });
+          el.textContent = n.toLocaleString('ko-KR');
+          el.parentNode.classList.toggle('zero', n === 0);
+        });
+      });
     }
     function run() {
       var o = opts();
       sync(o);
-      var any = o.q || o.region || o.subject || o.band || o.ranked || o.sort;
-      if (!any) { tbody.innerHTML = initialRows; status.textContent = initialStatus; return; } // 처음 화면은 HTML 의 순위표.
+      var any = o.q || o.region.length || o.subject.length || o.band.length || o.ranked || o.sort;
       load().then(function (d) {
+        counts(d, o);
+        if (!any) { grid.innerHTML = initialRows; status.textContent = initialStatus; return; }
         var t0 = performance.now(), res = search(d, o), ms = Math.max(1, Math.round(performance.now() - t0));
-        tbody.innerHTML = res.slice(0, LIMIT).map(function (x) {
-          var a = x.a, g = a.grades || {}, bands = [];
-          (o.subject ? [o.subject] : Object.keys(g)).forEach(function (k) {
-            (g[k] || []).forEach(function (b) { if (bands.indexOf(b) < 0) bands.push(b); });
-          });
-          bands.sort(function (p, q2) { return Object.keys(d.bands).indexOf(p) - Object.keys(d.bands).indexOf(q2); });
-          var r = x.rank, subj = (a.subjects || []).map(function (s) { return d.subjects[s]; }).filter(Boolean).join(', ');
-          return '<tr><td><a href="' + esc(a.url) + '">' + mark(a.name, o.q) + '</a><small>' + esc(a.address || '') + '</small></td>'
-            + '<td>' + esc(d.regions[a.region] || '') + '</td>'
-            + '<td>' + (r ? '<span class="rank' + (r.rank === 1 ? ' top' : '') + '">' + rankLabel(d, r, x.subject) + '</span><small>/' + (r.of || '?') + '곳</small>'
-              + (r.thinSample ? ' <span class="tag">표본 부족</span>' : '') : '<span class="muted">' + esc(subj || '과목 미확인') + '</span>') + '</td>'
-            + '<td class="num">' + (a.sample || '—') + '</td>'
-            + '<td>' + (esc(bands.map(function (b) { return d.bands[b]; }).join(', ')) || '<span class="muted">미확인</span>') + '</td></tr>';
-        }).join('') || '<tr><td colspan="5" class="empty">맞는 학원이 없습니다. 필터를 풀거나 초성·동네 이름으로 찾아 보세요.</td></tr>';
+        grid.innerHTML = res.slice(0, LIMIT).map(function (x) { return card(d, x, o.q); }).join('')
+          || '<li class="empty">맞는 학원이 없습니다. 필터를 풀거나 초성·동네 이름으로 찾아 보세요.</li>';
         status.textContent = res.length.toLocaleString('ko-KR') + '곳 · ' + ms + 'ms'
           + (res.length > LIMIT ? ' · 위 ' + LIMIT + '곳만 표시' : '')
           + ' · 순위는 추정 지표이며 추천이 아닙니다.';
@@ -222,11 +263,11 @@
     }
     form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
     form.addEventListener('change', run);
-    form.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
+    sortBtns.forEach(function (b) { b.addEventListener('click', function () { sort = b.getAttribute('data-sort'); run(); }); });
     if (header) {
-      // 이 페이지에서는 헤더 검색창이 표를 직접 거른다.
       var hq = header.closest('form');
-      hq.addEventListener('submit', function (e) { e.preventDefault(); form.elements.q.value = header.value; run(); });
+      hq.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+      header.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 60); });
     }
     run();
   }
@@ -236,7 +277,7 @@
       var tag = (e.target.tagName || '').toLowerCase(), typing = tag === 'input' || tag === 'select' || tag === 'textarea' || e.target.isContentEditable;
       var k = (e.key === '/' && !typing) || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k');
       if (!k) return;
-      var target = document.querySelector('#explore input[name=q]') || document.getElementById('site-q');
+      var target = document.getElementById('site-q');
       if (target) { e.preventDefault(); target.focus(); target.select(); }
     });
   }
