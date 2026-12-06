@@ -15,12 +15,16 @@ class HomeExplore extends StatefulWidget {
   final Selection selection;
   final SelectionNotifier notifier;
   final VoidCallback onSearch;
+
+  /// 필터가 바깥(왼쪽 고정 열)에 있다. 이때는 칩·사이드바를 그리지 않는다.
+  final bool pinnedFacets;
   const HomeExplore({
     super.key,
     required this.data,
     required this.selection,
     required this.notifier,
     required this.onSearch,
+    this.pinnedFacets = false,
   });
 
   @override
@@ -31,16 +35,7 @@ enum _Sort { rank, sample, name }
 
 class _HomeExploreState extends State<HomeExplore> {
   _Sort _sort = _Sort.rank;
-  static const _bands = ['elem_low', 'elem_high', 'middle', 'high'];
   static const _shown = 12;
-
-  int _count({String? region, String? subject, String? band}) => widget.data
-      .ranking(
-        regionId: region ?? widget.selection.regionId,
-        subject: subject ?? widget.selection.subject,
-        gradeBand: band ?? widget.selection.gradeBand,
-      )
-      .length;
 
   @override
   Widget build(BuildContext context) {
@@ -75,45 +70,11 @@ class _HomeExploreState extends State<HomeExplore> {
             .compareTo(a.scoreFor(sel.subject).sampleSize),
       );
 
-    final groups = <_FacetGroup>[
-      _FacetGroup('학군', [
-        for (final r in data.regions)
-          _FacetOption(
-            r.nameKo,
-            _count(region: r.id),
-            sel.regionId == r.id,
-            () => widget.notifier.setRegion(r.id),
-          ),
-        _FacetOption(
-          '전체 학군',
-          _count(region: 'all'),
-          sel.regionId == 'all',
-          () => widget.notifier.setRegion('all'),
-        ),
-      ]),
-      _FacetGroup('학년', [
-        for (final b in _bands)
-          _FacetOption(
-            gradeBandNames[b] ?? b,
-            _count(band: b),
-            sel.gradeBand == b,
-            () => widget.notifier.setGradeBand(b),
-          ),
-      ]),
-      _FacetGroup('과목', [
-        for (final s in subjectOrder)
-          _FacetOption(
-            subjectNames[s] ?? s,
-            _count(subject: s),
-            sel.subject == s,
-            () => widget.notifier.setSubject(s),
-          ),
-      ]),
-    ];
+    final groups = _exploreFacetGroups(data, sel, widget.notifier);
 
     return LayoutBuilder(
       builder: (context, c) {
-        final wide = c.maxWidth >= 1000;
+        final wide = c.maxWidth >= (widget.pinnedFacets ? 740 : 1000);
         final pad = c.maxWidth < 640 ? 16.0 : 40.0;
         final main = Padding(
           padding: EdgeInsets.fromLTRB(pad, wide ? 32 : 20, pad, 0),
@@ -177,6 +138,9 @@ class _HomeExploreState extends State<HomeExplore> {
             ],
           ),
         );
+        // 넓은 화면에서는 필터를 페이지(HomePage)가 왼쪽에 고정해 둔다 —
+        // 목록과 함께 스크롤되면 아래에서 조건을 바꿀 수 없다.
+        if (widget.pinnedFacets) return main;
         if (!wide) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -643,12 +607,16 @@ class RankCard extends StatelessWidget {
   final String subject;
   final int? rank;
   final String regionLabel;
+
+  /// 카드 아래 덧붙이는 한 줄(예: 점수 순위 미산정 학원의 근거 요약).
+  final String? note;
   const RankCard({
     super.key,
     required this.academy,
     required this.subject,
     required this.rank,
     required this.regionLabel,
+    this.note,
   });
 
   @override
@@ -681,7 +649,7 @@ class RankCard extends StatelessWidget {
                 return AspectRatio(
                   aspectRatio: narrowCard ? 1.15 : 16 / 10,
                   child: Container(
-                    padding: EdgeInsets.all(narrowCard ? 12 : 18),
+                    clipBehavior: Clip.antiAlias,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(20),
                       gradient: LinearGradient(
@@ -690,54 +658,83 @@ class RankCard extends StatelessWidget {
                         colors: [deep, tone],
                       ),
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: Alignment.centerLeft,
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: rank != null ? '$rank' : '—',
-                                  style: TextStyle(
-                                    fontSize: narrowCard || small ? 36 : 50,
-                                    height: 1,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -2.5,
-                                    color: rank != null
-                                        ? Colors.white
-                                        : Colors.white54,
-                                    fontFeatures: const [
-                                      FontFeature.tabularFigures(),
-                                    ],
-                                  ),
-                                ),
-                                if (rank != null)
-                                  const TextSpan(
-                                    text: ' 위',
-                                    style: TextStyle(
-                                      fontSize: 17,
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                              ],
+                        // 과목 대표 그림(Google Flow 로 만든 서비스 브랜드 그림).
+                        // 학원 로고가 아니다 — 남의 상표를 지어 그리지 않는다.
+                        Image.asset(
+                          subjectTileImage(subject),
+                          fit: BoxFit.cover,
+                          alignment: Alignment.centerRight,
+                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        ),
+                        // 왼쪽을 어둡게 눌러 등수가 그림 위에서도 읽히게 한다.
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.centerLeft,
+                              end: Alignment.centerRight,
+                              colors: [Color(0xCC000000), Color(0x00000000)],
+                              stops: [0.0, 0.75],
                             ),
                           ),
                         ),
-                        Text(
-                          rank != null
-                              ? '$regionLabel · ${subjectNames[subject] ?? ''}'
-                              : '표본 부족 · 등수 없음',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.white70,
+                        Padding(
+                          padding: EdgeInsets.all(narrowCard ? 12 : 18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: Alignment.centerLeft,
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: rank != null ? '$rank' : '',
+                                        style: TextStyle(
+                                          fontSize: narrowCard || small
+                                              ? 36
+                                              : 50,
+                                          height: 1,
+                                          fontWeight: FontWeight.w900,
+                                          letterSpacing: -2.5,
+                                          color: rank != null
+                                              ? Colors.white
+                                              : Colors.white54,
+                                          fontFeatures: const [
+                                            FontFeature.tabularFigures(),
+                                          ],
+                                        ),
+                                      ),
+                                      if (rank != null)
+                                        const TextSpan(
+                                          text: ' 위',
+                                          style: TextStyle(
+                                            fontSize: 17,
+                                            fontWeight: FontWeight.w800,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                rank != null
+                                    ? '$regionLabel · ${subjectNames[subject] ?? ''}'
+                                    : '표본 부족 · 등수 없음',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                  color: Colors.white70,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ],
@@ -768,6 +765,15 @@ class RankCard extends StatelessWidget {
                         : '후기 근거 없음',
                     style: text.bodySmall,
                   ),
+                  if (note != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      note!,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall?.copyWith(fontSize: 11.5),
+                    ),
+                  ],
                   if (bands.isNotEmpty) ...[
                     const SizedBox(height: 6),
                     Wrap(
@@ -804,5 +810,91 @@ class RankCard extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// 과목 타일 그림. 그림이 없는 과목은 기타 그림을 쓴다.
+String subjectTileImage(String? subject) => switch (subject) {
+  'math' ||
+  'english' ||
+  'korean' ||
+  'science' ||
+  'arts' => 'assets/brand/tile_$subject.webp',
+  _ => 'assets/brand/tile_etc.webp',
+};
+
+const _exploreBands = ['elem_low', 'elem_high', 'middle', 'high'];
+
+/// 학군·학년·과목 선택지와 각 선택지의 학원 수. 숫자는 다른 조건을 그대로
+/// 두고 그것 하나만 바꿨을 때 첫 화면·랭킹 순위층에 서는 학원 수다.
+List<_FacetGroup> _exploreFacetGroups(
+  EduTreeData data,
+  Selection sel,
+  SelectionNotifier notifier,
+) {
+  int count({String? region, String? subject, String? band}) => data
+      .ranking(
+        regionId: region ?? sel.regionId,
+        subject: subject ?? sel.subject,
+        gradeBand: band ?? sel.gradeBand,
+      )
+      .length;
+  return [
+    _FacetGroup('학군', [
+      for (final r in data.regions)
+        _FacetOption(
+          r.nameKo,
+          count(region: r.id),
+          sel.regionId == r.id,
+          () => notifier.setRegion(r.id),
+        ),
+      _FacetOption(
+        '전체 학군',
+        count(region: 'all'),
+        sel.regionId == 'all',
+        () => notifier.setRegion('all'),
+      ),
+    ]),
+    _FacetGroup('학년', [
+      for (final b in _exploreBands)
+        _FacetOption(
+          gradeBandNames[b] ?? b,
+          count(band: b),
+          sel.gradeBand == b,
+          () => notifier.setGradeBand(b),
+        ),
+    ]),
+    _FacetGroup('과목', [
+      for (final s in subjectOrder)
+        _FacetOption(
+          subjectNames[s] ?? s,
+          count(subject: s),
+          sel.subject == s,
+          () => notifier.setSubject(s),
+        ),
+    ]),
+  ];
+}
+
+/// 탐색 필터. [sidebar] 면 왼쪽 세로 목록(넓은 화면), 아니면 칩 줄(휴대폰).
+class ExploreFacets extends StatelessWidget {
+  final EduTreeData data;
+  final Selection selection;
+  final SelectionNotifier notifier;
+  final bool sidebar;
+  const ExploreFacets({
+    super.key,
+    required this.data,
+    required this.selection,
+    required this.notifier,
+    required this.sidebar,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final groups = _exploreFacetGroups(data, selection, notifier);
+    return sidebar
+        ? _FacetSidebar(groups: groups)
+        : _FacetChips(groups: groups);
   }
 }

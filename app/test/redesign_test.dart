@@ -8,10 +8,10 @@ import 'package:go_router/go_router.dart';
 import 'package:edutree/core/theme.dart';
 import 'package:edutree/data/models.dart';
 import 'package:edutree/data/repository.dart';
+import 'package:edutree/features/home/home_explore.dart';
 import 'package:edutree/features/home/home_page.dart';
 import 'package:edutree/features/ranking/ranking_page.dart';
 import 'package:edutree/widgets/app_shell.dart';
-import 'package:edutree/widgets/subject_bar.dart';
 
 void main() {
   dynamic read(String name) =>
@@ -75,7 +75,10 @@ void main() {
           router.go('/rank');
           await tester.pumpAndSettle();
           expect(
-            tester.widget<SubjectBar>(find.byType(SubjectBar)).selected,
+            tester
+                .widget<ExploreFacets>(find.byType(ExploreFacets).first)
+                .selection
+                .subject,
             'english',
           );
           expect(find.textContaining('원출처로 비교'), findsNothing);

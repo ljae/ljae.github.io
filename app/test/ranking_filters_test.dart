@@ -1,13 +1,13 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:edutree/features/home/home_explore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:edutree/core/theme.dart';
 import 'package:edutree/data/models.dart';
 import 'package:edutree/data/repository.dart';
 import 'package:edutree/features/ranking/ranking_page.dart';
-import 'package:edutree/widgets/academy_card.dart';
 
 void main() {
   Academy academy(String id, double total, bool verified) => Academy.fromJson({
@@ -62,8 +62,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      AcademyCard cardB() =>
-          tester.widget<AcademyCard>(find.byKey(const ValueKey('B')));
+      RankCard cardB() =>
+          tester.widget<RankCard>(find.byKey(const ValueKey('B')));
       expect(cardB().rank, 2);
       await tester.tap(find.text('공시 확인'));
       await tester.pumpAndSettle();
@@ -74,7 +74,7 @@ void main() {
       expect(cardB().rank, 2);
       await tester.enterText(find.byType(TextField), '없는학원');
       await tester.pumpAndSettle();
-      expect(find.byType(AcademyCard), findsNothing);
+      expect(find.byType(RankCard), findsNothing);
       expect(find.textContaining('조건에 맞는 분석 결과가 없습니다'), findsOneWidget);
     },
   );
@@ -149,7 +149,7 @@ void main() {
       expect(find.byKey(const ValueKey('unknownListed')), findsOneWidget);
       expect(find.byKey(const ValueKey('registered')), findsOneWidget);
       expect(find.byKey(const ValueKey('highOnly')), findsNothing);
-      expect(find.byType(AcademyCard), findsNothing);
+      expect(find.byType(RankCard), findsNothing);
       expect(find.textContaining('조건에 맞는 분석 결과가 없습니다'), findsNothing);
       await tester.tap(find.text('공시 확인'));
       await tester.pumpAndSettle();
