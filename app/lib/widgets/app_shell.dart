@@ -641,5 +641,6 @@ class AcademySearch extends SearchDelegate<String> {
   }
 }
 
-/// 탐색판 얼굴(순흑 · 왼쪽 필터 · 카드 격자)을 쓰는 화면. 첫 화면과 학원 탐색.
-bool darkExplorePath(String path) => path == '/' || path == '/rank';
+/// 탐색판 얼굴(순흑 · 카드 · 과목 그림)을 쓰는 화면. 첫 화면 · 학원 탐색 · 학원 상세.
+bool darkExplorePath(String path) =>
+    path == '/' || path == '/rank' || path.startsWith('/academy/');

@@ -16,6 +16,7 @@ import '../../widgets/annals.dart';
 import '../../widgets/common.dart';
 import '../../data/claim_disputes.dart';
 import '../../data/corrections.dart';
+import 'academy_hero.dart';
 import '../../data/leveltests.dart';
 import '../../data/reservations.dart';
 import '../../widgets/contact.dart';
@@ -116,20 +117,19 @@ class _RegistryBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TextButton.icon(
-                onPressed: () => context.go('/rank?region=${entry.regionId}'),
-                icon: const Icon(Icons.arrow_back, size: 16),
-                label: Text('$region 학원 탐색'),
+              AcademyHero(
+                id: entry.id,
+                name: entry.displayName,
+                regionId: entry.regionId,
+                subjects: entry.subjects,
+                verified: entry.isVerified,
+                registryOnly: true,
+                backLabel: '$region 학원 탐색',
+                onBack: () => context.go('/rank?region=${entry.regionId}'),
               ),
               const SizedBox(height: AppSpace.md),
-              Text(entry.displayName, style: text.headlineLarge),
               CompareButton(academyId: entry.id),
               AcademyDecisionSection(detail: AcademyDetail.listed(entry)),
-              const SizedBox(height: AppSpace.sm),
-              Text(
-                '$region · ${orderedSubjects(entry.subjects).map((s) => subjectNames[s] ?? '과목 미확인').join(' · ')}',
-                style: text.bodyLarge,
-              ),
               const SizedBox(height: AppSpace.lg),
               Card(
                 child: Padding(
@@ -242,48 +242,18 @@ class _Body extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // ── 헤더 · 탐색판과 같은 얼굴 ───────────────────────
+              AcademyHero(
+                id: academy.id,
+                name: academy.displayName,
+                regionId: academy.regionId,
+                subjects: academy.subjects,
+                verified: academy.isVerified,
+                backLabel: '학원 탐색으로',
+                onBack: () => context.go('/rank'),
+              ),
+              const SizedBox(height: AppSpace.md),
               CompareButton(academyId: academy.id),
-              TextButton.icon(
-                onPressed: () => context.go('/rank'),
-                icon: const Icon(Icons.arrow_back, size: 16),
-                label: const Text('학원 탐색으로'),
-                style: TextButton.styleFrom(padding: EdgeInsets.zero),
-              ),
-              const SizedBox(height: AppSpace.sm),
-
-              // ── 헤더 ────────────────────────────────────────
-              Wrap(
-                spacing: AppSpace.lg,
-                runSpacing: AppSpace.md,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 560),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(academy.displayName, style: text.headlineLarge),
-                        const SizedBox(height: AppSpace.sm),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            if (region != null)
-                              Chip2(region.nameKo, color: AppColors.navy),
-                            for (final s in orderedSubjects(academy.subjects))
-                              Chip2(
-                                subjectNames[s] ?? s,
-                                color: AppColors.subjectOn(s, dark),
-                              ),
-                            VerifiedChip(verified: academy.isVerified),
-                          ],
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpace.lg),
 
               // ── 전화 · 학원 홈페이지 ────────────────────────
               // 학부모가 다음에 하는 일은 둘이다. 전화번호를 글자로만
