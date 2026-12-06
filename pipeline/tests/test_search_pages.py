@@ -1,6 +1,7 @@
 """Search landing pages must retain useful facts and stable identities."""
 from copy import deepcopy
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -379,3 +380,55 @@ def test_llms_txt_states_only_current_rules_and_lists_topic_pages(tmp_path):
     assert '미만은 순위를 매기지 않습니다' not in text
     full = (tmp_path/'llms-full.txt').read_text()
     assert '1. [테스트학원](https://openedu4u.com/a/100.html) — 후기 근거 4건, 트리스코어 61, 표본 부족' in full
+
+
+
+# --- 검색 색인 · 학원별 JSON · /explore/ (2026-12-06) ---
+
+def ranked_academy(aid='200'):
+    a = academy(aid)
+    a.update(name='대치테스트수학학원', displayName='테스트수학', regionId='banpo', subjects=['math'],
+             score={'sampleSize': 30, 'total': 61.2, 'isRanked': True},
+             subjectScores={'math': {'isRanked': True, 'rankInRegion': 1, 'regionRankedCount': 9,
+                                     'sampleSize': 30, 'total': 61.2}},
+             gradeTarget={'bandBasis': {'math': {'middle': 'registered'}}},
+             evidence=[{'url': 'https://blog.example/1', 'title': '후기'}, {'url': 'javascript:x'}])
+    return a
+
+
+REGIONS = [{'id': 'banpo', 'name_ko': '반포'}]
+
+
+def test_search_index_carries_page_facts_and_no_score_without_evidence(tmp_path):
+    ranked, bare = ranked_academy(), academy('100')
+    index = seo.agent_data(tmp_path, [ranked], [bare], REGIONS, {'generatedAt': '2026-12-06T00:00:00'})
+    rows = {r['id']: r for r in json.loads((tmp_path/'search-index.json').read_text())['academies']}
+    assert index['count'] == 2
+    assert rows['200']['ranks']['math'] == {'rank': 1, 'of': 9, 'sample': 30, 'score': 61.2, 'thinSample': False}
+    assert rows['200']['grades'] == {'math': ['middle']}
+    assert rows['200']['registeredName'] == '대치테스트수학학원'
+    # Registry-only academy: no score, no grades, no sample — unknown stays unknown.
+    assert 'ranks' not in rows['100'] and 'grades' not in rows['100'] and 'sample' not in rows['100']
+    detail = json.loads((tmp_path/'a/100.json').read_text())
+    assert detail['score'] is None and detail['evidence'] == []
+    assert detail['canonicalPath'] == '/a/100.html'
+    ranked_detail = json.loads((tmp_path/'a/200.json').read_text())
+    assert [e['url'] for e in ranked_detail['evidence']] == ['https://blog.example/1']
+
+
+def test_explore_page_lists_ranked_rows_and_declares_search(tmp_path):
+    urls = seo.explore_page(tmp_path, REGIONS, [ranked_academy()], [academy('100')])
+    html = (tmp_path/'explore/index.html').read_text()
+    assert urls == ['https://openedu4u.com/explore/']
+    assert 'href="/a/200.html"' in html and '수학 1위' in html
+    assert 'href="/a/100.html"' not in html  # 순위 없는 학원은 처음 표에 없다
+    assert 'SearchAction' in html and '/search-index.json' in html
+    assert 'name="q"' in html and 'name="band"' in html
+
+
+def test_site_chrome_does_not_move_semantic_lastmod(tmp_path):
+    from pipeline.growth.inventory import semantic_hash
+    with_chrome = seo.page('t', 'd', 'https://openedu4u.com/x', '<p>본문</p>', json_alternate='/a/1.json')
+    without = re.sub(r'<!-- site-chrome:start -->.*?<!-- site-chrome:end -->', '', with_chrome, flags=re.S)
+    assert '/search.js' in with_chrome and 'role="search"' in with_chrome
+    assert semantic_hash(with_chrome) == semantic_hash(without)

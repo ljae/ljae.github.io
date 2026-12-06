@@ -36,6 +36,8 @@ def semantic_hash(document: str) -> str:
     document = re.sub(r'<p[^>]*data-generated-at="true"[^>]*>.*?</p>', '', document, flags=re.S)
     # Instrumentation is not a new academy fact. Keep legacy article hashes stable.
     document = re.sub(r'\s*<!-- analytics:non-content:start -->.*?<!-- analytics:non-content:end -->', '', document, flags=re.S)
+    # Site navigation and search are the same on every page; they are not page facts.
+    document = re.sub(r'<!-- site-chrome:start -->.*?<!-- site-chrome:end -->', '', document, flags=re.S)
     return hashlib.sha256(document.encode()).hexdigest()
 
 
