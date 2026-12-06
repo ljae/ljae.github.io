@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.40
-- 붙은 학원 10곳 · 과목 english·korean·math·science
+- 붙은 학원 11곳 · 과목 english·korean·math·science
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -38,6 +38,7 @@ stale_after:
 - [[../academies/3000021709|어린이현대미술교육연구소빅피쉬아트도곡본원미술학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000030024|네오캣(NEO CAT)미술학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000029034|크레아뜰리에미술교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/3000031657|그린섬프리어미술학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->
 
 ## 검수

@@ -1,44 +1,51 @@
 {
- "day": "2026-12-05",
- "previousDay": "2026-12-04",
- "generatedAt": "2026-12-05T22:22:59.863215+00:00",
- "ranked": 452,
- "rankedBefore": 449,
- "entered": 9,
- "left": 6,
- "moved": 101,
+ "day": "2026-12-06",
+ "previousDay": "2026-12-05",
+ "generatedAt": "2026-12-06T22:36:39.211574+00:00",
+ "ranked": 459,
+ "rankedBefore": 452,
+ "entered": 8,
+ "left": 1,
+ "moved": 185,
  "scoringChanged": false,
  "newFirsts": [
   {
-   "name": "애니포스만화학원",
-   "region": "대치",
+   "name": "반포세정",
+   "region": "반포",
+   "subject": "영어",
+   "from": 2,
+   "to": 1
+  },
+  {
+   "name": "3옥타브장인보컬학원",
+   "region": "반포",
    "subject": "예체능",
-   "from": 5,
+   "from": 6,
    "to": 1
   }
  ],
- "newFirstCount": 1,
+ "newFirstCount": 2,
  "topRises": [
   {
-   "name": "빌리발레스튜디오학원",
-   "region": "반포",
-   "subject": "예체능",
-   "from": 17,
+   "name": "강남종로학원",
+   "region": "대치",
+   "subject": "수학",
+   "from": 39,
    "to": 10
   },
   {
-   "name": "발레드퍼스티지이화무용학원",
-   "region": "반포",
-   "subject": "예체능",
-   "from": 31,
-   "to": 27
+   "name": "필즈더클래식",
+   "region": "대치",
+   "subject": "수학",
+   "from": 27,
+   "to": 19
   },
   {
-   "name": "반포필즈수학교습소",
-   "region": "반포",
-   "subject": "수학",
-   "from": 5,
-   "to": 2
+   "name": "링키영어교습소",
+   "region": "목동",
+   "subject": "영어",
+   "from": 15,
+   "to": 9
   }
  ],
  "daechi": {
@@ -46,8 +53,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 61,
-  "homepageEvents": 9,
+  "calendarCount": 60,
+  "homepageEvents": 10,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -57,17 +64,17 @@
     },
     "thisWeek": [
      {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
+      "title": "2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 12월 6일....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
+      "postedAt": "2026-12-05",
+      "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "수리 개강",
+      "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-12-05"
+       "2026-12-06"
       ],
       "bands": []
      },
@@ -82,7 +89,6 @@
       "label": "피엘 개강",
       "source": "blog",
       "dates": [
-       "2026-12-05",
        "2026-12-06"
       ],
       "bands": []
@@ -139,44 +145,14 @@
     ],
     "news": [
      {
-      "title": "[대치동 초등수학] 예비초3 2월 황소 입학테스트, 준비 안 된 ‘불나....",
-      "url": "https://blog.naver.com/jasonkingmathk/224505081127",
-      "postedAt": "2026-12-05",
+      "title": "대치 원수학 입학테스트 / 공통수학 사전설명회 / 학부모 오리엔테....",
+      "url": "https://blog.naver.com/jiyoon8367/224506021316",
+      "postedAt": "2026-12-06",
       "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "예비초3 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_low"
-      ]
-     },
-     {
-      "title": "[대치 초등관]1월 개강시간표 안내",
-      "url": "https://blog.naver.com/dpmath/224490361876",
-      "postedAt": "2026-12-05",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-31"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[공지] 2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 1....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
-      "postedAt": "2026-12-05",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
+      "label": "공통 테스트",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -203,21 +179,28 @@
     "label": "초4~초6",
     "ranking": {
      "newFirsts": [],
-     "rises": []
+     "rises": [
+      {
+       "name": "필즈더클래식",
+       "subject": "수학",
+       "from": 8,
+       "to": 5
+      }
+     ]
     },
     "thisWeek": [
      {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
+      "title": "2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 12월 6일....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
+      "postedAt": "2026-12-05",
+      "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "수리 개강",
+      "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-12-05"
+       "2026-12-06"
       ],
       "bands": []
      },
@@ -232,7 +215,6 @@
       "label": "피엘 개강",
       "source": "blog",
       "dates": [
-       "2026-12-05",
        "2026-12-06"
       ],
       "bands": []
@@ -272,29 +254,14 @@
     ],
     "news": [
      {
-      "title": "[대치 초등관]1월 개강시간표 안내",
-      "url": "https://blog.naver.com/dpmath/224490361876",
-      "postedAt": "2026-12-05",
-      "kind": "open",
+      "title": "대치 원수학 입학테스트 / 공통수학 사전설명회 / 학부모 오리엔테....",
+      "url": "https://blog.naver.com/jiyoon8367/224506021316",
+      "postedAt": "2026-12-06",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-31"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[공지] 2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 1....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
-      "postedAt": "2026-12-05",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
+      "label": "공통 테스트",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -325,35 +292,17 @@
     },
     "thisWeek": [
      {
-      "title": "개포동 예비 고1 영어 문법 특강｜12월 5일 개강, 어떤 학생에게 필요....",
-      "url": "https://blog.naver.com/sky-coach/224494388124",
-      "postedAt": "2026-11-27",
-      "kind": "open",
+      "title": "2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 12월 6일....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
+      "postedAt": "2026-12-05",
+      "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-12-05"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
-     {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-05"
+       "2026-12-06"
       ],
       "bands": []
      },
@@ -368,7 +317,6 @@
       "label": "피엘 개강",
       "source": "blog",
       "dates": [
-       "2026-12-05",
        "2026-12-06"
       ],
       "bands": []
@@ -408,29 +356,14 @@
     ],
     "news": [
      {
-      "title": "[대치 초등관]1월 개강시간표 안내",
-      "url": "https://blog.naver.com/dpmath/224490361876",
-      "postedAt": "2026-12-05",
-      "kind": "open",
+      "title": "대치 원수학 입학테스트 / 공통수학 사전설명회 / 학부모 오리엔테....",
+      "url": "https://blog.naver.com/jiyoon8367/224506021316",
+      "postedAt": "2026-12-06",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-31"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[공지] 2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 1....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
-      "postedAt": "2026-12-05",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
+      "label": "공통 테스트",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -456,79 +389,28 @@
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [
+     "newFirsts": [],
+     "rises": [
       {
-       "name": "애니포스만화학원",
-       "subject": "예체능",
-       "from": 2,
-       "to": 1
+       "name": "강남종로학원",
+       "subject": "수학",
+       "from": 29,
+       "to": 7
       }
-     ],
-     "rises": []
+     ]
     },
     "thisWeek": [
      {
-      "title": "개포동 예비 고1 영어 문법 특강｜12월 5일 개강, 어떤 학생에게 필요....",
-      "url": "https://blog.naver.com/sky-coach/224494388124",
-      "postedAt": "2026-11-27",
-      "kind": "open",
+      "title": "2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 12월 6일....",
+      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
+      "postedAt": "2026-12-05",
+      "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "설명회",
       "source": "blog",
       "dates": [
-       "2026-12-05"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
-     {
-      "title": "대치동 슈파스논술, 수능 직후 '대학별 논술 파이널' 개강",
-      "url": "https://dhnews.co.kr/news/view/1065597871378502",
-      "postedAt": "2026-10-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "슈파스 개강",
-      "source": "news",
-      "dates": [
-       "2026-12-05"
-      ],
-      "bands": [
-       "high"
-      ]
-     },
-     {
-      "title": "대치동 아주대 수리논술 FINAL 안내 — 12/5(토) 시험, 11/30 개강·12/4 직....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224497092961",
-      "postedAt": "2026-11-29",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-05"
-      ],
-      "bands": []
-     },
-     {
-      "title": "대치피엘학원 정은주t 심화문풀반개강",
-      "url": "https://blog.naver.com/hongbis/224476861546",
-      "postedAt": "2026-11-14",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "피엘 개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-05",
        "2026-12-06"
       ],
       "bands": []
@@ -551,6 +433,21 @@
       ]
      },
      {
+      "title": "대치피엘학원 정은주t 심화문풀반개강",
+      "url": "https://blog.naver.com/hongbis/224476861546",
+      "postedAt": "2026-11-14",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "피엘 개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-06"
+      ],
+      "bands": []
+     },
+     {
       "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
       "url": "https://blog.naver.com/dcskymath/224490260847",
       "postedAt": "2026-11-24",
@@ -565,33 +462,34 @@
        "2026-12-14"
       ],
       "bands": []
+     },
+     {
+      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
+      "url": "https://blog.naver.com/mathlevel/224496318579",
+      "postedAt": "2026-11-28",
+      "kind": "session",
+      "regions": [
+       "daechi",
+       "banpo"
+      ],
+      "label": "수준 설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-12"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "[대치 초등관]1월 개강시간표 안내",
-      "url": "https://blog.naver.com/dpmath/224490361876",
-      "postedAt": "2026-12-05",
-      "kind": "open",
+      "title": "대치 원수학 입학테스트 / 공통수학 사전설명회 / 학부모 오리엔테....",
+      "url": "https://blog.naver.com/jiyoon8367/224506021316",
+      "postedAt": "2026-12-06",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-31"
-      ],
-      "bands": []
-     },
-     {
-      "title": "[공지] 2028 자연계 논술 설명회 — 대치동 신용화 논술 프리미엄 랩 1....",
-      "url": "https://blog.naver.com/deus_ex_machina_/224505066570",
-      "postedAt": "2026-12-05",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
+      "label": "공통 테스트",
       "source": "blog",
       "dates": [],
       "bands": []

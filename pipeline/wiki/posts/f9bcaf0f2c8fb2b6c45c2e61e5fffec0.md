@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.41 (긍정) · 신뢰도 0.34 · **스팸 배제**
-- 붙은 학원 8곳 · 과목 english·korean·science
+- 붙은 학원 9곳 · 과목 english·korean·science
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -28,6 +28,7 @@ stale_after:
 
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
+- [[../academies/3000053786|쎈아카데미학원]] — 글이 이 권역을 밝힘 · 감성 +0.41
 - [[../academies/3000052040|미라클체인지연기학원]] — 글이 이 권역을 밝힘 · 감성 +0.41
 - [[../academies/3000043038|다락방창작학원]] — 글이 이 권역을 밝힘 · 감성 +0.41
 - [[../academies/3000043794|애플과학학원]] — 글이 이 권역을 밝힘 · 감성 +0.41
