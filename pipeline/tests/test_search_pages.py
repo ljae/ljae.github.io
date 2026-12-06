@@ -420,10 +420,12 @@ def test_explore_page_lists_ranked_rows_and_declares_search(tmp_path):
     urls = seo.explore_page(tmp_path, REGIONS, [ranked_academy()], [academy('100')])
     html = (tmp_path/'explore/index.html').read_text()
     assert urls == ['https://openedu4u.com/explore/']
-    assert 'href="/a/200.html"' in html and '수학 1위' in html
-    assert 'href="/a/100.html"' not in html  # 순위 없는 학원은 처음 표에 없다
+    assert 'href="/a/200.html"' in html and '<span class="rk">1</span>' in html and '반포 수학' in html
+    assert 'href="/a/100.html"' not in html  # 순위 없는 학원은 처음 카드에 없다
     assert 'SearchAction' in html and '/search-index.json' in html
-    assert 'name="q"' in html and 'name="band"' in html
+    assert 'name="region" value="banpo"' in html and 'name="band"' in html
+    assert 'data-count="ranked:1">1<' in html  # 필터 옆 학원 수
+    assert '표본 부족' not in html  # 표본 30건
 
 
 def test_site_chrome_does_not_move_semantic_lastmod(tmp_path):

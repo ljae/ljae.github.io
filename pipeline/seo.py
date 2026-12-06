@@ -127,6 +127,7 @@ def site_chrome(json_alternate: str | None = None) -> tuple[str, str]:
             + '<script defer src="/search.js"></script><!-- site-chrome:end -->')
     nav = ('<!-- site-chrome:start --><nav class="site-nav" aria-label="사이트">'
            '<a href="/explore/">학원 검색</a><a href="/browse/">학군·과목</a><a href="/method.html">산식</a></nav>'
+           '<a class="ai-chip" href="/llms.txt" title="AI·프로그램용 자료 안내">AI 데이터</a>'
            '<form class="site-search" action="/explore/" method="get" role="search">'
            '<label class="sr-only" for="site-q">학원 검색</label>'
            f'<input id="site-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{esc(SEARCH_HINT)}" '
@@ -991,66 +992,100 @@ def agent_data(out: Path, academies, registry, regions, meta=None) -> dict:
     return index
 
 
+SUBJECT_TONE = {"math": "s-math", "english": "s-english", "korean": "s-korean", "science": "s-science",
+                "arts": "s-arts", "etc": "s-etc", "general": "s-general"}
+
+
+def _card(a, region_label, subject=None, s=None, bands=()):
+    """One result card. Same markup as search.js renders, so no-JS readers and agents see the same thing."""
+    aid = str(a["id"])
+    name = a.get("displayName") or a["name"]
+    subjects = [x for x in (a.get("subjects") or []) if x in SUBJECTS]
+    tone = SUBJECT_TONE.get(subject or (subjects[0] if subjects else "general"), "s-general")
+    if s:
+        top = (f'<span class="rk">{s["rankInRegion"]}</span><span class="rk-l">{esc(region_label)} '
+               f'{esc(SUBJECTS.get(subject, ""))} · {s.get("regionRankedCount") or "?"}곳 중</span>')
+    else:
+        top = f'<span class="rk none">—</span><span class="rk-l">{esc(region_label)} · 순위 없음</span>'
+    sample = (s or {}).get("sampleSize") or (a.get("score") or {}).get("sampleSize") or 0
+    thin = '<span class="tag">표본 부족</span>' if s and sample < 10 else ''
+    chips = ''.join(f'<span class="chip">{esc(BANDS[b])}</span>' for b in bands if b in BANDS)
+    return (f'<li class="card"><a href="/a/{esc(aid)}.html"><div class="card-top {tone}">{top}</div>'
+            f'<div class="card-body"><b class="card-name">{esc(name)}</b>'
+            f'<span class="card-sub">{esc(", ".join(SUBJECTS[x] for x in subjects) or "과목 미확인")}</span>'
+            f'<span class="card-meta">{"후기 근거 " + str(sample) + "건" if sample else "후기 근거 없음"}{thin}</span>'
+            f'<span class="chips">{chips}</span></div></a></li>')
+
+
 def explore_page(out: Path, regions, academies, registry, meta=None) -> list[str]:
-    """/explore/ — one fast search over every academy; the ranked table is in the HTML itself."""
+    """/explore/ — one fast search over every academy. Cards and facet counts are in the HTML itself."""
     url = f"{SITE}/explore/"
     entities = list(academies) + list(registry)
     region_name = {r["id"]: r["name_ko"] for r in regions}
     region_order = {r["id"]: i for i, r in enumerate(regions)}
     subject_order = {s: i for i, s in enumerate(SUBJECTS)}
     evaluated_ids = {str(a["id"]) for a in academies}
-    rows = []
+    rows, grade_maps = [], {}
     for a in entities:
         model = academy_model(a, evaluated=str(a["id"]) in evaluated_ids)
-        grades = _grade_map(model)
+        grades = grade_maps[str(a["id"])] = _grade_map(model)
         for subject, s in ranked_scores(a).items():
             rows.append((region_order.get(a.get("regionId"), 99), subject_order.get(subject, 99),
                          s["rankInRegion"], a, subject, s, grades.get(subject, [])))
     rows.sort(key=lambda r: (r[0], r[1], r[2], str(r[3]["id"])))
+
+    def count(pred):
+        return sum(1 for a in entities if pred(a))
+    facet = lambda name, key, label, n: (
+        f'<li><label><input type="checkbox" name="{name}" value="{esc(key)}"><span>{esc(label)}</span>'
+        f'<em data-count="{name}:{esc(key)}">{n:,}</em></label></li>')
+    sidebar = ['<aside class="facets" aria-label="필터"><form id="explore" action="/explore/" method="get">',
+               '<input type="hidden" name="q"><input type="hidden" name="sort">',
+               '<h2>학군</h2><ul>']
+    sidebar += [facet("region", r["id"], r["name_ko"], count(lambda a, r=r: a.get("regionId") == r["id"])) for r in regions]
+    sidebar.append('</ul><h2>과목</h2><ul>')
+    sidebar += [facet("subject", k, v, count(lambda a, k=k: k in (a.get("subjects") or [])))
+                for k, v in SUBJECTS.items() if k != "general"]
+    sidebar.append('</ul><h2>학년 <small>근거 있는 학년만</small></h2><ul>')
+    sidebar += [facet("band", k, v, sum(1 for g in grade_maps.values() if any(k in b for b in g.values())))
+                for k, v in BANDS.items()]
+    sidebar.append('</ul><h2>근거</h2><ul>'
+                   + facet("ranked", "1", "후기 순위 있는 곳만", count(lambda a: bool(ranked_scores(a))))
+                   + '</ul><p class="note">학원 수는 다른 필터를 반영해 바로 바뀝니다.</p></form></aside>')
+
+    thick = sorted((a for a in entities if (a.get("score") or {}).get("sampleSize")),
+                   key=lambda a: (-(a["score"]["sampleSize"]), str(a["id"])))[:5]
+    top5 = ['<section class="top5" aria-labelledby="top5"><h2 id="top5">후기 근거가 가장 많은 학원</h2><ol>']
+    top5 += [f'<li><a href="/a/{esc(a["id"])}.html"><span>{esc(a.get("displayName") or a["name"])}</span>'
+             f'<em>{a["score"]["sampleSize"]:,}건</em></a></li>' for a in thick]
+    top5.append('</ol><p class="note">많이 회자된 순서이며 평가 순위가 아닙니다.</p></section>')
+
     title = "학원 검색 — 대치·목동·반포·잠실 학원 이름·과목·학년으로 찾기 | 학원실록"
     desc = (f"등록 학원 {len(entities):,}곳을 이름·동네·과목·초성으로 바로 찾습니다. "
             f"후기 순위가 있는 {len(rows):,}건(학군×과목)은 표본 수와 함께 보여 줍니다.")
-    opts = lambda pairs: ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in pairs)
-    body = ['<h1>학원 검색</h1>', f'<p class="sub">{esc(desc)}</p>',
-            '<form class="filters" id="explore" action="/explore/" method="get" role="search">'
-            '<label class="grow"><span>검색어</span>'
-            f'<input name="q" type="search" autocomplete="off" spellcheck="false" placeholder="{esc(SEARCH_HINT)}"></label>'
-            '<label><span>학군</span><select name="region"><option value="">전체</option>'
-            + opts((r["id"], r["name_ko"]) for r in regions) + '</select></label>'
-            '<label><span>과목</span><select name="subject"><option value="">전체</option>'
-            + opts(SUBJECTS.items()) + '</select></label>'
-            '<label><span>학년</span><select name="band"><option value="">전체</option>'
-            + opts(BANDS.items()) + '</select></label>'
-            '<label><span>정렬</span><select name="sort"><option value="">관련도·순위</option>'
-            '<option value="sample">후기 근거 많은 순</option><option value="name">이름순</option></select></label>'
-            '<label class="check"><input type="checkbox" name="ranked" value="1"> 후기 순위 있는 곳만</label>'
-            '</form>',
-            '<noscript><p class="note">검색은 자바스크립트로 동작합니다. '
-            '<a href="/browse/">학군·과목별 목록</a>에서 같은 학원을 모두 볼 수 있습니다.</p></noscript>',
+    main = ['<div class="explore-main">',
+            '<div class="explore-head"><div><h1>학원 검색</h1>', f'<p class="sub">{esc(desc)}</p></div>',
+            *top5, '</div>',
+            '<div class="toolbar"><nav class="sort" aria-label="정렬">'
+            '<button type="button" data-sort="" aria-pressed="true">순위순</button>'
+            '<button type="button" data-sort="sample" aria-pressed="false">후기 많은 순</button>'
+            '<button type="button" data-sort="name" aria-pressed="false">이름순</button></nav>'
             f'<p class="note" id="explore-status" aria-live="polite">후기 순위가 있는 학원 {len(rows):,}건 '
             '· 학군·과목별 순위순 · 추정 지표이며 추천이 아닙니다. '
-            f'<a href="{SITE}/method.html">산식과 한계</a></p>',
-            '<div class="table-wrap"><table class="results"><caption class="sr-only">학원 검색 결과</caption>'
-            '<thead><tr><th scope="col">학원</th><th scope="col">학군</th><th scope="col">과목 · 순위</th>'
-            '<th scope="col" class="num">후기 근거</th><th scope="col">대상 학년</th></tr></thead>'
-            '<tbody id="explore-rows">']
-    for _, _, rank, a, subject, s, bands in rows:
-        name = a.get("displayName") or a["name"]
-        thin = ' <span class="tag">표본 부족</span>' if (s.get("sampleSize") or 0) < 10 else ''
-        body.append(f'<tr><td><a href="/a/{esc(a["id"])}.html">{esc(name)}</a>'
-                    f'<small>{esc(a.get("address")) or ""}</small></td>'
-                    f'<td>{esc(region_name.get(a.get("regionId"), ""))}</td>'
-                    f'<td><span class="rank{" top" if rank == 1 else ""}">{esc(SUBJECTS.get(subject, subject))} {rank}위</span>'
-                    f'<small>/{s.get("regionRankedCount") or "?"}곳</small>{thin}</td>'
-                    f'<td class="num">{s.get("sampleSize") or 0}</td>'
-                    f'<td>{esc(", ".join(BANDS[b] for b in bands if b in BANDS)) or "미확인"}</td></tr>')
-    body.append('</tbody></table></div>')
-    body.append('<section class="panel machine" aria-labelledby="machine"><h2 id="machine">AI·프로그램이 읽는 자료</h2>'
+            f'<a href="{SITE}/method.html">산식과 한계</a></p></div>',
+            '<noscript><p class="note">검색·필터는 자바스크립트로 동작합니다. '
+            '<a href="/browse/">학군·과목별 목록</a>에서 같은 학원을 모두 볼 수 있습니다.</p></noscript>',
+            '<ul class="grid" id="explore-rows">']
+    main += [_card(a, region_name.get(a.get("regionId"), ""), subject, s, bands)
+             for _, _, _, a, subject, s, bands in rows]
+    main.append('</ul>')
+    main.append('<section class="panel machine" aria-labelledby="machine"><h2 id="machine">AI·프로그램이 읽는 자료</h2>'
                 '<p>이 검색은 정적 파일 하나로 돕니다. 같은 자료를 그대로 가져갈 수 있습니다.</p><dl class="quickfacts">'
                 f'<div><dt>검색 색인</dt><dd><a href="/search-index.json">/search-index.json</a> · 전체 {len(entities):,}곳, 필드 설명 포함</dd></div>'
                 '<div><dt>학원 상세</dt><dd><code>/a/{학원지정번호}.json</code> · 상세 페이지와 같은 값</dd></div>'
                 '<div><dt>요약 안내</dt><dd><a href="/llms.txt">/llms.txt</a> · <a href="/llms-full.txt">/llms-full.txt</a></dd></div>'
-                '<div><dt>인용</dt><dd>페이지 주소와 자료 기준일을 함께 적어 주세요</dd></div></dl></section>')
+                '<div><dt>인용</dt><dd>페이지 주소와 자료 기준일을 함께 적어 주세요</dd></div></dl></section></div>')
+    body = ['<div class="explore">', *sidebar, *main, '</div>']
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "학원실록", "url": f"{SITE}/",
            "potentialAction": {"@type": "SearchAction",
                                "target": {"@type": "EntryPoint", "urlTemplate": f"{SITE}/explore/?q={{search_term_string}}"},
@@ -1063,8 +1098,8 @@ def explore_page(out: Path, regions, academies, registry, meta=None) -> list[str
            "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
                              "contentUrl": f"{SITE}/search-index.json"}]}]
     (out / "explore").mkdir(parents=True, exist_ok=True)
-    (out / "explore/index.html").write_text(page(title, desc, url, '\n'.join(body), ld,
-        [("학원실록", f"{SITE}/"), ("학원 검색", url)]), encoding="utf-8")
+    document = page(title, desc, url, '\n'.join(body), ld, [("학원실록", f"{SITE}/"), ("학원 검색", url)])
+    (out / "explore/index.html").write_text(document.replace('<body>', '<body class="wide">', 1), encoding="utf-8")
     return [url]
 
 
