@@ -104,12 +104,13 @@ class AcademyHero extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
         child: Stack(
           children: [
-            // 학원의 브랜드(로고와 그 대표 색, 없으면 이름 글자와 그 학원의
-            // 색). 과목 그림을 모든 학원이 나눠 쓰던 것을 바꿨다.
+            // 과목 액자(Google Flow) 안에 학원의 얼굴(실제 로고, 없으면
+            // 이름 글자 표식) — 카드와 같은 자리·같은 비율.
             Positioned.fill(
               child: AcademyBrandBackdrop(
                 id: id,
                 name: name,
+                subject: subject,
                 cornerTile: narrow ? 52 : null,
               ),
             ),
@@ -184,11 +185,7 @@ class AcademyHero extends ConsumerWidget {
                     if (rank != null) const SizedBox(height: 10),
                     Row(
                       children: [
-                        // 로고가 오른쪽에 크게 서 있으면 작은 표식을 또 붙이지 않는다.
-                        if (!hasAcademyBrand(ref, id)) ...[
-                          AcademyMark(id: id, name: name, size: narrow ? 48 : 64),
-                          SizedBox(width: narrow ? 12 : 16),
-                        ],
+                        // 표식은 액자(좁으면 모서리)에 있다. 이름 옆에 또 붙이지 않는다.
                         Flexible(
                           child: Text(
                             name,

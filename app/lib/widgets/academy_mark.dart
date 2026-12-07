@@ -196,110 +196,102 @@ class AcademyMonogram extends StatelessWidget {
   }
 }
 
-/// 카드·상세 머리의 바탕 — 학원마다 **제 브랜드**.
+/// Google Flow 로 만든 과목별 액자 그림. 모든 그림을 같은 판형으로 맞춰 두었다:
+/// 1280×720(16:9), 유리판 가운데가 가로 72% · 세로 50%, 유리판 높이가 58%.
+/// 그래서 학원 표식을 놓을 자리를 그림마다 따로 재지 않는다.
+String academyFrameImage(String? subject) => switch (subject) {
+  'math' => 'assets/brand/frame_math.webp',
+  'english' => 'assets/brand/frame_english.webp',
+  'korean' => 'assets/brand/frame_korean.webp',
+  'science' => 'assets/brand/frame_science.webp',
+  'arts' => 'assets/brand/frame_arts.webp',
+  _ => 'assets/brand/frame_etc.webp',
+};
+
+/// 카드·상세 머리의 바탕 — 과목 액자 안에 학원마다 **제 얼굴**.
 ///
-/// 예전에는 과목 그림(서비스가 만든 것)을 모든 학원이 나눠 썼다. 같은 과목
-/// 학원 스무 곳이 같은 그림이면 카드가 학원을 말하지 못한다.
+/// 액자(Google Flow 그림)는 과목마다 하나씩, 서비스가 만든 것이다. 그 유리판
+/// 안에 학원의 얼굴을 **모두 같은 크기로** 끼운다.
 ///
-/// - 로고가 확인된 학원: 로고에서 뽑은 대표 색을 바탕으로 깔고, 오른쪽에
-///   로고를 크게 세운다.
-/// - 로고가 없는 학원: 이름에서 만든 글자 표식의 색을 바탕으로, 글자를 옅게
-///   크게 깐다. **로고처럼 꾸미지 않는다** — 우리가 만든 표식이지 학원의
-///   상표가 아니다. 글자와 색뿐이다.
+/// - 로고가 확인된 학원: 학원이 자기 홈페이지에 건 실제 로고(흰 판).
+/// - 로고가 없는 학원: 이름에서 만든 글자 표식. **로고처럼 꾸미지 않는다** —
+///   우리가 만든 표식이지 학원의 상표가 아니다. 글자와 색뿐이다.
 ///
+/// AI 로 학원 로고를 지어 그리지 않는다. 실명 사업자의 상표처럼 읽힌다.
 /// 왼쪽은 비워 둔다 — 등수·이름이 그 위에 얹힌다.
 class AcademyBrandBackdrop extends ConsumerWidget {
   final String id;
   final String name;
+  final String? subject;
 
-  /// 주면 로고를 이 크기로 오른쪽 위 모서리에 둔다. 글자가 판 폭을 다 쓰는
-  /// 좁은 화면에서 로고가 이름을 덮지 않게 한다.
+  /// 주면 액자 없이 표식을 이 크기로 오른쪽 위 모서리에 둔다. 글자가 판 폭을
+  /// 다 쓰는 좁은 화면에서 표식이 이름을 덮지 않게 한다.
   final double? cornerTile;
   const AcademyBrandBackdrop({
     super.key,
     required this.id,
     required this.name,
+    this.subject,
     this.cornerTile,
   });
 
+  // 액자 그림의 판형(academyFrameImage 설명과 같은 값).
+  static const _aspect = 16 / 9;
+  static const _glassX = 0.72;
+  static const _tile = 0.46;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final brand = ref.watch(academyBrandsProvider).value?[id];
-    final base = brand == null
-        ? AcademyMonogram.palette[
-            AcademyMonogram.stableHash(id) % AcademyMonogram.palette.length]
-        : (brand.color ?? const Color(0xFF2A2F3A));
+    final corner = cornerTile;
+    if (corner != null) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Color(0xFF101218)),
+          Positioned(
+            right: 14,
+            top: 12,
+            child: AcademyMark(id: id, name: name, size: corner),
+          ),
+        ],
+      );
+    }
     return LayoutBuilder(
       builder: (context, box) {
         final h = box.maxHeight.isFinite ? box.maxHeight : 200.0;
-        final w = box.maxWidth.isFinite ? box.maxWidth : 320.0;
-        final corner = cornerTile;
-        final tile = corner ?? (h * 0.58).clamp(40.0, w * 0.42);
+        final tile = h * _tile;
+        // 그림은 높이에 맞춰 오른쪽에 붙는다. 유리판 가운데는 오른쪽 끝에서
+        // (1 - 0.72) × 그림 폭 떨어져 있다.
+        final fromRight = (1 - _glassX) * h * _aspect;
         return Stack(
           fit: StackFit.expand,
           children: [
-            DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    Color.lerp(base, Colors.black, 0.72)!,
-                    Color.lerp(base, Colors.black, 0.25)!,
-                  ],
+            const ColoredBox(color: Colors.black),
+            Positioned(
+              top: 0,
+              right: 0,
+              bottom: 0,
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => const LinearGradient(
+                  colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
+                  stops: [0.0, 0.3],
+                ).createShader(r),
+                child: Image.asset(
+                  academyFrameImage(subject),
+                  fit: BoxFit.fitHeight,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
                 ),
               ),
             ),
-            if (brand != null)
-              Positioned(
-                right: corner != null ? 14 : w * 0.07,
-                top: corner != null ? 12 : (h - tile) / 2,
-                child: Container(
-                  width: tile,
-                  height: tile,
-                  clipBehavior: Clip.antiAlias,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(tile * 0.18),
-                    boxShadow: const [
-                      BoxShadow(color: Color(0x66000000), blurRadius: 24),
-                    ],
-                  ),
-                  child: Image.network(
-                    'logos/${brand.file}',
-                    fit: BoxFit.cover,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
-                  ),
-                ),
-              )
-            else
-              Positioned(
-                right: w * 0.05,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: Text(
-                    AcademyMonogram.initials(name),
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: h * 0.46,
-                      height: 1,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: -2,
-                      color: Colors.white.withValues(alpha: 0.16),
-                    ),
-                  ),
-                ),
-              ),
+            Positioned(
+              right: fromRight - tile / 2,
+              top: (h - tile) / 2,
+              child: AcademyMark(id: id, name: name, size: tile),
+            ),
           ],
         );
       },
     );
   }
 }
-
-/// 이 학원에 확인된 로고가 있나 — 바탕에 로고를 크게 세운 화면은 작은 표식을
-/// 또 붙이지 않는다(같은 것을 두 번 말한다).
-bool hasAcademyBrand(WidgetRef ref, String id) =>
-    ref.watch(academyBrandsProvider).value?.containsKey(id) ?? false;
