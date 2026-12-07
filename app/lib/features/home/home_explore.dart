@@ -624,8 +624,6 @@ class RankCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final score = academy.scoreFor(subject);
-    final tone = AppColors.subjectOn(subject, true);
-    final deep = Color.lerp(tone, Colors.black, 0.55)!;
     final small = MediaQuery.sizeOf(context).width < 500;
     final bands = academy.bandsForSubject(subject);
     final subjects = orderedSubjects(
@@ -649,26 +647,17 @@ class RankCard extends StatelessWidget {
                 final narrowCard = box.maxWidth < 200;
                 return AspectRatio(
                   aspectRatio: narrowCard ? 1.15 : 16 / 10,
-                  child: Container(
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(20),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [deep, tone],
-                      ),
-                    ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        // 과목 대표 그림(Google Flow 로 만든 서비스 브랜드 그림).
-                        // 학원 로고가 아니다 — 남의 상표를 지어 그리지 않는다.
-                        Image.asset(
-                          subjectTileImage(subject),
-                          fit: BoxFit.cover,
-                          alignment: Alignment.centerRight,
-                          errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                        // 학원마다 제 브랜드 — 로고가 확인된 곳은 로고와 그
+                        // 대표 색, 아니면 이름 글자와 그 학원의 색. 과목 그림을
+                        // 모든 학원이 나눠 쓰던 것을 바꿨다.
+                        AcademyBrandBackdrop(
+                          id: academy.id,
+                          name: academy.displayName,
                         ),
                         // 왼쪽을 어둡게 눌러 등수가 그림 위에서도 읽히게 한다.
                         const DecoratedBox(
@@ -679,17 +668,6 @@ class RankCard extends StatelessWidget {
                               colors: [Color(0xCC000000), Color(0x00000000)],
                               stops: [0.0, 0.75],
                             ),
-                          ),
-                        ),
-                        // 학원마다 제 얼굴. 로고가 확인된 곳은 로고, 아니면
-                        // 글자 표식 — 모두 같은 크기의 정사각형이다.
-                        Positioned(
-                          top: narrowCard ? 10 : 14,
-                          right: narrowCard ? 10 : 14,
-                          child: AcademyMark(
-                            id: academy.id,
-                            name: academy.displayName,
-                            size: narrowCard || small ? 36 : 44,
                           ),
                         ),
                         Padding(

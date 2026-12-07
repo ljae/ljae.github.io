@@ -11,8 +11,26 @@
   그 플랫폼의 로고이지 학원의 로고가 아니다.
 - **로고 말고는 남기지 않는다.** 페이지 본문은 읽고 버린다.
 
-파비콘은 보지 않는다. 사이트가 스스로 '로고' 라고 이름 붙인 그림(img 의
-src·class·id·alt 에 logo/로고, og:image 주소에 logo)만 쓴다.
+## 어디서 찾나 — 확신 높은 순 (2026-12-07 넓힘)
+
+1. 학원 사이트가 스스로 '로고' 라고 이름 붙인 그림(img 의 src·class·id·alt 에
+   logo/로고, og:image 주소에 logo).
+2. 학원 사이트의 터치 아이콘(apple-touch-icon · 96px 이상 icon). 사이트
+   주인이 '우리 얼굴' 로 걸어 둔 것이다. 이름에 logo 가 없는 공유 그림
+   (og:image)은 쓰지 않는다 — 교실 사진·전단·사이트 화면이 들어왔다.
+
+**플랫폼 프로필은 쓰지 않는다**(2026-12-07 확인). 홈페이지의 66% 가 네이버
+블로그·인스타그램·카카오·유튜브인데, 블로그·인스타그램은 robots.txt 가
+ClaudeBot 을 명시적으로 막고, 카카오 채널 페이지는 허용하지만 프로필 그림이 있는
+k.kakaocdn.net 이 모든 봇을 막는다. 유튜브 그림 서버(yt3)는 robots.txt 를 주지
+않는다(HTTP 400) — 가져오다 실패한 것은 거부로 친다. 스터디홀릭과 같은 기준이다.
+도구를 바꿔 우회하지 않는다.
+
+**빌더 기본 그림을 거른다.** 실측(2026-12-06)에서 WIX·React·카카오프렌즈 아이콘이
+학원 로고 자리에 들어왔다. 같은 그림(픽셀 해시)이 서로 다른 도메인 둘 이상에서
+나오면 그 그림은 학원의 얼굴이 아니라 도구의 얼굴이다 — 버린다. 유튜브가 이름
+글자로 자동으로 만든 기본 프로필(주소에 /ytc/)도 버린다. 남은 것은 사람이 한 장씩
+보고 REJECTED 에 사유와 함께 적는다.
 
 ## 같은 크기 · 같은 품질
 
@@ -48,6 +66,8 @@ MANIFEST = ROOT / "app/assets/brand/logos.json"
 
 SIZE = 256
 BOX = (208, 128)
+# 같은 그림이 이만큼 서로 다른 도메인에서 나오면 빌더·플랫폼 기본 그림이다.
+SHARED_LIMIT = 2
 MIN_W, MIN_H = 80, 24
 
 # 학원의 사이트가 아니라 남의 플랫폼. 아이콘이 플랫폼 것이다.
@@ -64,6 +84,8 @@ REJECTED = {
     "https://moonhyunsun.co.kr": "글자가 거의 안 보이는 옅은 그림",
     "https://www.djnsc.com/": "깃발 아이콘만 있음(이름 없음)",
     "https://grotonacademy.org/": "카카오프렌즈 그림(학원 로고 아님)",
+    "https://jihoguitar.wixsite.com/jihoguitar": "WIX 로고(사이트 빌더)",
+    "https://www.sntedu.co.kr/": "'S.' 아이콘 — 학원 이름(SNT)과 맞는지 확인 못 함",
 }
 
 _TAG = re.compile(r"<(img|link|meta)\b([^>]*)>", re.I)
@@ -72,6 +94,15 @@ _ATTR = re.compile(r"([a-zA-Z:_-]+)\s*=\s*(\"[^\"]*\"|'[^']*'|[^\s>]+)")
 
 def _attrs(raw: str) -> dict:
     return {k.lower(): v.strip("\"'") for k, v in _ATTR.findall(raw)}
+
+
+def _site(url: str) -> str:
+    """등록 도메인(지점 하위 도메인을 한 사이트로) — daechi.kiparang.co.kr → kiparang.co.kr."""
+    host = urlparse(url if "://" in url else "http://" + url).netloc.lower()
+    host = host.split(":")[0].removeprefix("www.")
+    parts = host.split(".")
+    n = 3 if len(parts) >= 3 and parts[-2] in ("co", "or", "ac", "ne", "go", "re") else 2
+    return ".".join(parts[-n:])
 
 
 def _is_platform(url: str) -> bool:
@@ -98,15 +129,65 @@ def candidates(html: str, base: str) -> list[str]:
         elif tag == "meta":
             prop = (a.get("property") or a.get("name") or "").lower()
             content = a.get("content", "")
+            # 이름에 logo 가 없는 공유 그림은 쓰지 않는다. 실측(2026-12-07)에서
+            # 교실 사진·전단·QR·원장 사진·사이트 화면이 로고 자리에 들어왔다.
             if prop == "og:image" and "logo" in content.lower():
                 scored.append((1, i, content))
+        elif tag == "link":
+            rel = (a.get("rel") or "").lower()
+            href = a.get("href") or ""
+            if not href or href.startswith("data:"):
+                continue
+            if "apple-touch-icon" in rel:
+                scored.append((2, i, href))
+            elif "icon" in rel:
+                sizes = re.findall(r"(\d+)x\d+", a.get("sizes", ""))
+                if sizes and max(map(int, sizes)) >= 96:
+                    scored.append((2, i, href))
     scored.sort()
     out: list[str] = []
     for _, _, src in scored:
         url = urljoin(base, src)
         if url not in out and not url.lower().split("?")[0].endswith(".svg"):
             out.append(url)
-    return out[:6]
+    return out[:8]
+
+
+def brand_color(img: Image.Image) -> str | None:
+    """그림의 대표 색 — 흰·검·회색을 뺀 가장 많은 색. 없으면 None."""
+    small = img.convert("RGB").resize((64, 64))
+    counts: dict[tuple, int] = {}
+    for r, g, b in small.getdata():
+        hi, lo = max(r, g, b), min(r, g, b)
+        if hi - lo < 40 or hi < 50 or lo > 225:
+            continue
+        key = (r // 24, g // 24, b // 24)
+        counts[key] = counts.get(key, 0) + 1
+    if not counts or max(counts.values()) < 40:
+        return None
+    r, g, b = (v * 24 + 12 for v in max(counts, key=counts.get))
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
+def normalize_square(data: bytes) -> Image.Image | None:
+    """정사각형 프로필·아이콘 — 판 전체를 채운다(가운데를 정사각형으로)."""
+    try:
+        img = Image.open(io.BytesIO(data))
+        img.load()
+    except Exception:                                    # noqa: BLE001
+        return None
+    if getattr(img, "n_frames", 1) > 1:
+        img.seek(0)
+    if min(img.size) < 96:
+        return None
+    rgba = img.convert("RGBA")
+    flat = Image.new("RGB", rgba.size, "white")
+    flat.paste(rgba, mask=rgba.split()[3])
+    if max(ImageStat.Stat(flat.convert("L")).stddev) < 10:
+        return None
+    s = min(flat.size)
+    left, top = (flat.width - s) // 2, (flat.height - s) // 2
+    return flat.crop((left, top, left + s, top + s)).resize((SIZE, SIZE), Image.LANCZOS)
 
 
 def normalize(data: bytes) -> Image.Image | None:
@@ -147,10 +228,10 @@ def normalize(data: bytes) -> Image.Image | None:
 
 def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
     url = homepage if "://" in homepage else "http://" + homepage
-    if _is_platform(url):
-        return None, "플랫폼 주소"
     if homepage in REJECTED:
         return None, "사람이 뺌 — " + REJECTED[homepage]
+    if _is_platform(url):
+        return None, "플랫폼 주소"
     s = requests.Session()
     ok, why = _allowed(url, s)
     if not ok:
@@ -163,7 +244,8 @@ def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
         return None, f"페이지 HTTP {r.status_code}"
     if not r.encoding or r.encoding.lower() == "iso-8859-1":
         r.encoding = r.apparent_encoding
-    for src in candidates(r.text, r.url):
+    html = r.text
+    for src in candidates(html, r.url):
         ok, _ = _allowed(src, s)
         if not ok:
             continue
@@ -176,6 +258,10 @@ def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
         logo = normalize(img.content)
         if logo is not None:
             return logo, "로고"
+        # 아이콘·공유 그림은 정사각형 판으로도 본다(로고 상자에 안 맞는 그림).
+        pic = normalize_square(img.content)
+        if pic is not None:
+            return pic, "사이트 아이콘·공유 그림"
     return None, "쓸 만한 로고 없음"
 
 
@@ -193,22 +279,51 @@ def main() -> None:
     def work(home: str):
         return home, *fetch_logo(home)
 
+    found: dict[str, tuple[Image.Image, str]] = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
         for home, logo, why in pool.map(work, by_home):
             reasons[why] = reasons.get(why, 0) + len(by_home[home])
-            if logo is None:
-                continue
-            # 같은 홈페이지(본사 사이트 등)는 그림 하나를 나눠 쓴다.
-            name = hashlib.sha1(home.encode()).hexdigest()[:12] + ".webp"
-            logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
-            for aid in by_home[home]:
-                manifest[aid] = name
+            if logo is not None:
+                found[home] = (logo, why)
+    # 서로 다른 홈페이지에서 같은 그림이 나오면 빌더·플랫폼 기본 그림이다.
+    by_pixels: dict[str, list[str]] = {}
+    for home, (logo, _) in found.items():
+        digest = hashlib.sha1(logo.resize((32, 32)).tobytes()).hexdigest()
+        by_pixels.setdefault(digest, []).append(home)
+    # 같은 브랜드의 지점 사이트(daechi.·songpa.kiparang.co.kr)는 같은 로고를 쓴다.
+    # 도메인이 서로 다른 곳끼리 같은 그림일 때만 기본 그림으로 본다.
+    shared = {h for homes in by_pixels.values()
+              if len({_site(x) for x in homes}) >= SHARED_LIMIT
+              for h in homes}
+    colors: dict[str, str] = {}
+    kinds: dict[str, str] = {}
+    for home, (logo, why) in found.items():
+        if home in shared:
+            reasons["여러 사이트가 같은 그림(기본 그림)"] = (
+                reasons.get("여러 사이트가 같은 그림(기본 그림)", 0) + len(by_home[home]))
+            continue
+        # 같은 홈페이지(본사 사이트 등)는 그림 하나를 나눠 쓴다.
+        name = hashlib.sha1(home.encode()).hexdigest()[:12] + ".webp"
+        logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
+        kinds[name] = "logo" if why == "로고" else "picture"
+        c = brand_color(logo)
+        if c:
+            colors[name] = c
+        for aid in by_home[home]:
+            manifest[aid] = name
     keep = set(manifest.values())
     for f in OUT_DIR.glob("*.webp"):
         if f.name not in keep:
             f.unlink()
+    # v2: 학원 → 그림, 그림 → 종류(logo: 흰 판 위 로고 / picture: 판을 채우는
+    # 프로필·아이콘)와 대표 색. 앱은 v1(학원 → 그림)도 읽는다.
     MANIFEST.write_text(
-        json.dumps(dict(sorted(manifest.items())), ensure_ascii=False, indent=0),
+        json.dumps({
+            "v": 2,
+            "logos": dict(sorted(manifest.items())),
+            "kinds": dict(sorted(kinds.items())),
+            "colors": dict(sorted(colors.items())),
+        }, ensure_ascii=False, indent=0),
         encoding="utf-8",
     )
     print(f"로고: 학원 {len(manifest)}곳 · 그림 {len(keep)}장 / 홈페이지 {len(by_home)}곳")
