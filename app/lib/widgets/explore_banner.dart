@@ -13,6 +13,9 @@ class ExploreBanner extends StatelessWidget {
   /// 제목 아래 꼬리표(수치 등). 비면 그리지 않는다.
   final List<String> tags;
   final Color glow;
+
+  /// 판이 화면 높이를 다 써야 하는 화면(학습 경로)용 — 머리를 낮게 둔다.
+  final bool compact;
   const ExploreBanner({
     super.key,
     required this.image,
@@ -20,6 +23,7 @@ class ExploreBanner extends StatelessWidget {
     this.subtitle,
     this.tags = const [],
     this.glow = const Color(0xFF0E3B36),
+    this.compact = false,
   });
 
   @override
@@ -42,14 +46,36 @@ class ExploreBanner extends StatelessWidget {
                 ),
               ),
             ),
-            Positioned.fill(
-              child: Image.asset(
-                image,
-                fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            if (compact)
+              // 낮은 머리에서 cover 로 채우면 그림의 가운데 띠만 남는다.
+              // 높이에 맞춰 오른쪽에 통째로 세우고, 왼쪽 가장자리를 바탕에
+              // 녹여 그림 테두리가 선으로 보이지 않게 한다.
+              Positioned(
+                top: 0,
+                right: 0,
+                bottom: 0,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (r) => const LinearGradient(
+                    colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF)],
+                    stops: [0.0, 0.45],
+                  ).createShader(r),
+                  child: Image.asset(
+                    image,
+                    fit: BoxFit.fitHeight,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              )
+            else
+              Positioned.fill(
+                child: Image.asset(
+                  image,
+                  fit: BoxFit.cover,
+                  alignment: Alignment.centerRight,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
               ),
-            ),
             const Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
@@ -67,13 +93,15 @@ class ExploreBanner extends StatelessWidget {
               ),
             ),
             ConstrainedBox(
-              constraints: BoxConstraints(minHeight: narrow ? 200 : 260),
+              constraints: BoxConstraints(
+                minHeight: compact ? (narrow ? 120 : 168) : (narrow ? 200 : 260),
+              ),
               child: Padding(
                 padding: EdgeInsets.fromLTRB(
                   narrow ? 18 : 32,
-                  narrow ? 28 : 48,
+                  compact ? (narrow ? 18 : 28) : (narrow ? 28 : 48),
                   narrow ? 18 : 32,
-                  narrow ? 22 : 32,
+                  compact ? (narrow ? 16 : 24) : (narrow ? 22 : 32),
                 ),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
@@ -84,15 +112,16 @@ class ExploreBanner extends StatelessWidget {
                       Text(
                         title,
                         style: TextStyle(
-                          fontSize: narrow ? 28 : 40,
+                          fontSize: compact ? (narrow ? 24 : 32) : (narrow ? 28 : 40),
                           height: 1.2,
                           fontWeight: FontWeight.w800,
                           letterSpacing: -1.2,
                           color: Colors.white,
                         ),
                       ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 10),
+                      // 좁은 화면의 낮은 머리에서는 설명을 접는다. 판이 들어갈 자리가 먼저다.
+                      if (subtitle != null && !(compact && narrow)) ...[
+                        SizedBox(height: compact ? 6 : 10),
                         Text(
                           subtitle!,
                           style: const TextStyle(
@@ -103,7 +132,7 @@ class ExploreBanner extends StatelessWidget {
                         ),
                       ],
                       if (tags.isNotEmpty) ...[
-                        const SizedBox(height: 16),
+                        SizedBox(height: compact ? 12 : 16),
                         Wrap(
                           spacing: 6,
                           runSpacing: 6,

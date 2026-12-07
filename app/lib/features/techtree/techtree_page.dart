@@ -8,6 +8,7 @@ import '../../data/repository.dart';
 import '../../widgets/academy_card.dart';
 import '../../widgets/annals.dart';
 import '../../widgets/common.dart';
+import '../../widgets/explore_banner.dart';
 import 'roadmap_view.dart';
 
 /// 테크트리 화면 — 나이 × 과목 로드맵 하나.
@@ -32,10 +33,36 @@ class TechTreePage extends ConsumerWidget {
     return async.when(
       loading: () => const ContentLoading(),
       error: (e, _) => Center(child: Text('데이터를 불러오지 못했습니다\n$e')),
-      data: (data) => ContentWidth(
-        max: 1400,
-        child: RoadmapView(data: data, regionId: sel.regionId),
-      ),
+      data: (data) {
+        final region = data.regionById[sel.regionId]?.nameKo ?? '';
+        final subjects = {for (final s in data.roadmap.stages) s.subject};
+        return ContentWidth(
+          max: 1400,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: AppSpace.md),
+              // 판(로드맵)이 화면 높이를 다 쓰므로 머리는 낮게 둔다.
+              ExploreBanner(
+                compact: true,
+                image: 'assets/brand/tile_tree.webp',
+                glow: const Color(0xFF1A1206),
+                title: '${region.isEmpty ? '' : '$region '}학습 경로',
+                subtitle: '세로가 나이, 가로가 과목입니다. 단계를 누르면 그 단계의 학원이 열립니다.',
+                tags: [
+                  '과목 ${subjects.length}',
+                  '단계 ${data.roadmap.stages.length}개',
+                  if (data.destinations.isNotEmpty)
+                    '진로 목적지 ${data.destinations.length}곳',
+                ],
+              ),
+              Expanded(
+                child: RoadmapView(data: data, regionId: sel.regionId),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
