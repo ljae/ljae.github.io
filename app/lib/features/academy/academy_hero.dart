@@ -5,7 +5,6 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/academy_mark.dart';
-import '../home/home_explore.dart';
 
 /// 학원 상세 머리 — 탐색판(첫 화면·학원 탐색)과 같은 얼굴.
 ///
@@ -105,31 +104,13 @@ class AcademyHero extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
         child: Stack(
           children: [
+            // 학원의 브랜드(로고와 그 대표 색, 없으면 이름 글자와 그 학원의
+            // 색). 과목 그림을 모든 학원이 나눠 쓰던 것을 바꿨다.
             Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      Color.lerp(
-                        AppColors.subjectOn(subject, true),
-                        Colors.black,
-                        0.6,
-                      )!,
-                      AppColors.subjectOn(subject, true),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            // 과목 대표 그림(서비스 브랜드 그림). 학원 로고가 아니다.
-            Positioned.fill(
-              child: Image.asset(
-                subjectTileImage(subject),
-                fit: BoxFit.cover,
-                alignment: Alignment.centerRight,
-                errorBuilder: (_, _, _) => const SizedBox.shrink(),
+              child: AcademyBrandBackdrop(
+                id: id,
+                name: name,
+                cornerTile: narrow ? 52 : null,
               ),
             ),
             const Positioned.fill(
@@ -203,8 +184,11 @@ class AcademyHero extends ConsumerWidget {
                     if (rank != null) const SizedBox(height: 10),
                     Row(
                       children: [
-                        AcademyMark(id: id, name: name, size: narrow ? 48 : 64),
-                        SizedBox(width: narrow ? 12 : 16),
+                        // 로고가 오른쪽에 크게 서 있으면 작은 표식을 또 붙이지 않는다.
+                        if (!hasAcademyBrand(ref, id)) ...[
+                          AcademyMark(id: id, name: name, size: narrow ? 48 : 64),
+                          SizedBox(width: narrow ? 12 : 16),
+                        ],
                         Flexible(
                           child: Text(
                             name,
