@@ -652,12 +652,13 @@ class RankCard extends StatelessWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        // 학원마다 제 브랜드 — 로고가 확인된 곳은 로고와 그
-                        // 대표 색, 아니면 이름 글자와 그 학원의 색. 과목 그림을
-                        // 모든 학원이 나눠 쓰던 것을 바꿨다.
+                        // 과목 액자(Google Flow) 안에 학원마다 제 얼굴 — 로고가
+                        // 확인된 곳은 실제 로고, 아니면 이름 글자 표식. 모두
+                        // 같은 크기·같은 자리.
                         AcademyBrandBackdrop(
                           id: academy.id,
                           name: academy.displayName,
+                          subject: subject,
                         ),
                         // 왼쪽을 어둡게 눌러 등수가 그림 위에서도 읽히게 한다.
                         const DecoratedBox(
