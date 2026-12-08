@@ -59,15 +59,15 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "math_hi_naesin": 178,
+    "math_hi_naesin": 181,
     "math_hi_suneung": 21,
     "math_hi_top": 10,
-    "sci_hi_naesin": 27,
+    "sci_hi_naesin": 28,
     "sci_hi_suneung": 11,
     "sci_hi_two": 7,
     "kor_hi_suneung": 19
    },
-   "academyCount": 230
+   "academyCount": 233
   },
   {
    "id": "dest_snu_top",
@@ -104,16 +104,16 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "math_hi_naesin": 178,
+    "math_hi_naesin": 181,
     "math_hi_suneung": 21,
     "math_hi_top": 10,
     "kor_hi_suneung": 19,
-    "kor_hi_nonsul": 44,
+    "kor_hi_nonsul": 45,
     "eng_hi_suneung": 19,
-    "eng_hi_adv": 40,
+    "eng_hi_adv": 42,
     "sci_hi_suneung": 11
    },
-   "academyCount": 271
+   "academyCount": 277
   },
   {
    "id": "dest_abroad",
@@ -144,14 +144,14 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "eng_el_phonics": 66,
-    "eng_el_academy": 142,
+    "eng_el_phonics": 67,
+    "eng_el_academy": 144,
     "eng_el_rw": 21,
     "eng_mid_test": 1,
-    "math_el_basic": 140,
+    "math_el_basic": 142,
     "math_mid_preview": 8
    },
-   "academyCount": 301
+   "academyCount": 306
   },
   {
    "id": "dest_science_hs",
@@ -221,15 +221,15 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "eng_el_academy": 142,
-    "eng_mid_naesin": 123,
+    "eng_el_academy": 144,
+    "eng_mid_naesin": 129,
     "eng_mid_test": 1,
-    "math_mid_naesin": 158,
+    "math_mid_naesin": 159,
     "math_mid_preview": 8,
     "kor_mid_naesin": 36,
     "kor_mid_deep": 4
    },
-   "academyCount": 428
+   "academyCount": 437
   },
   {
    "id": "dest_early",
