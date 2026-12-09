@@ -227,12 +227,17 @@ class AcademyBrandBackdrop extends ConsumerWidget {
   /// 주면 액자 없이 표식을 이 크기로 오른쪽 위 모서리에 둔다. 글자가 판 폭을
   /// 다 쓰는 좁은 화면에서 표식이 이름을 덮지 않게 한다.
   final double? cornerTile;
+
+  /// 액자 유리판을 판 가운데에 둔다(휴대폰 상세 머리의 위 띠). 아래는 본문
+  /// 바탕색으로 녹인다.
+  final bool centered;
   const AcademyBrandBackdrop({
     super.key,
     required this.id,
     required this.name,
     this.subject,
     this.cornerTile,
+    this.centered = false,
   });
 
   // 액자 그림의 판형(academyFrameImage 설명과 같은 값).
@@ -263,6 +268,65 @@ class AcademyBrandBackdrop extends ConsumerWidget {
         // 그림은 높이에 맞춰 오른쪽에 붙는다. 유리판 가운데는 오른쪽 끝에서
         // (1 - 0.72) × 그림 폭 떨어져 있다.
         final fromRight = (1 - _glassX) * h * _aspect;
+        if (centered) {
+          final w = box.maxWidth;
+          // 유리판을 가운데 두고도 양옆이 비지 않을 만큼 키운다.
+          final imgW = [h * _aspect, 2 * _glassX * w].reduce((a, b) => a > b ? a : b);
+          final imgH = imgW / _aspect;
+          final ctile = imgH * _tile;
+          return Stack(
+            fit: StackFit.expand,
+            clipBehavior: Clip.hardEdge,
+            children: [
+              const ColoredBox(color: Color(0xFF101218)),
+              Positioned(
+                top: (h - imgH) / 2,
+                left: w / 2 - _glassX * imgW,
+                width: imgW,
+                height: imgH,
+                // 판 폭이 그림보다 넓은 휴대폰에서 그림 끝이 칼처럼 끊기지
+                // 않게 양옆을 바탕색으로 녹인다.
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (r) => const LinearGradient(
+                    colors: [
+                      Color(0x00FFFFFF),
+                      Color(0xFFFFFFFF),
+                      Color(0xFFFFFFFF),
+                      Color(0x00FFFFFF),
+                    ],
+                    stops: [0.0, 0.22, 0.86, 1.0],
+                  ).createShader(r),
+                  child: Image.asset(
+                    academyFrameImage(subject),
+                    fit: BoxFit.fill,
+                    errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                  ),
+                ),
+              ),
+              const Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                height: 48,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0x00101218), Color(0xFF101218)],
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: (w - ctile) / 2,
+                top: (h - ctile) / 2,
+                child: AcademyMark(id: id, name: name, size: ctile),
+              ),
+            ],
+          );
+        }
         return Stack(
           fit: StackFit.expand,
           children: [

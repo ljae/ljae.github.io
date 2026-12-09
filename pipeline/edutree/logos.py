@@ -39,7 +39,12 @@ k.kakaocdn.net 이 모든 봇을 막는다. 유튜브 그림 서버(yt3)는 robo
 80px 미만) 거의 한 색인 그림은 버린다 — 흐린 아이콘을 늘려 쓰느니 글자 표식이
 낫다.
 
-실행: python pipeline/edutree/logos.py  (Pillow·requests 필요, 야간 작업 밖)
+실행: python pipeline/edutree/logos.py  (Pillow·requests 필요, SVG 는 resvg-py 가 있을 때만;
+야간 작업 밖)
+
+지점 홈페이지에서 못 찾으면 pipeline/data/brand_sites.yaml 의 브랜드 공식 사이트
+로고를 쓴다(brand 가 정확히 같을 때만). 껍데기 페이지의 meta refresh 는 한 번
+따라간다. robots.txt 에 403 을 주는 이미지 CDN 은 읽지 않는다(실패는 허용이 아니다).
 """
 from __future__ import annotations
 
@@ -53,7 +58,13 @@ from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import requests
+import yaml
 from PIL import Image, ImageChops, ImageStat
+
+try:  # SVG 로고(요즘 학원 사이트의 절반쯤)를 그림으로 바꾼다. 없으면 SVG 만 건너뛴다.
+    import resvg_py
+except ImportError:                                      # pragma: no cover
+    resvg_py = None
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -63,6 +74,9 @@ ACADEMIES = ROOT / "app/assets/data/academies.json"
 OUT_DIR = ROOT / "app/web/logos"
 # 야간 수집이 다시 쓰는 assets/data 와 섞지 않는다. 이 파일은 이 스크립트만 쓴다.
 MANIFEST = ROOT / "app/assets/brand/logos.json"
+BRAND_SITES = ROOT / "pipeline/data/brand_sites.yaml"
+# 흰 글자 로고(어두운 머리띠용)를 얹는 판. 흰 판에 얹으면 안 보인다.
+DARK = (21, 23, 29)
 
 SIZE = 256
 BOX = (208, 128)
@@ -86,6 +100,11 @@ REJECTED = {
     "https://grotonacademy.org/": "카카오프렌즈 그림(학원 로고 아님)",
     "https://jihoguitar.wixsite.com/jihoguitar": "WIX 로고(사이트 빌더)",
     "https://www.sntedu.co.kr/": "'S.' 아이콘 — 학원 이름(SNT)과 맞는지 확인 못 함",
+    # 2026-12-09 사람이 그림을 보고 뺐다.
+    "https://bornstar.co.kr/": "사람 사진(로고 아님)",
+    "http://walnutenglish.co.kr": "인스타그램 로고(학원 로고 아님)",
+    "http://www.campbellsec.com/": "사진 띠(로고 아님)",
+    "https://pinnacletutoring.org": "'MiT' 표식 — 학원 이름(피나클)과 맞는지 확인 못 함",
 }
 
 _TAG = re.compile(r"<(img|link|meta)\b([^>]*)>", re.I)
@@ -110,9 +129,16 @@ def _is_platform(url: str) -> bool:
     return any(host == h or host.endswith("." + h) for h in PLATFORM_HOSTS)
 
 
-def candidates(html: str, base: str) -> list[str]:
-    """로고일 법한 그림 주소를 확신 높은 순으로."""
-    scored: list[tuple[int, int, str]] = []
+_LIGHT = re.compile(r"(white|light|_w\.|-w\.|_wh|reverse|negative)", re.I)
+
+
+def candidates(html: str, base: str, names: tuple[str, ...] = ()) -> list[str]:
+    """로고일 법한 그림 주소를 확신 높은 순으로.
+
+    `names` 는 학원 이름(업종어를 뗀 알맹이 포함). alt 에 그 이름을 단 그림은
+    사이트가 '이게 우리 이름' 이라고 적은 것이다.
+    """
+    scored: list[tuple[float, int, str]] = []
     for i, (tag, raw) in enumerate(_TAG.findall(html)):
         a = _attrs(raw)
         tag = tag.lower()
@@ -121,8 +147,11 @@ def candidates(html: str, base: str) -> list[str]:
             if not src or src.startswith("data:"):
                 continue
             hay = " ".join(a.get(k, "") for k in ("src", "class", "id", "alt")).lower()
+            alt = a.get("alt", "")
             if "logo" in hay or "로고" in hay:
-                scored.append((0, i, src))
+                scored.append((0.5 if _LIGHT.search(src) else 0, i, src))
+            elif any(n and len(n) >= 2 and n in alt for n in names):
+                scored.append((0.7, i, src))
         # 파비콘·터치 아이콘은 쓰지 않는다. 실측(2026-12-06)에서 WIX·React·
         # 카카오프렌즈·빌더 기본 아이콘이 학원 로고 자리에 들어왔다 — 사이트를
         # 만든 도구의 얼굴이지 학원의 얼굴이 아니다.
@@ -148,9 +177,24 @@ def candidates(html: str, base: str) -> list[str]:
     out: list[str] = []
     for _, _, src in scored:
         url = urljoin(base, src)
-        if url not in out and not url.lower().split("?")[0].endswith(".svg"):
+        if url not in out:
             out.append(url)
     return out[:8]
+
+
+def rasterize(data: bytes, url: str = "") -> bytes | None:
+    """SVG 면 PNG 로 그린다. 래스터면 그대로. 못 그리면 None."""
+    head = data[:400].lstrip().lower()
+    is_svg = url.lower().split("?")[0].endswith(".svg") or head.startswith(b"<svg") or (
+        head.startswith(b"<?xml") and b"<svg" in data[:2000].lower())
+    if not is_svg:
+        return data
+    if resvg_py is None:
+        return None
+    try:
+        return bytes(resvg_py.svg_to_bytes(svg_string=data.decode("utf-8", "ignore"), width=800))
+    except Exception:                                    # noqa: BLE001
+        return None
 
 
 def brand_color(img: Image.Image) -> str | None:
@@ -202,10 +246,18 @@ def normalize(data: bytes) -> Image.Image | None:
     if img.width < MIN_W and img.height < MIN_W or min(img.size) < MIN_H:
         return None
     rgba = img.convert("RGBA")
-    flat = Image.new("RGB", rgba.size, "white")
-    flat.paste(rgba, mask=rgba.split()[3])
-    # 여백(흰색에 가까운 테두리)을 잘라 낸다.
-    diff = ImageChops.difference(flat, Image.new("RGB", flat.size, "white"))
+    # 투명 바탕의 흰 로고(어두운 머리띠용)는 흰 판에서 사라진다 — 어두운 판에 얹는다.
+    alpha = rgba.split()[3]
+    opaque = alpha.point(lambda p: 255 if p > 128 else 0)
+    bg = "white"
+    if opaque.getbbox() and ImageStat.Stat(alpha).mean[0] < 250:
+        lum = ImageStat.Stat(rgba.convert("L"), mask=opaque).mean[0]
+        if lum > 215:
+            bg = DARK
+    flat = Image.new("RGB", rgba.size, bg)
+    flat.paste(rgba, mask=alpha)
+    # 여백(바탕색에 가까운 테두리)을 잘라 낸다.
+    diff = ImageChops.difference(flat, Image.new("RGB", flat.size, bg))
     bbox = diff.convert("L").point(lambda p: 255 if p > 18 else 0).getbbox()
     if not bbox:
         return None
@@ -221,12 +273,15 @@ def normalize(data: bytes) -> Image.Image | None:
         return None
     w, h = max(1, round(flat.width * scale)), max(1, round(flat.height * scale))
     flat = flat.resize((w, h), Image.LANCZOS)
-    canvas = Image.new("RGB", (SIZE, SIZE), "white")
+    canvas = Image.new("RGB", (SIZE, SIZE), bg)
     canvas.paste(flat, ((SIZE - w) // 2, (SIZE - h) // 2))
     return canvas
 
 
-def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
+_REFRESH = re.compile(r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]*url=([^"\'>\s]+)', re.I)
+
+
+def fetch_logo(homepage: str, names: tuple[str, ...] = ()) -> tuple[Image.Image | None, str]:
     url = homepage if "://" in homepage else "http://" + homepage
     if homepage in REJECTED:
         return None, "사람이 뺌 — " + REJECTED[homepage]
@@ -245,7 +300,21 @@ def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
     if not r.encoding or r.encoding.lower() == "iso-8859-1":
         r.encoding = r.apparent_encoding
     html = r.text
-    for src in candidates(html, r.url):
+    # 껍데기 페이지가 meta refresh 로 새 주소를 가리키면 한 번만 따라간다(robots 다시 확인).
+    m = _REFRESH.search(html) if len(html) < 2000 else None
+    if m:
+        nxt = urljoin(r.url, m.group(1))
+        ok, why = _allowed(nxt, s)
+        if not ok:
+            return None, why
+        try:
+            r = s.get(nxt, timeout=TIMEOUT, headers={"User-Agent": UA})
+        except Exception as exc:                         # noqa: BLE001
+            return None, f"페이지 실패 — {type(exc).__name__}"
+        if not r.encoding or r.encoding.lower() == "iso-8859-1":
+            r.encoding = r.apparent_encoding
+        html = r.text
+    for src in candidates(html, r.url, names):
         ok, _ = _allowed(src, s)
         if not ok:
             continue
@@ -255,29 +324,46 @@ def fetch_logo(homepage: str) -> tuple[Image.Image | None, str]:
             continue
         if img.status_code >= 400:
             continue
-        logo = normalize(img.content)
+        raw = rasterize(img.content, src)
+        if raw is None:
+            continue
+        logo = normalize(raw)
         if logo is not None:
             return logo, "로고"
         # 아이콘·공유 그림은 정사각형 판으로도 본다(로고 상자에 안 맞는 그림).
-        pic = normalize_square(img.content)
+        pic = normalize_square(raw)
         if pic is not None:
             return pic, "사이트 아이콘·공유 그림"
     return None, "쓸 만한 로고 없음"
+
+
+_TRADE = re.compile(r"\s*(\(.*\))?\s*(어학원|학원|교습소|아카데미)?$")
+
+
+def _names(a: dict) -> tuple[str, ...]:
+    out = []
+    for n in (a.get("displayName"), a.get("name"), a.get("brand")):
+        if n:
+            out += [n, _TRADE.sub("", n)]
+    return tuple(dict.fromkeys(x for x in out if len(x) >= 2))
 
 
 def main() -> None:
     data = json.loads(ACADEMIES.read_text(encoding="utf-8"))
     academies = data if isinstance(data, list) else data.get("academies", [])
     by_home: dict[str, list[str]] = {}
+    names: dict[str, tuple[str, ...]] = {}
     for a in academies:
         if a.get("homepage"):
-            by_home.setdefault(a["homepage"].strip(), []).append(a["id"])
+            home = a["homepage"].strip()
+            by_home.setdefault(home, []).append(a["id"])
+            names[home] = tuple(dict.fromkeys(names.get(home, ()) + _names(a)))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     manifest: dict[str, str] = {}
     reasons: dict[str, int] = {}
 
     def work(home: str):
-        return home, *fetch_logo(home)
+        return home, *fetch_logo(home, names.get(home, ()))
 
     found: dict[str, tuple[Image.Image, str]] = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
@@ -310,6 +396,30 @@ def main() -> None:
         if c:
             colors[name] = c
         for aid in by_home[home]:
+            manifest[aid] = name
+    # 지점 홈페이지에서 로고를 못 찾은 학원은 **브랜드 공식 사이트**의 로고를
+    # 쓴다. 학원 자료의 brand 가 목록과 정확히 같을 때만(brand_sites.yaml 설명).
+    sites = (yaml.safe_load(BRAND_SITES.read_text(encoding="utf-8")) or {}).get("brands", {}) \
+        if BRAND_SITES.exists() else {}
+    by_brand: dict[str, list[str]] = {}
+    for a in academies:
+        b = a.get("brand")
+        if b in sites and a["id"] not in manifest:
+            by_brand.setdefault(b, []).append(a["id"])
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        got = list(pool.map(lambda b: (b, *fetch_logo(sites[b], (b, _TRADE.sub("", b)))), by_brand))
+    for b, logo, why in got:
+        key = f"브랜드 공식 사이트 — {why}"
+        reasons[key] = reasons.get(key, 0) + len(by_brand[b])
+        if logo is None:
+            continue
+        name = hashlib.sha1(sites[b].encode()).hexdigest()[:12] + ".webp"
+        logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
+        kinds[name] = "logo" if why == "로고" else "picture"
+        c = brand_color(logo)
+        if c:
+            colors[name] = c
+        for aid in by_brand[b]:
             manifest[aid] = name
     keep = set(manifest.values())
     for f in OUT_DIR.glob("*.webp"):

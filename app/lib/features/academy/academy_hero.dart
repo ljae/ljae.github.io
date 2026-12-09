@@ -97,137 +97,156 @@ class AcademyHero extends ConsumerWidget {
       ),
     );
 
+    final content = ConstrainedBox(
+      constraints: BoxConstraints(minHeight: narrow ? 0 : 300),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          narrow ? 18 : 32,
+          narrow ? 6 : 18,
+          narrow ? 18 : 32,
+          narrow ? 20 : 30,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextButton.icon(
+              onPressed: onBack,
+              icon: const Icon(Icons.arrow_back, size: 16),
+              label: Text(backLabel),
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.white70,
+                padding: EdgeInsets.zero,
+              ),
+            ),
+            SizedBox(height: narrow ? 6 : 44),
+            if (rank != null)
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '$rank',
+                      style: TextStyle(
+                        fontSize: narrow ? 44 : 60,
+                        height: 1,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: -2.5,
+                        color: Colors.white,
+                        fontFeatures: const [
+                          FontFeature.tabularFigures(),
+                        ],
+                      ),
+                    ),
+                    TextSpan(
+                      text:
+                          ' 위  $region · ${gradeBandNames[sel.gradeBand] ?? ''} · $subjectLabel',
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            if (rank != null) const SizedBox(height: 10),
+            Row(
+              children: [
+                // 표식은 액자(좁으면 모서리)에 있다. 이름 옆에 또 붙이지 않는다.
+                Flexible(
+                  child: Text(
+                    name,
+                    style: TextStyle(
+                      fontSize: narrow ? 28 : 40,
+                      height: 1.2,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -1.2,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                if (region.isNotEmpty) pill(region),
+                for (final s in ordered)
+                  if (subjectNames[s] != null)
+                    pill(
+                      subjectNames[s]!,
+                      dot: AppColors.subjectOn(s, true),
+                    ),
+                pill(
+                  verified ? '공시 확인' : '공시 대조 미확인',
+                  dot: verified ? AppColors.accentOn(true) : null,
+                ),
+                if (registryOnly)
+                  pill('등록부 · 미수집')
+                else if (sample != null)
+                  pill(sample > 0 ? '후기 근거 $sample건' : '근거 없음'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+
     // 부모 Column 이 왼쪽 정렬이라 폭을 안 정하면 글자만큼 줄어든다.
     return SizedBox(
       width: double.infinity,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          children: [
-            // 과목 액자(Google Flow) 안에 학원의 얼굴(실제 로고, 없으면
-            // 이름 글자 표식) — 카드와 같은 자리·같은 비율.
-            Positioned.fill(
-              child: AcademyBrandBackdrop(
-                id: id,
-                name: name,
-                subject: subject,
-                cornerTile: narrow ? 52 : null,
-              ),
-            ),
-            const Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [
-                      Color(0xF0000000),
-                      Color(0x99000000),
-                      Color(0x00000000),
-                    ],
-                    stops: [0.0, 0.45, 0.85],
+        child: narrow
+            // 휴대폰: 이름이 판 폭을 다 쓰므로 액자를 위 띠로 올린다.
+            // 로고(없으면 이름 글자)가 액자 한가운데 — 카드와 같은 얼굴.
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    height: 200,
+                    child: AcademyBrandBackdrop(
+                      id: id,
+                      name: name,
+                      subject: subject,
+                      centered: true,
+                    ),
                   ),
-                ),
-              ),
-            ),
-            ConstrainedBox(
-              constraints: BoxConstraints(minHeight: narrow ? 240 : 300),
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  narrow ? 18 : 32,
-                  narrow ? 12 : 18,
-                  narrow ? 18 : 32,
-                  narrow ? 20 : 30,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextButton.icon(
-                      onPressed: onBack,
-                      icon: const Icon(Icons.arrow_back, size: 16),
-                      label: Text(backLabel),
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white70,
-                        padding: EdgeInsets.zero,
-                      ),
+                  ColoredBox(color: const Color(0xFF101218), child: content),
+                ],
+              )
+            : Stack(
+                children: [
+                  // 과목 액자(Google Flow) 안에 학원의 얼굴(실제 로고, 없으면
+                  // 이름 글자 표식) — 카드와 같은 자리·같은 비율.
+                  Positioned.fill(
+                    child: AcademyBrandBackdrop(
+                      id: id,
+                      name: name,
+                      subject: subject,
                     ),
-                    SizedBox(height: narrow ? 28 : 44),
-                    if (rank != null)
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '$rank',
-                              style: TextStyle(
-                                fontSize: narrow ? 44 : 60,
-                                height: 1,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: -2.5,
-                                color: Colors.white,
-                                fontFeatures: const [
-                                  FontFeature.tabularFigures(),
-                                ],
-                              ),
-                            ),
-                            TextSpan(
-                              text:
-                                  ' 위  $region · ${gradeBandNames[sel.gradeBand] ?? ''} · $subjectLabel',
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                              ),
-                            ),
+                  ),
+                  const Positioned.fill(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            Color(0xF0000000),
+                            Color(0x99000000),
+                            Color(0x00000000),
                           ],
+                          stops: [0.0, 0.45, 0.85],
                         ),
                       ),
-                    if (rank != null) const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        // 표식은 액자(좁으면 모서리)에 있다. 이름 옆에 또 붙이지 않는다.
-                        Flexible(
-                          child: Text(
-                            name,
-                            style: TextStyle(
-                              fontSize: narrow ? 28 : 40,
-                              height: 1.2,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -1.2,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ),
-                      ],
                     ),
-                    const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
-                      children: [
-                        if (region.isNotEmpty) pill(region),
-                        for (final s in ordered)
-                          if (subjectNames[s] != null)
-                            pill(
-                              subjectNames[s]!,
-                              dot: AppColors.subjectOn(s, true),
-                            ),
-                        pill(
-                          verified ? '공시 확인' : '공시 대조 미확인',
-                          dot: verified ? AppColors.accentOn(true) : null,
-                        ),
-                        if (registryOnly)
-                          pill('등록부 · 미수집')
-                        else if (sample != null)
-                          pill(sample > 0 ? '후기 근거 $sample건' : '근거 없음'),
-                      ],
-                    ),
-                  ],
-                ),
+                  ),
+                  content,
+                ],
               ),
-            ),
-          ],
-        ),
       ),
     );
   }
