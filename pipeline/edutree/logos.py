@@ -480,6 +480,10 @@ def main(argv: list[str] | None = None) -> None:
         key = f"브랜드 공식 사이트 — {why}"
         reasons[key] = reasons.get(key, 0) + len(by_brand[b])
         if logo is None:
+            # 이 학원들의 로고는 브랜드 사이트에서 왔다. 지점 홈페이지가 플랫폼
+            # 주소(확정 사유)여도 브랜드 사이트가 하룻밤 실패한 것이면 남긴다.
+            for aid in by_brand[b]:
+                why_of[aid] = why
             continue
         name = hashlib.sha1(sites[b].encode()).hexdigest()[:12] + ".webp"
         put(name, logo, why, by_brand[b], sites[b])
