@@ -1,0 +1,23 @@
+# 브랜드 공식 사이트 — 학원 로고를 지점마다 찾을 수 없을 때 쓰는 본사 로고의 출처.
+#
+# 학원 자료의 `brand`(시드 큐레이션으로 정해진 값)와 **정확히 같을 때만** 쓴다.
+# 이름 부분일치로 잇지 않는다 — '정상수학' 은 정상어학원이 아니고, '개념폴리아' 는
+# 폴리어학원이 아니다(CLAUDE.md '두 글자 낱말을 부분일치로 찾지 않는다').
+#
+# 사람이 검색 결과에서 공식 사이트임을 확인한 주소만 적는다. URL 을 추측하지 않는다.
+# robots.txt 는 logos.py 가 매번 다시 본다.
+# 확인: 2026-12-09
+brands:
+  정상어학원: https://www.gojls.com/
+  소마사고력수학: http://www.somai.co.kr/
+  청담어학원: https://learning.chungdahm.com/
+  시매쓰수학: https://www.cmath.co.kr/
+  강남대성학원: https://www.dshw.co.kr/main/main.do
+  CMS영재교육: https://www.creverse.com/land/mt
+  폴리어학원: https://www.poly-english.com/
+  생각하는황소: https://www.thinking-bull.com/
+  종로학원: https://www.jongro.co.kr/
+  미래탐구: https://www.mirae-academy.co.kr/
+  와이즈만영재교육: https://weizmann.imweb.me/
+  에이프릴어학원: https://www.creverse.com/land/april
+  트윈클어학원: https://www.twin-kle.org/
