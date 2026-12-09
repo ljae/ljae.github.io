@@ -5,63 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-08T04:21:12.925376+00:00",
+ "generatedAt": "2026-12-09T01:21:12.770330+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
-   "url": "https://blog.naver.com/iwillbee/224507965660",
-   "postedAt": "2026-12-08",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-18"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "목동 올바른 수학 설명회)+ 초고 12/3, 초저12/8 11am",
-   "url": "https://blog.naver.com/dalbong13/224493642731",
-   "postedAt": "2026-11-26",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-08"
-   ],
-   "bands": []
-  },
-  {
-   "title": "반포세정 · 예비고3 2028 성공입시전략설명회 4차 (논술긴급설명회)",
-   "url": "https://banpo.sejungedu.com/",
-   "key": "https://banpo.sejungedu.com/#예비고3 2028 성공입시전략설명회 4차 (논술긴급설명회)",
-   "postedAt": "2026-12-02",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-08"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "반포세정 설명회",
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
   {
    "title": "[CMS목동영재관] 12월 설명회 일정 안내",
    "url": "https://blog.naver.com/cmsedumdy/224507581211",
@@ -96,6 +42,25 @@
    ]
   },
   {
+   "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
+   "url": "https://blog.naver.com/iwillbee/224507965660",
+   "postedAt": "2026-12-08",
+   "kind": "session",
+   "regions": [
+    "banpo"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-09",
+    "2026-12-18"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
    "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
    "url": "https://blog.naver.com/dcskymath/224490260847",
    "postedAt": "2026-11-24",
@@ -110,6 +75,25 @@
     "2026-12-14"
    ],
    "bands": []
+  },
+  {
+   "title": "반포세정 · 다가오는 설명회",
+   "url": "https://banpo.sejungedu.com/",
+   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
+   "postedAt": "2026-12-09",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-09"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "반포세정 설명회",
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "지니국어잠실관 겨울방학 추가 설명회 안내",
@@ -292,10 +276,10 @@
    "bands": []
   },
   {
-   "title": "잇올스파르타독학관리학원 · 라이브 설명회",
+   "title": "잇올스파르타목동1독학 · 라이브 설명회",
    "url": "https://www.itall.com/main#study-space",
    "key": "https://www.itall.com/main#study-space#라이브 설명회",
-   "postedAt": "2026-12-06",
+   "postedAt": "2026-12-09",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -304,7 +288,7 @@
    "regions": [
     "mokdong"
    ],
-   "label": "잇올스파르타독학관리학원 설명회",
+   "label": "잇올스파르타목동1독학 설명회",
    "bands": []
   },
   {
@@ -323,6 +307,22 @@
     "2026-12-23",
     "2027-01-09"
    ],
+   "bands": []
+  },
+  {
+   "title": "산김영준국어논술전문학원 · 12/16(개강)~2/21",
+   "url": "http://sanedu.com",
+   "key": "http://sanedu.com#12/16(개강)~2/21",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-16"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "산김영준 개강",
    "bands": []
   },
   {
@@ -381,6 +381,22 @@
    ]
   },
   {
+   "title": "산김영준국어논술전문학원 · 12/18(개강)~2/28",
+   "url": "http://sanedu.com",
+   "key": "http://sanedu.com#12/18(개강)~2/28",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-18"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "산김영준 개강",
+   "bands": []
+  },
+  {
    "title": "[12월 신입생 모집] 목동 과학오르다 중등부 겨울방학 수업 안내",
    "url": "https://blog.naver.com/ordasc/224504254299",
    "postedAt": "2026-12-04",
@@ -396,6 +412,22 @@
    "bands": [
     "middle"
    ]
+  },
+  {
+   "title": "산김영준국어논술전문학원 · 개강 안내 바로가기",
+   "url": "http://sanedu.com",
+   "key": "http://sanedu.com#개강 안내 바로가기",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-19"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "산김영준 개강",
+   "bands": []
   },
   {
    "title": "지니국어논술 반포 학부모 설명회 한 번 더 합니다.",
@@ -527,6 +559,22 @@
    "dates": [
     "2026-12-24"
    ],
+   "bands": []
+  },
+  {
+   "title": "산김영준국어논술전문학원 · 12/25(개강)~2/21",
+   "url": "http://sanedu.com",
+   "key": "http://sanedu.com#12/25(개강)~2/21",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-25"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "산김영준 개강",
    "bands": []
   },
   {
@@ -681,7 +729,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -714,6 +762,23 @@
     "daechi"
    ],
    "label": "개강",
+   "source": "news",
+   "dates": [
+    "2026-12-31"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "대치동 재수학원 멘토스, 12월 31일 선행반 개강",
+   "url": "https://www.gosiweek.com/article/1065597591770542",
+   "postedAt": "2026-12-08",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -986,6 +1051,23 @@
     "2027-01-16"
    ],
    "bands": []
+  },
+  {
+   "title": "[대치 함영원] 예비 숙명여중 1학년 최상위반 1월 28일(목) 대개강 ｜ ....",
+   "url": "https://blog.naver.com/hamywacd/224508994533",
+   "postedAt": "2026-12-08",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "함영원 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-28"
+   ],
+   "bands": [
+    "middle"
+   ]
   },
   {
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",

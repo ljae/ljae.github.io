@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.35
-- 붙은 학원 3곳 · 과목 english·math·science
+- 붙은 학원 4곳 · 과목 english·math·science
 - 등급반 언급: advanced
 <!-- /auto:digest -->
 
@@ -29,6 +29,7 @@ stale_after:
 
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
+- [[../academies/27227|이이엘씨(eelc)킨더어학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000016970|반포스피커스(Banpospeakers)학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000028436|씨엠에스(CMS)서초영재관학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000028833|디알(DR)수학교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
