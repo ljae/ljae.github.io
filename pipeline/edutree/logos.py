@@ -44,7 +44,8 @@ k.kakaocdn.net 이 모든 봇을 막는다. 유튜브 그림 서버(yt3)는 robo
 
 지점 홈페이지에서 못 찾으면 pipeline/data/brand_sites.yaml 의 브랜드 공식 사이트
 로고를 쓴다(brand 가 정확히 같을 때만). 껍데기 페이지의 meta refresh 는 한 번
-따라간다. robots.txt 에 403 을 주는 이미지 CDN 은 읽지 않는다(실패는 허용이 아니다).
+따라간다. 로고 그림만은 robots.txt 의 4xx 를 RFC 9309 대로 허용으로 읽는다
+(2026-12-09 사용자 결정 · 이미지 CDN 이 403 을 준다). 페이지는 그대로 엄격하다.
 """
 from __future__ import annotations
 
@@ -105,6 +106,12 @@ REJECTED = {
     "http://walnutenglish.co.kr": "인스타그램 로고(학원 로고 아님)",
     "http://www.campbellsec.com/": "사진 띠(로고 아님)",
     "https://pinnacletutoring.org": "'MiT' 표식 — 학원 이름(피나클)과 맞는지 확인 못 함",
+    "https://www.gojls.com/branch?3900000": "fluenC — 정상(JLS)의 영어 과정 표식, 학원 로고 아님",
+    "http://www.gojls.com/branch/?10000347": "fluenC — 정상(JLS)의 영어 과정 표식, 학원 로고 아님",
+    "https://www.612.co.kr/": "가는 띠 그림(로고로 안 읽힘)",
+    "https://www.soldrum.com/": "사물 사진(로고 아님)",
+    "https://link.inpock.co.kr/medicalmath": "링크 페이지 서비스(인포크링크) 로고",
+    "http://www.cncstudy.com": "단체 사진(로고 아님)",
 }
 
 _TAG = re.compile(r"<(img|link|meta)\b([^>]*)>", re.I)
@@ -278,6 +285,21 @@ def normalize(data: bytes) -> Image.Image | None:
     return canvas
 
 
+def _image_allowed(src: str, s: requests.Session) -> bool:
+    """로고 그림 주소를 읽어도 되나.
+
+    이미지 CDN(image.gojls.com·static.wixstatic.com)은 robots.txt 요청에 403 을
+    돌려준다. RFC 9309 는 robots.txt 의 4xx 를 '규칙 없음'(허용)으로 읽는다.
+    그 그림을 품은 페이지는 이미 robots 를 통과했으므로 **로고 그림에만** 이
+    해석을 쓴다(2026-12-09 사용자 결정). 페이지·본문 읽기는 여전히 실패를
+    거부로 본다. Disallow, 5xx, 연결 실패는 그대로 막는다.
+    """
+    ok, why = _allowed(src, s)
+    if ok:
+        return True
+    return bool(re.fullmatch(r"robots\.txt HTTP 4\d\d", why))
+
+
 _REFRESH = re.compile(r'<meta[^>]+http-equiv=["\']?refresh["\']?[^>]*url=([^"\'>\s]+)', re.I)
 
 
@@ -315,8 +337,7 @@ def fetch_logo(homepage: str, names: tuple[str, ...] = ()) -> tuple[Image.Image 
             r.encoding = r.apparent_encoding
         html = r.text
     for src in candidates(html, r.url, names):
-        ok, _ = _allowed(src, s)
-        if not ok:
+        if not _image_allowed(src, s):
             continue
         try:
             img = s.get(src, timeout=TIMEOUT, headers={"User-Agent": UA})
