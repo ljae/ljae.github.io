@@ -39,8 +39,12 @@ k.kakaocdn.net 이 모든 봇을 막는다. 유튜브 그림 서버(yt3)는 robo
 80px 미만) 거의 한 색인 그림은 버린다 — 흐린 아이콘을 늘려 쓰느니 글자 표식이
 낫다.
 
-실행: python pipeline/edutree/logos.py  (Pillow·requests 필요, SVG 는 resvg-py 가 있을 때만;
-야간 작업 밖)
+실행: python pipeline/edutree/logos.py  (Pillow·requests 필요, SVG 는 resvg-py 가 있을 때만)
+
+야간 작업은 주 1회 --hold-new 로 돈다. 이미 들인 그림은 새로 고치고, 사이트가 사라졌거나
+로고를 내렸으면 뺀다. **처음 찾은 그림은 게시하지 않는다** — 사람이 보고 들일 때까지
+pipeline/.cache/logo_candidates 에 머문다(실측 2026-12-09: 새 그림 65장 중 10장이
+사람 사진·인스타그램 로고·과정 표식이었다). 하룻밤 사이트가 죽어도 로고는 남는다.
 
 지점 홈페이지에서 못 찾으면 pipeline/data/brand_sites.yaml 의 브랜드 공식 사이트
 로고를 쓴다(brand 가 정확히 같을 때만). 껍데기 페이지의 meta refresh 는 한 번
@@ -369,7 +373,20 @@ def _names(a: dict) -> tuple[str, ...]:
     return tuple(dict.fromkeys(x for x in out if len(x) >= 2))
 
 
-def main() -> None:
+# 일시적 실패 — 지난번 로고를 그대로 둔다(사이트가 하룻밤 죽었다고 로고를 지우지 않는다).
+_TRANSIENT = ("페이지 실패", "페이지 HTTP 5", "robots.txt 확인 실패", "robots.txt HTTP 5")
+CANDIDATES = ROOT / "pipeline/.cache/logo_candidates"
+
+
+def main(argv: list[str] | None = None) -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description="학원 로고 찾기")
+    ap.add_argument(
+        "--hold-new", action="store_true",
+        help="처음 찾은 그림은 게시하지 않고 pipeline/.cache/logo_candidates 에 모은다"
+             "(야간 작업용 — 사람이 보고 로컬 실행으로 들인다)")
+    args = ap.parse_args(argv)
+
     data = json.loads(ACADEMIES.read_text(encoding="utf-8"))
     academies = data if isinstance(data, list) else data.get("academies", [])
     by_home: dict[str, list[str]] = {}
@@ -380,8 +397,32 @@ def main() -> None:
             by_home.setdefault(home, []).append(a["id"])
             names[home] = tuple(dict.fromkeys(names.get(home, ()) + _names(a)))
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        prev = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        prev = {}
+    prev_logos: dict[str, str] = prev.get("logos", {}) if prev.get("v") == 2 else {}
+    approved = {f.name for f in OUT_DIR.glob("*.webp")}
     manifest: dict[str, str] = {}
     reasons: dict[str, int] = {}
+    why_of: dict[str, str] = {}                          # 학원 → 이번에 못 찾은 사유
+    colors: dict[str, str] = {}
+    kinds: dict[str, str] = {}
+    held: list[dict] = []
+
+    def put(name: str, logo: Image.Image, why: str, ids: list[str], source: str) -> None:
+        if args.hold_new and name not in approved:
+            CANDIDATES.mkdir(parents=True, exist_ok=True)
+            logo.save(CANDIDATES / name, "WEBP", quality=88, method=6)
+            held.append({"file": name, "source": source, "kind": why, "academies": ids})
+            return
+        logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
+        kinds[name] = "logo" if why == "로고" else "picture"
+        c = brand_color(logo)
+        if c:
+            colors[name] = c
+        for aid in ids:
+            manifest[aid] = name
 
     def work(home: str):
         return home, *fetch_logo(home, names.get(home, ()))
@@ -392,6 +433,9 @@ def main() -> None:
             reasons[why] = reasons.get(why, 0) + len(by_home[home])
             if logo is not None:
                 found[home] = (logo, why)
+            else:
+                for aid in by_home[home]:
+                    why_of[aid] = why
     # 서로 다른 홈페이지에서 같은 그림이 나오면 빌더·플랫폼 기본 그림이다.
     by_pixels: dict[str, list[str]] = {}
     for home, (logo, _) in found.items():
@@ -402,8 +446,6 @@ def main() -> None:
     shared = {h for homes in by_pixels.values()
               if len({_site(x) for x in homes}) >= SHARED_LIMIT
               for h in homes}
-    colors: dict[str, str] = {}
-    kinds: dict[str, str] = {}
     for home, (logo, why) in found.items():
         if home in shared:
             reasons["여러 사이트가 같은 그림(기본 그림)"] = (
@@ -411,13 +453,7 @@ def main() -> None:
             continue
         # 같은 홈페이지(본사 사이트 등)는 그림 하나를 나눠 쓴다.
         name = hashlib.sha1(home.encode()).hexdigest()[:12] + ".webp"
-        logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
-        kinds[name] = "logo" if why == "로고" else "picture"
-        c = brand_color(logo)
-        if c:
-            colors[name] = c
-        for aid in by_home[home]:
-            manifest[aid] = name
+        put(name, logo, why, by_home[home], home)
     # 지점 홈페이지에서 로고를 못 찾은 학원은 **브랜드 공식 사이트**의 로고를
     # 쓴다. 학원 자료의 brand 가 목록과 정확히 같을 때만(brand_sites.yaml 설명).
     sites = (yaml.safe_load(BRAND_SITES.read_text(encoding="utf-8")) or {}).get("brands", {}) \
@@ -435,13 +471,20 @@ def main() -> None:
         if logo is None:
             continue
         name = hashlib.sha1(sites[b].encode()).hexdigest()[:12] + ".webp"
-        logo.save(OUT_DIR / name, "WEBP", quality=88, method=6)
-        kinds[name] = "logo" if why == "로고" else "picture"
-        c = brand_color(logo)
-        if c:
-            colors[name] = c
-        for aid in by_brand[b]:
-            manifest[aid] = name
+        put(name, logo, why, by_brand[b], sites[b])
+    # 일시적 실패로 못 찾은 학원은 지난번 그림을 그대로 둔다.
+    kept = 0
+    for aid, name in prev_logos.items():
+        if aid in manifest or not why_of.get(aid, "").startswith(_TRANSIENT):
+            continue
+        if not (OUT_DIR / name).exists():
+            continue
+        manifest[aid] = name
+        if name in prev.get("kinds", {}):
+            kinds[name] = prev["kinds"][name]
+        if name in prev.get("colors", {}):
+            colors[name] = prev["colors"][name]
+        kept += 1
     keep = set(manifest.values())
     for f in OUT_DIR.glob("*.webp"):
         if f.name not in keep:
@@ -457,9 +500,19 @@ def main() -> None:
         }, ensure_ascii=False, indent=0),
         encoding="utf-8",
     )
-    print(f"로고: 학원 {len(manifest)}곳 · 그림 {len(keep)}장 / 홈페이지 {len(by_home)}곳")
+    print(f"로고: 학원 {len(manifest)}곳 · 그림 {len(keep)}장 / 홈페이지 {len(by_home)}곳"
+          f" · 일시 실패로 유지 {kept}곳")
     for why, n in sorted(reasons.items(), key=lambda x: -x[1]):
         print(f"  {why}: {n}")
+    if args.hold_new:
+        CANDIDATES.mkdir(parents=True, exist_ok=True)
+        (CANDIDATES / "candidates.json").write_text(
+            json.dumps(held, ensure_ascii=False, indent=1), encoding="utf-8")
+        if held:
+            # 경고는 무엇을 해야 하는지까지 말한다(CLAUDE.md '같은 신고가 또 들어오면' 3).
+            print(f"! 새 로고 후보 {len(held)}장 — 게시하지 않았다. 아티팩트 logo-candidates 의"
+                  " 그림을 보고, 로고가 아니면 REJECTED 에 사유와 함께 적은 뒤 로컬에서"
+                  " python pipeline/edutree/logos.py 로 들인다.")
 
 
 if __name__ == "__main__":

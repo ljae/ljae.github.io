@@ -357,12 +357,38 @@ jobs:
             python pipeline/run.py --cases
           fi
 
+      # 학원 로고는 주 1회(일요일 회차)만 다시 본다 — 학원 홈페이지는 매일 바뀌지
+      # 않고, 300곳을 밤마다 두드릴 이유가 없다. 이미 들인 그림만 고치고 뺀다.
+      # 처음 찾은 그림은 게시하지 않고 아티팩트로 남긴다(logos.py 설명).
+      # 실패해도 데이터 게시는 계속한다 — 로고는 부산물이다.
+      - name: 학원 로고 갱신 (주 1회 · 새 그림은 보류)
+        id: logos
+        if: ${{ !inputs.rescore_only && !inputs.directory_only }}
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%u)" = "7" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            timeout 20m python pipeline/edutree/logos.py --hold-new | tee pipeline/.cache/logos.log
+            grep '^!' pipeline/.cache/logos.log | sed 's/^/::warning::/' || true
+          else
+            echo "로고는 일요일 회차에만 갱신한다"
+          fi
+
+      - name: 새 로고 후보 보관
+        if: ${{ steps.logos.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: logo-candidates
+          path: pipeline/.cache/logo_candidates
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: 변경분 커밋
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish_data }}
         run: |
           git config user.name  "edutree-bot"
           git config user.email "bot@users.noreply.github.com"
           git add app/assets/data pipeline/wiki app/assets/research/source_notes.json
+          git add -A app/web/logos app/assets/brand/logos.json
           if [ -f pipeline/data/ranking_agent_feedback.json ]; then
             git add pipeline/data/ranking_agent_feedback.json
           fi
