@@ -1,12 +1,12 @@
 {
  "day": "2026-12-09",
  "previousDay": "2026-12-08",
- "generatedAt": "2026-12-09T01:21:12.770330+00:00",
- "ranked": 476,
+ "generatedAt": "2026-12-09T13:17:50.375294+00:00",
+ "ranked": 481,
  "rankedBefore": 469,
- "entered": 7,
- "left": 0,
- "moved": 138,
+ "entered": 15,
+ "left": 1,
+ "moved": 231,
  "scoringChanged": false,
  "newFirsts": [
   {
@@ -15,10 +15,24 @@
    "subject": "국어·논술",
    "from": 4,
    "to": 1
+  },
+  {
+   "name": "알과영과학",
+   "region": "잠실",
+   "subject": "과학",
+   "from": null,
+   "to": 1
   }
  ],
- "newFirstCount": 1,
+ "newFirstCount": 2,
  "topRises": [
+  {
+   "name": "포르테음악학원",
+   "region": "목동",
+   "subject": "예체능",
+   "from": 20,
+   "to": 7
+  },
   {
    "name": "연세스트링아카데미",
    "region": "반포",
@@ -27,18 +41,11 @@
    "to": 8
   },
   {
-   "name": "이든수학",
-   "region": "대치",
-   "subject": "수학",
-   "from": 21,
-   "to": 10
-  },
-  {
-   "name": "탑티어학원",
-   "region": "대치",
-   "subject": "영어",
-   "from": 44,
-   "to": 34
+   "name": "이경민체케티발레아카데미학원",
+   "region": "목동",
+   "subject": "예체능",
+   "from": 27,
+   "to": 15
   }
  ],
  "daechi": {
@@ -46,8 +53,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 64,
-  "homepageEvents": 15,
+  "calendarCount": 68,
+  "homepageEvents": 16,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -137,21 +144,60 @@
       "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "대치수학작가 원돌이생 입반 테스트 개별준비반 개강",
+      "url": "https://blog.naver.com/mathw1003/224510291790",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "[대치동 국어학원] 예비 초6 국어 실력 키우기 과정 개강 안내",
+      "url": "https://blog.naver.com/daechi365/224510224902",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_low",
+       "elem_high"
+      ]
+     },
+     {
+      "title": "[대치동 국어학원] 예비 초5 국어 기본기 다지기 과정 개강 안내",
+      "url": "https://blog.naver.com/daechi365/224510221330",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_low",
+       "elem_high"
+      ]
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
    "elem_high": {
     "label": "초4~초6",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "기파랑문해원대치본원학원",
-       "subject": "국어·논술",
-       "from": 2,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": []
     },
     "thisWeek": [
@@ -219,29 +265,61 @@
       "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "대치수학작가 원돌이생 입반 테스트 개별준비반 개강",
+      "url": "https://blog.naver.com/mathw1003/224510291790",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "[대치동 국어학원] 예비 초6 국어 실력 키우기 과정 개강 안내",
+      "url": "https://blog.naver.com/daechi365/224510224902",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_low",
+       "elem_high"
+      ]
+     },
+     {
+      "title": "[대치동 국어학원] 예비 초5 국어 기본기 다지기 과정 개강 안내",
+      "url": "https://blog.naver.com/daechi365/224510221330",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_low",
+       "elem_high"
+      ]
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "기파랑문해원대치본원학원",
-       "subject": "국어·논술",
-       "from": 3,
-       "to": 1
-      }
-     ],
-     "rises": [
-      {
-       "name": "이든수학",
-       "subject": "수학",
-       "from": 11,
-       "to": 5
-      }
-     ]
+     "newFirsts": [],
+     "rises": []
     },
     "thisWeek": [
      {
@@ -309,6 +387,53 @@
      }
     ],
     "news": [
+     {
+      "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
+      "url": "https://blog.naver.com/daechidong-math/224510313471",
+      "postedAt": "2026-12-09",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-18"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
+     },
+     {
+      "title": "대치수학작가 원돌이생 입반 테스트 개별준비반 개강",
+      "url": "https://blog.naver.com/mathw1003/224510291790",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "<대치동국어학원> 지니국어논술 반포관 설명회 후기｜중등 국어는 ....",
+      "url": "https://blog.naver.com/goldencompass_/224509941112",
+      "postedAt": "2026-12-09",
+      "kind": "session",
+      "regions": [
+       "daechi",
+       "banpo"
+      ],
+      "label": "지니 설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "middle"
+      ]
+     },
      {
       "title": "스카이입시교육학원 대치동점, 2027학년도 신학기 설명회 개최…예비 고...",
       "url": "https://www.cwn.kr/news/articleView.html?idxno=63711",
@@ -324,23 +449,6 @@
        "middle",
        "high"
       ]
-     },
-     {
-      "title": "[대치 함영원] 예비 숙명여중 1학년 최상위반 1월 28일(목) 대개강 ｜ ....",
-      "url": "https://blog.naver.com/hamywacd/224508994533",
-      "postedAt": "2026-12-08",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "함영원 개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-28"
-      ],
-      "bands": [
-       "middle"
-      ]
      }
     ],
     "newAcademies": [],
@@ -349,20 +457,13 @@
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "기파랑문해원대치본원학원",
-       "subject": "국어·논술",
-       "from": 3,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": [
       {
-       "name": "이든수학",
-       "subject": "수학",
-       "from": 14,
-       "to": 7
+       "name": "명인학원",
+       "subject": "국어·논술",
+       "from": 13,
+       "to": 9
       }
      ]
     },
@@ -433,19 +534,35 @@
     ],
     "news": [
      {
-      "title": "대치해냄학원 2028 서울대및 주요대 수시대비 오픈반 설명회",
-      "url": "https://blog.naver.com/hongbis/224509459765",
+      "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
+      "url": "https://blog.naver.com/daechidong-math/224510313471",
       "postedAt": "2026-12-09",
       "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "해냄 설명회",
+      "label": "설명회",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2026-12-18"
+      ],
       "bands": [
+       "middle",
        "high"
       ]
+     },
+     {
+      "title": "대치수학작가 원돌이생 입반 테스트 개별준비반 개강",
+      "url": "https://blog.naver.com/mathw1003/224510291790",
+      "postedAt": "2026-12-09",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
      },
      {
       "title": "스카이입시교육학원 대치동점, 2027학년도 신학기 설명회 개최…예비 고...",

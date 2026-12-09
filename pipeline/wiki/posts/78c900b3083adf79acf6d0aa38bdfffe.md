@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.36 · **스팸 배제**
-- 붙은 학원 2곳 · 과목 english·korean
+- 붙은 학원 3곳 · 과목 english·korean
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -28,6 +28,7 @@ stale_after:
 
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
+- [[../academies/3000020067|홍익명문미술학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000033622|비탑영어그릿수학831서초학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000027365|두쏭음악교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->

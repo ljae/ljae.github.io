@@ -396,45 +396,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033773",
-  "name": "엘바이올린(EL VIOLIN)음악교습소",
-  "displayName": "엘바이올린(EL VIOLIN)음악교습소",
-  "regionId": "daechi",
-  "dong": "역삼동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 역삼로 315",
-  "capacity": 9,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5005552,
-  "lng": 127.0503146,
-  "notRanked": null
- },
- {
   "id": "3000042301",
   "name": "제이피아노음악교습소",
   "displayName": "제이피아노음악교습소",
@@ -940,45 +901,6 @@
   },
   "address": "서울특별시 강남구 남부순환로 2927",
   "capacity": 1276,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4936881,
-  "lng": 127.0603918,
-  "notRanked": null
- },
- {
-  "id": "3000033617",
-  "name": "아트에듀전원주니어미술학원",
-  "displayName": "아트에듀전원주니어미술학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 남부순환로 2927",
-  "capacity": 200,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -2605,45 +2527,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033286",
-  "name": "예친에듀학원",
-  "displayName": "예친에듀학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로 212",
-  "capacity": 108,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4977414,
-  "lng": 127.0650701,
-  "notRanked": "과목 미상"
- },
- {
   "id": "3000012220",
   "name": "창의수학학원",
   "displayName": "창의수학학원",
@@ -3426,109 +3309,6 @@
   },
   "address": "서울특별시 강남구 선릉로 225",
   "capacity": 11,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4953009,
-  "lng": 127.0527051,
-  "notRanked": null
- },
- {
-  "id": "3000033285",
-  "name": "헤일리잉글리쉬영어교습소",
-  "displayName": "헤일리잉글리쉬영어교습소",
-  "regionId": "daechi",
-  "dong": "도곡동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [
-   "elem_low",
-   "elem_high",
-   "middle"
-  ],
-  "gradeBandsBySubject": {
-   "english": [
-    "elem_low",
-    "elem_high",
-    "middle"
-   ]
-  },
-  "gradeTarget": {
-   "evidence": [
-    {
-     "registrationId": "3000033285",
-     "field": "le_crse_list_nm",
-     "text": "초등영어",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000033285",
-     "field": "course_names",
-     "text": "초등영어",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000033285",
-     "field": "course_names",
-     "text": "중등영어",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle"
-   ],
-   "bySubject": {
-    "english": [
-     "elem_low",
-     "elem_high",
-     "middle"
-    ]
-   },
-   "bandBasis": {
-    "english": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 선릉로 225",
-  "capacity": 14,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -5711,45 +5491,6 @@
   "lat": 37.4833468,
   "lng": 127.0618587,
   "notRanked": "과목 미상"
- },
- {
-  "id": "3000033976",
-  "name": "김정훈수리논술교습소",
-  "displayName": "김정훈수리논술교습소",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로 348",
-  "capacity": 5,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5026726,
-  "lng": 127.0591831,
-  "notRanked": null
  },
  {
   "id": "3000050798",
@@ -8306,51 +8047,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033882",
-  "name": "대치참과학교습소",
-  "displayName": "대치참과학교습소",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "science"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "science": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [
-    {
-     "registrationId": "3000033882",
-     "field": "course_names",
-     "text": "중등부선행"
-    }
-   ],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "science": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 선릉로64길 15-12",
-  "capacity": 9,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4988371,
-  "lng": 127.0533834,
-  "notRanked": null
- },
- {
   "id": "3000036059",
   "name": "대치한우리독서토론논술교습소",
   "displayName": "대치한우리독서토론논술교습소",
@@ -9947,45 +9643,6 @@
   },
   "address": "서울특별시 강남구 선릉로64길 11-10",
   "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4986079,
-  "lng": 127.0529887,
-  "notRanked": null
- },
- {
-  "id": "3000033959",
-  "name": "준토에듀수학학원",
-  "displayName": "준토에듀수학학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 선릉로64길 11-10",
-  "capacity": 366,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -11983,45 +11640,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033455",
-  "name": "에이투지학원",
-  "displayName": "에이투지학원",
-  "regionId": "daechi",
-  "dong": "개포동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 개포로 512",
-  "capacity": 90,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.489319,
-  "lng": 127.0688664,
-  "notRanked": "과목 미상"
- },
- {
   "id": "3000042139",
   "name": "오름국어논술학원",
   "displayName": "오름국어논술학원",
@@ -12763,45 +12381,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033478",
-  "name": "탁월한수학학원",
-  "displayName": "탁월한수학학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 도곡로 515",
-  "capacity": 171,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4997818,
-  "lng": 127.0626942,
-  "notRanked": null
- },
- {
   "id": "3000051820",
   "name": "문경희영어교습소",
   "displayName": "문경희영어교습소",
@@ -13538,45 +13117,6 @@
   "notRanked": "학습지·방문수업"
  },
  {
-  "id": "3000033961",
-  "name": "백산진학상담지도교습소",
-  "displayName": "백산진학상담지도교습소",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 역삼로81길 5",
-  "capacity": 3,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5036332,
-  "lng": 127.0590837,
-  "notRanked": "과목 미상"
- },
- {
   "id": "3000041501",
   "name": "올인진로진학상담교습소",
   "displayName": "올인진로진학상담교습소",
@@ -13847,45 +13387,6 @@
   "registrationIds": null,
   "lat": 37.4989796,
   "lng": 127.0525821,
-  "notRanked": null
- },
- {
-  "id": "3000033554",
-  "name": "별하늘국어교습소",
-  "displayName": "별하늘국어교습소",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 도곡로78길 7",
-  "capacity": 3,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4976271,
-  "lng": 127.0593317,
   "notRanked": null
  },
  {
@@ -14348,45 +13849,6 @@
   },
   "address": "서울특별시 강남구 도곡로 423",
   "capacity": 44,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4978165,
-  "lng": 127.0567942,
-  "notRanked": null
- },
- {
-  "id": "3000033425",
-  "name": "카이로스논술학원",
-  "displayName": "카이로스논술학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 도곡로 423",
-  "capacity": 885,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -18722,45 +18184,6 @@
   "notRanked": null
  },
  {
-  "id": "3000033445",
-  "name": "해든국어교습소",
-  "displayName": "해든국어교습소",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 역삼로64길 26",
-  "capacity": 6,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4994296,
-  "lng": 127.0533471,
-  "notRanked": null
- },
- {
   "id": "3000013731",
   "name": "장호진수학교습소",
   "displayName": "장호진수학교습소",
@@ -20985,84 +20408,6 @@
   "lat": 37.5017645,
   "lng": 127.0572007,
   "notRanked": "과목 미상"
- },
- {
-  "id": "3000033766",
-  "name": "가이아패션일러스트학원",
-  "displayName": "가이아패션일러스트학원",
-  "regionId": "daechi",
-  "dong": "역삼동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 언주로98길 25",
-  "capacity": 123,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5048841,
-  "lng": 127.0439571,
-  "notRanked": null
- },
- {
-  "id": "3000033341",
-  "name": "가치인독서논술&디베이트학원",
-  "displayName": "가치인독서논술&디베이트학원",
-  "regionId": "daechi",
-  "dong": "개포동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 선릉로 42",
-  "capacity": 87,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4833803,
-  "lng": 127.0600593,
-  "notRanked": null
  },
  {
   "id": "3000040311",
@@ -24935,45 +24280,6 @@
   "notRanked": "과목 미상"
  },
  {
-  "id": "3000033703",
-  "name": "탑아너스(TOP HONORS)학원",
-  "displayName": "탑아너스(TOP HONORS)학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로 301",
-  "capacity": 5200,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4991093,
-  "lng": 127.0603957,
-  "notRanked": "과목 미상"
- },
- {
   "id": "3000041839",
   "name": "다원매쓰아이수학학원",
   "displayName": "다원매쓰아이수학학원",
@@ -28394,45 +27700,6 @@
   "notRanked": "과목 미상"
  },
  {
-  "id": "3000033216",
-  "name": "사관등용문진학학원",
-  "displayName": "사관등용문진학학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로58길 29",
-  "capacity": 270,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4992112,
-  "lng": 127.0636239,
-  "notRanked": "과목 미상"
- },
- {
   "id": "6316",
   "name": "순수수학학원",
   "displayName": "순수수학학원",
@@ -28547,45 +27814,6 @@
   "registrationIds": null,
   "lat": 37.5009512,
   "lng": 127.0639776,
-  "notRanked": "과목 미상"
- },
- {
-  "id": "3000033618",
-  "name": "대치청연학원",
-  "displayName": "대치청연학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로64길 35",
-  "capacity": 196,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5007036,
-  "lng": 127.06323,
   "notRanked": "과목 미상"
  },
  {
@@ -31478,45 +30706,6 @@
   "lat": 37.4995598,
   "lng": 127.0282643,
   "notRanked": null
- },
- {
-  "id": "3000033437",
-  "name": "맹모지교학원",
-  "displayName": "맹모지교학원",
-  "regionId": "daechi",
-  "dong": "대치동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 삼성로 350-7",
-  "capacity": 480,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5029033,
-  "lng": 127.0595917,
-  "notRanked": "과목 미상"
  },
  {
   "id": "3000041030",
@@ -38545,45 +37734,6 @@
   "lat": 37.500541,
   "lng": 127.0534976,
   "notRanked": "과목 미상"
- },
- {
-  "id": "3000033854",
-  "name": "임지영발레학원",
-  "displayName": "임지영발레학원",
-  "regionId": "daechi",
-  "dong": "개포동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 강남구 선릉로 28",
-  "capacity": 40,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4823229,
-  "lng": 127.0613541,
-  "notRanked": null
  },
  {
   "id": "3000050815",
@@ -48344,45 +47494,6 @@
   "notRanked": null
  },
  {
-  "id": "3000035913",
-  "name": "더블엠영어학원",
-  "displayName": "더블엠영어학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 349",
-  "capacity": 90,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5174204,
-  "lng": 126.8653309,
-  "notRanked": null
- },
- {
   "id": "3000040195",
   "name": "마르지않는샘수학학원",
   "displayName": "마르지않는샘수학학원",
@@ -48569,45 +47680,6 @@
   },
   "address": "서울특별시 양천구 목동서로 349",
   "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5174204,
-  "lng": 126.8653309,
-  "notRanked": null
- },
- {
-  "id": "3000036366",
-  "name": "엠플러스수학전문학원",
-  "displayName": "엠플러스수학전문학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 349",
-  "capacity": 40,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -51578,45 +50650,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036315",
-  "name": "겨루국어교습소",
-  "displayName": "겨루국어교습소",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 57",
-  "capacity": 15,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5366423,
-  "lng": 126.8798539,
-  "notRanked": null
- },
- {
   "id": "3000052676",
   "name": "니드수학교습소",
   "displayName": "니드수학교습소",
@@ -51926,45 +50959,6 @@
   },
   "address": "서울특별시 양천구 목동서로 57",
   "capacity": 12,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5366423,
-  "lng": 126.8798539,
-  "notRanked": null
- },
- {
-  "id": "3000036364",
-  "name": "목동송수학교습소",
-  "displayName": "목동송수학교습소",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 57",
-  "capacity": 28,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -55783,45 +54777,6 @@
   "notRanked": null
  },
  {
-  "id": "3000035914",
-  "name": "영어에빠지다목동학원",
-  "displayName": "영어에빠지다목동학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 287",
-  "capacity": 80,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5215394,
-  "lng": 126.8690987,
-  "notRanked": null
- },
- {
   "id": "3000039788",
   "name": "궁극의독서법논술교습소",
   "displayName": "궁극의독서법논술교습소",
@@ -57076,77 +56031,6 @@
   "registrationIds": null,
   "lat": 37.5198144,
   "lng": 126.8597467,
-  "notRanked": null
- },
- {
-  "id": "3000036316",
-  "name": "권쌤멘토수학교습소",
-  "displayName": "권쌤멘토수학교습소",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [
-   "elem_low",
-   "elem_high"
-  ],
-  "gradeBandsBySubject": {
-   "math": [
-    "elem_low",
-    "elem_high"
-   ]
-  },
-  "gradeTarget": {
-   "evidence": [
-    {
-     "registrationId": "3000036316",
-     "field": "le_crse_list_nm",
-     "text": "수학1(초등)",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동남로4길 41",
-  "capacity": 30,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5091797,
-  "lng": 126.8665885,
   "notRanked": null
  },
  {
@@ -58916,45 +57800,6 @@
   "lat": 37.5280187,
   "lng": 126.8706302,
   "notRanked": null
- },
- {
-  "id": "3000036438",
-  "name": "케이에스탑학원",
-  "displayName": "케이에스탑학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 213",
-  "capacity": 60,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5280187,
-  "lng": 126.8706302,
-  "notRanked": "과목 미상"
  },
  {
   "id": "3000050554",
@@ -64300,45 +63145,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036418",
-  "name": "라비앙뮤직(Lavieenmusic)음악학원",
-  "displayName": "라비앙뮤직(Lavieenmusic)음악학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동동로 339",
-  "capacity": 20,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5321753,
-  "lng": 126.8767439,
-  "notRanked": null
- },
- {
   "id": "3000038344",
   "name": "리드인독닙서원목동독서논술학원",
   "displayName": "리드인독닙서원목동독서논술학원",
@@ -64727,45 +63533,6 @@
   "lat": 37.5376392,
   "lng": 126.8821166,
   "notRanked": "학습지·방문수업"
- },
- {
-  "id": "3000035851",
-  "name": "목동의꿈김석중영어학원",
-  "displayName": "목동의꿈김석중영어학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 35",
-  "capacity": 40,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5376392,
-  "lng": 126.8821166,
-  "notRanked": null
  },
  {
   "id": "3000041614",
@@ -66502,45 +65269,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036476",
-  "name": "멘툴스(Mentoors)수학전문학원",
-  "displayName": "멘툴스(Mentoors)수학전문학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 133-2",
-  "capacity": 120,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5315991,
-  "lng": 126.8759917,
-  "notRanked": null
- },
- {
   "id": "3000053020",
   "name": "액시스(Axis)영어&리즈멘토수학본원학원",
   "displayName": "액시스(Axis)영어&리즈멘토수학본원학원",
@@ -66995,102 +65723,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036482",
-  "name": "생각이자라나는이야기토론논술교습소",
-  "displayName": "생각이자라나는이야기토론논술교습소",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [
-   "middle",
-   "high"
-  ],
-  "gradeBandsBySubject": {
-   "korean": [
-    "middle",
-    "high"
-   ]
-  },
-  "gradeTarget": {
-   "evidence": [
-    {
-     "registrationId": "3000036482",
-     "field": "le_crse_list_nm",
-     "text": "고등 문해력 심화 논술",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036482",
-     "field": "course_names",
-     "text": "고등 문해력 심화 논술",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036482",
-     "field": "course_names",
-     "text": "중등 문해력 심화 논술",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "korean": [
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "korean": {
-     "high": "registered",
-     "middle": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 130",
-  "capacity": 12,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5320244,
-  "lng": 126.8710622,
-  "notRanked": null
- },
- {
   "id": "3000052257",
   "name": "리핌영어교습소",
   "displayName": "리핌영어교습소",
@@ -67502,45 +66134,6 @@
   "lat": 37.5218487,
   "lng": 126.8691433,
   "notRanked": null
- },
- {
-  "id": "3000036216",
-  "name": "유퍼스트입시컨설팅학원",
-  "displayName": "유퍼스트입시컨설팅학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동서로 285",
-  "capacity": 22,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5218487,
-  "lng": 126.8691433,
-  "notRanked": "과목 미상"
  },
  {
   "id": "3000052319",
@@ -72064,45 +70657,6 @@
   "registrationIds": null,
   "lat": 37.5200832,
   "lng": 126.860313,
-  "notRanked": null
- },
- {
-  "id": "3000036713",
-  "name": "목동필과학교습소",
-  "displayName": "목동필과학교습소",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "science"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "science": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "science": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 등촌로 190",
-  "capacity": 6,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5466705,
-  "lng": 126.8631053,
   "notRanked": null
  },
  {
@@ -77799,369 +76353,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036005",
-  "name": "탑브레인수학교습소",
-  "displayName": "탑브레인수학교습소",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [
-   "elem_low",
-   "elem_high",
-   "middle"
-  ],
-  "gradeBandsBySubject": {
-   "math": [
-    "elem_low",
-    "elem_high",
-    "middle"
-   ]
-  },
-  "gradeTarget": {
-   "evidence": [
-    {
-     "registrationId": "3000036005",
-     "field": "le_crse_list_nm",
-     "text": "초등수학A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학B",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학C",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학D",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학F",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학G",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학H",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학I",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학J",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학K",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학D",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학E",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학F",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학G",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학L",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학M",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "초등수학N",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학A",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학B",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000036005",
-     "field": "course_names",
-     "text": "중등수학C",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high",
-     "middle"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 신목로5길 10-1",
-  "capacity": 12,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5180373,
-  "lng": 126.8728292,
-  "notRanked": null
- },
- {
   "id": "3000053545",
   "name": "지(知)수학교습소",
   "displayName": "지(知)수학교습소",
@@ -79693,45 +77884,6 @@
   "notRanked": "과목 미상"
  },
  {
-  "id": "3000036215",
-  "name": "119수학전문학원",
-  "displayName": "119수학전문학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동중앙본로 28",
-  "capacity": 90,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5390775,
-  "lng": 126.8701316,
-  "notRanked": null
- },
- {
   "id": "3000037758",
   "name": "1타수학목동관학원",
   "displayName": "1타수학목동관학원",
@@ -80469,45 +78621,6 @@
   "notRanked": null
  },
  {
-  "id": "3000036101",
-  "name": "고차원다빈치학원",
-  "displayName": "고차원다빈치학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동중앙본로 71",
-  "capacity": 80,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5423716,
-  "lng": 126.8691036,
-  "notRanked": "과목 미상"
- },
- {
   "id": "3000048326",
   "name": "독서로국어해미래엔수학학원",
   "displayName": "독서로국어해미래엔수학학원",
@@ -80587,45 +78700,6 @@
   "lat": 37.5234432,
   "lng": 126.8743377,
   "notRanked": "과목 미상"
- },
- {
-  "id": "3000036528",
-  "name": "공터영어목동프리미엄센터학원",
-  "displayName": "공터영어목동프리미엄센터학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 신목로 34",
-  "capacity": 86,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5186593,
-  "lng": 126.8739724,
-  "notRanked": null
  },
  {
   "id": "3000048621",
@@ -81152,45 +79226,6 @@
   "registrationIds": null,
   "lat": 37.5120524,
   "lng": 126.8404814,
-  "notRanked": null
- },
- {
-  "id": "3000036507",
-  "name": "김수현영어학원",
-  "displayName": "김수현영어학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동중앙로 95",
-  "capacity": 30,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5376376,
-  "lng": 126.8722286,
   "notRanked": null
  },
  {
@@ -84103,45 +82138,6 @@
   "notRanked": "학습지·방문수업"
  },
  {
-  "id": "3000036259",
-  "name": "바나나음악학원",
-  "displayName": "바나나음악학원",
-  "regionId": "mokdong",
-  "dong": "목동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 오목로 276-12",
-  "capacity": 420,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5246258,
-  "lng": 126.8677795,
-  "notRanked": null
- },
- {
   "id": "3000060428",
   "name": "박대수영어학원",
   "displayName": "박대수영어학원",
@@ -85907,45 +83903,6 @@
   "notRanked": "과목 미상"
  },
  {
-  "id": "3000036264",
-  "name": "케이영어학원",
-  "displayName": "케이영어학원",
-  "regionId": "mokdong",
-  "dong": "신정동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 양천구 목동동로8길 11",
-  "capacity": 128,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5177476,
-  "lng": 126.8708634,
-  "notRanked": null
- },
- {
   "id": "3000046301",
   "name": "클래스엑스학원",
   "displayName": "클래스엑스학원",
@@ -86462,45 +84419,6 @@
   "notRanked": null
  },
  {
-  "id": "3000056210",
-  "name": "국어장인국어교습소",
-  "displayName": "국어장인국어교습소",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 사평대로20길 7",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4989825,
-  "lng": 126.9972838,
-  "notRanked": null
- },
- {
   "id": "31324",
   "name": "그린아이미술교습소",
   "displayName": "그린아이미술교습소",
@@ -86579,45 +84497,6 @@
   "notRanked": null
  },
  {
-  "id": "3000056187",
-  "name": "애플블라썸아트미술교습소",
-  "displayName": "애플블라썸아트미술교습소",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 사임당로 158",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4918503,
-  "lng": 127.0271768,
-  "notRanked": null
- },
- {
   "id": "3000060283",
   "name": "한우리서초퍼스티지독서논술교습소",
   "displayName": "한우리서초퍼스티지독서논술교습소",
@@ -86655,45 +84534,6 @@
   "lat": 37.5043414,
   "lng": 127.0010992,
   "notRanked": "학습지·방문수업"
- },
- {
-  "id": "3000060254",
-  "name": "한선영어학원구반포관학원",
-  "displayName": "한선영어학원구반포관학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 신반포로3길 8",
-  "capacity": 156,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5021427,
-  "lng": 126.9869147,
-  "notRanked": null
  },
  {
   "id": "3000029511",
@@ -86774,45 +84614,6 @@
   },
   "address": "서울특별시 서초구 사임당로 151",
   "capacity": 32,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4920742,
-  "lng": 127.0257084,
-  "notRanked": null
- },
- {
-  "id": "3000060296",
-  "name": "온힘최수학학원",
-  "displayName": "온힘최수학학원",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 사임당로 151",
-  "capacity": 219,
   "registrationStatus": "개원",
   "isVerified": true,
   "registrationCount": 1,
@@ -86939,204 +84740,9 @@
   "notRanked": null
  },
  {
-  "id": "3000060274",
-  "name": "소호아트스튜디오학원",
-  "displayName": "소호아트스튜디오학원",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 서운로 207",
-  "capacity": 156,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5015093,
-  "lng": 127.0217788,
-  "notRanked": null
- },
- {
   "id": "3000060369",
   "name": "루멘수학교습소",
   "displayName": "루멘수학교습소",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
-  "id": "3000056242",
-  "name": "생각나무아트스튜디오미술교습소",
-  "displayName": "생각나무아트스튜디오미술교습소",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
-  "id": "3000060098",
-  "name": "에이프릴잉글리쉬(April's English)영어교습소",
-  "displayName": "에이프릴잉글리쉬(April's English)영어교습소",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
-  "id": "3000054933",
-  "name": "일등급국어교습소",
-  "displayName": "일등급국어교습소",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
-  "id": "3000060120",
-  "name": "플라이매쓰2관수학교습소",
-  "displayName": "플라이매쓰2관수학교습소",
   "regionId": "banpo",
   "dong": "잠원동",
   "subjects": [
@@ -87251,84 +84857,6 @@
   "notRanked": "학습지·방문수업"
  },
  {
-  "id": "3000060301",
-  "name": "반포리브영어학원",
-  "displayName": "반포리브영어학원",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 216,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
-  "id": "3000056170",
-  "name": "분트쿤스트슐레반포미술학원",
-  "displayName": "분트쿤스트슐레반포미술학원",
-  "regionId": "banpo",
-  "dong": "잠원동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 잠원로8길 25",
-  "capacity": 132,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5143632,
-  "lng": 127.0115904,
-  "notRanked": null
- },
- {
   "id": "3000060316",
   "name": "독서로국어해서초직영독서논술교습소",
   "displayName": "독서로국어해서초직영독서논술교습소",
@@ -87353,45 +84881,6 @@
    "bands": [],
    "bySubject": {
     "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 신반포로 20",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5003784,
-  "lng": 126.988495,
-  "notRanked": null
- },
- {
-  "id": "3000060266",
-  "name": "반포원수학교습소",
-  "displayName": "반포원수학교습소",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
@@ -87444,45 +84933,6 @@
   "lat": 37.5003784,
   "lng": 126.988495,
   "notRanked": "학습지·방문수업"
- },
- {
-  "id": "3000060232",
-  "name": "맑은숲국어논술학원",
-  "displayName": "맑은숲국어논술학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 신반포로 20",
-  "capacity": 207,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5003784,
-  "lng": 126.988495,
-  "notRanked": null
  },
  {
   "id": "3000060323",
@@ -87746,45 +85196,6 @@
    "bands": [],
    "bySubject": {
     "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 효령로 403",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4889159,
-  "lng": 127.0277491,
-  "notRanked": null
- },
- {
-  "id": "3000060315",
-  "name": "일리노이음악교습소",
-  "displayName": "일리노이음악교습소",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
@@ -88405,45 +85816,6 @@
   "lat": 37.506631,
   "lng": 127.013948,
   "notRanked": "과목 미상"
- },
- {
-  "id": "3000054942",
-  "name": "이채국어학원",
-  "displayName": "이채국어학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "korean"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "korean": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 고무래로 6-7",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5035702,
-  "lng": 127.0092985,
-  "notRanked": null
  },
  {
   "id": "12870",
@@ -89177,45 +86549,6 @@
   "notRanked": "과목 미상"
  },
  {
-  "id": "3000058127",
-  "name": "제이제이아이엘츠영어교습소",
-  "displayName": "제이제이아이엘츠영어교습소",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 강남대로53길 12",
-  "capacity": 0,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4943933,
-  "lng": 127.0277115,
-  "notRanked": null
- },
- {
   "id": "3000060358",
   "name": "더원하이영어학원",
   "displayName": "더원하이영어학원",
@@ -89372,68 +86705,6 @@
   "registrationIds": null,
   "lat": 37.4947195,
   "lng": 127.028171,
-  "notRanked": null
- },
- {
-  "id": "3000054959",
-  "name": "스와튼서울(SWATON SEOUL)학원",
-  "displayName": "스와튼서울(SWATON SEOUL)학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "english"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "english": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [
-    {
-     "registrationId": "3000054959",
-     "field": "le_crse_list_nm",
-     "text": "보습·논술,실용외국어(유아/초·중·고)",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    },
-    {
-     "registrationId": "3000056155",
-     "field": "le_crse_list_nm",
-     "text": "실용외국어(유아/초·중·고)",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    },
-    {
-     "registrationId": "3000056155",
-     "field": "le_crse_nm",
-     "text": "실용외국어(유아/초·중·고)",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    }
-   ],
-   "unverifiedPreviousBands": [
-    "elem_low"
-   ],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 서초중앙로31길 6-3",
-  "capacity": 316,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 2,
-  "registrationIds": [
-   "3000056155"
-  ],
-  "lat": 37.5000657,
-  "lng": 127.0113023,
   "notRanked": null
  },
  {
@@ -89749,45 +87020,6 @@
   "lat": 37.5017266,
   "lng": 127.0103725,
   "notRanked": null
- },
- {
-  "id": "3000060121",
-  "name": "에이스트학원",
-  "displayName": "에이스트학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "general"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "general": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 서초중앙로 227",
-  "capacity": 140,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.501898,
-  "lng": 127.0114788,
-  "notRanked": "과목 미상"
  },
  {
   "id": "3000040147",
@@ -90351,45 +87583,6 @@
   "notRanked": null
  },
  {
-  "id": "3000060292",
-  "name": "즐거운수학나라학원",
-  "displayName": "즐거운수학나라학원",
-  "regionId": "banpo",
-  "dong": "서초동",
-  "subjects": [
-   "math"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "math": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 서초중앙로 63",
-  "capacity": 294,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.4873362,
-  "lng": 127.0144792,
-  "notRanked": null
- },
- {
   "id": "3465",
   "name": "체리군단국어논술학원",
   "displayName": "체리군단국어논술학원",
@@ -90465,45 +87658,6 @@
   "registrationIds": null,
   "lat": 37.4998135,
   "lng": 127.0262296,
-  "notRanked": null
- },
- {
-  "id": "3000060159",
-  "name": "호아(HOA)굿피플굿액터연기학원",
-  "displayName": "호아(HOA)굿피플굿액터연기학원",
-  "regionId": "banpo",
-  "dong": "반포동",
-  "subjects": [
-   "arts"
-  ],
-  "aliases": [],
-  "gradeBands": [],
-  "gradeBandsBySubject": {
-   "arts": []
-  },
-  "gradeTarget": {
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-09",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다."
-  },
-  "address": "서울특별시 서초구 사평대로55길 94",
-  "capacity": 210,
-  "registrationStatus": "개원",
-  "isVerified": true,
-  "registrationCount": 1,
-  "registrationIds": null,
-  "lat": 37.5081049,
-  "lng": 127.0212004,
   "notRanked": null
  },
  {

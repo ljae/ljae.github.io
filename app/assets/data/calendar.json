@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-09T01:21:12.770330+00:00",
+ "generatedAt": "2026-12-09T13:17:50.375294+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -109,6 +109,24 @@
     "2026-12-10"
    ],
    "bands": []
+  },
+  {
+   "title": "[목동 국어학원]2027학년도 중등 국어 설명회와 예비중1·2·3 정규반 ....",
+   "url": "https://blog.naver.com/hanearl63/224509739153",
+   "postedAt": "2026-12-09",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-11"
+   ],
+   "bands": [
+    "elem_high",
+    "middle"
+   ]
   },
   {
    "title": "[목동 마녀수학] 2027학년도 중등부 설명회 | 고등수학 1등급을 위한 ....",
@@ -378,6 +396,24 @@
    "bands": [
     "elem_high",
     "middle"
+   ]
+  },
+  {
+   "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
+   "url": "https://blog.naver.com/daechidong-math/224510313471",
+   "postedAt": "2026-12-09",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-18"
+   ],
+   "bands": [
+    "middle",
+    "high"
    ]
   },
   {
@@ -825,6 +861,22 @@
    ]
   },
   {
+   "title": "대치720입시학원 · 1월 3일 개강",
+   "url": "https://daechi720.com/",
+   "key": "https://daechi720.com/#1월 3일 개강",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-03"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "720 개강",
+   "bands": []
+  },
+  {
    "title": "[잠실수학학원 구주이배] 2026 중등부 학부모 설명회 리뷰 / 대입성공....",
    "url": "https://blog.naver.com/goojoo_jamsil/224498165934",
    "postedAt": "2026-11-30",
@@ -941,6 +993,22 @@
    "source": "blog",
    "dates": [
     "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
+   "title": "선화동 목동 학원 | 중앙위너스학원 정규/특강수업 개강일 안내",
+   "url": "https://blog.naver.com/winners_edu3735/224510335636",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "중앙위너스 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-06",
+    "2027-01-11"
    ],
    "bands": []
   },
