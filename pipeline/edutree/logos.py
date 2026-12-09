@@ -42,9 +42,11 @@ k.kakaocdn.net 이 모든 봇을 막는다. 유튜브 그림 서버(yt3)는 robo
 실행: python pipeline/edutree/logos.py  (Pillow·requests 필요, SVG 는 resvg-py 가 있을 때만)
 
 야간 작업은 주 1회 --hold-new 로 돈다. 이미 들인 그림은 새로 고치고, 사이트가 사라졌거나
-로고를 내렸으면 뺀다. **처음 찾은 그림은 게시하지 않는다** — 사람이 보고 들일 때까지
+로고를 내렸으면 뺀다 —
+확정 사유(_DEFINITIVE)가 있을 때만. **처음 찾은 그림은 게시하지 않는다** — 사람이 보고 들일 때까지
 pipeline/.cache/logo_candidates 에 머문다(실측 2026-12-09: 새 그림 65장 중 10장이
-사람 사진·인스타그램 로고·과정 표식이었다). 하룻밤 사이트가 죽어도 로고는 남는다.
+사람 사진·인스타그램 로고·과정 표식이었다). 하룻밤 사이트가 죽거나 우리를 막아도
+로고는 남는다.
 
 지점 홈페이지에서 못 찾으면 pipeline/data/brand_sites.yaml 의 브랜드 공식 사이트
 로고를 쓴다(brand 가 정확히 같을 때만). 껍데기 페이지의 meta refresh 는 한 번
@@ -373,8 +375,15 @@ def _names(a: dict) -> tuple[str, ...]:
     return tuple(dict.fromkeys(x for x in out if len(x) >= 2))
 
 
-# 일시적 실패 — 지난번 로고를 그대로 둔다(사이트가 하룻밤 죽었다고 로고를 지우지 않는다).
-_TRANSIENT = ("페이지 실패", "페이지 HTTP 5", "robots.txt 확인 실패", "robots.txt HTTP 5")
+# 로고를 **뺄 수 있는** 확정 사유. 이 밖의 실패(연결 실패·5xx·403 차단·'쓸 만한
+# 로고 없음')로는 지난번 로고를 빼지 않는다.
+#
+# 2026-12-09 첫 야간 실행이 이걸 가르쳤다: 깃허브 서버에서는 국내 학원 사이트
+# 몇 곳이 robots.txt 에 403 을 주고(로컬 3곳 → 야간 7곳), 시간 초과도 늘었다.
+# '우리가 막혔다' 를 '로고가 없어졌다' 로 읽어 하룻밤에 17곳의 로고가 사라졌다.
+_DEFINITIVE = ("사람이 뺌", "robots.txt 가 거부", "Content-Signal", "플랫폼 주소",
+               "주소 형식이 아님", "페이지 HTTP 404", "페이지 HTTP 410",
+               "여러 사이트가 같은 그림")
 CANDIDATES = ROOT / "pipeline/.cache/logo_candidates"
 
 
@@ -450,6 +459,8 @@ def main(argv: list[str] | None = None) -> None:
         if home in shared:
             reasons["여러 사이트가 같은 그림(기본 그림)"] = (
                 reasons.get("여러 사이트가 같은 그림(기본 그림)", 0) + len(by_home[home]))
+            for aid in by_home[home]:
+                why_of[aid] = "여러 사이트가 같은 그림(기본 그림)"
             continue
         # 같은 홈페이지(본사 사이트 등)는 그림 하나를 나눠 쓴다.
         name = hashlib.sha1(home.encode()).hexdigest()[:12] + ".webp"
@@ -475,7 +486,7 @@ def main(argv: list[str] | None = None) -> None:
     # 일시적 실패로 못 찾은 학원은 지난번 그림을 그대로 둔다.
     kept = 0
     for aid, name in prev_logos.items():
-        if aid in manifest or not why_of.get(aid, "").startswith(_TRANSIENT):
+        if aid in manifest or why_of.get(aid, "").startswith(_DEFINITIVE):
             continue
         if not (OUT_DIR / name).exists():
             continue
@@ -501,7 +512,7 @@ def main(argv: list[str] | None = None) -> None:
         encoding="utf-8",
     )
     print(f"로고: 학원 {len(manifest)}곳 · 그림 {len(keep)}장 / 홈페이지 {len(by_home)}곳"
-          f" · 일시 실패로 유지 {kept}곳")
+          f" · 확정 사유 없이 못 찾아 유지 {kept}곳")
     for why, n in sorted(reasons.items(), key=lambda x: -x[1]):
         print(f"  {why}: {n}")
     if args.hold_new:
