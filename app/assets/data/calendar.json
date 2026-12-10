@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-09T13:17:50.375294+00:00",
+ "generatedAt": "2026-12-10T05:40:34.980045+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -19,51 +19,14 @@
    "label": "설명회",
    "source": "blog",
    "dates": [
-    "2026-12-09",
     "2026-12-10"
    ],
    "bands": []
   },
   {
-   "title": "[로지카 대치본원] 12월 7세 예비초등 설명회 신청",
-   "url": "https://blog.naver.com/logica_daechi/224501552592",
-   "postedAt": "2026-12-02",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "로지카본원 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-09"
-   ],
-   "bands": [
-    "elem_low"
-   ]
-  },
-  {
-   "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
-   "url": "https://blog.naver.com/iwillbee/224507965660",
-   "postedAt": "2026-12-08",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-09",
-    "2026-12-18"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
-   "url": "https://blog.naver.com/dcskymath/224490260847",
-   "postedAt": "2026-11-24",
+   "title": "[입시_설명회]2026.12.넥스트닥_입시 및 2027중학교(대치,강남)설명회(2,....",
+   "url": "https://blog.naver.com/iwillbee/224510599414",
+   "postedAt": "2026-12-10",
    "kind": "session",
    "regions": [
     "daechi"
@@ -71,25 +34,8 @@
    "label": "설명회",
    "source": "blog",
    "dates": [
-    "2026-12-09",
-    "2026-12-14"
+    "2026-12-10"
    ],
-   "bands": []
-  },
-  {
-   "title": "반포세정 · 다가오는 설명회",
-   "url": "https://banpo.sejungedu.com/",
-   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-09",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-09"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "반포세정 설명회",
    "bands": [
     "middle",
     "high"
@@ -279,6 +225,21 @@
    "bands": []
   },
   {
+   "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
+   "url": "https://blog.naver.com/dcskymath/224490260847",
+   "postedAt": "2026-11-24",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-14"
+   ],
+   "bands": []
+  },
+  {
    "title": "`노피곰 대치메가메타학원 설명회`",
    "url": "https://blog.naver.com/nopigom9330/224503121626",
    "postedAt": "2026-12-03",
@@ -399,6 +360,24 @@
    ]
   },
   {
+   "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
+   "url": "https://blog.naver.com/iwillbee/224507965660",
+   "postedAt": "2026-12-08",
+   "kind": "session",
+   "regions": [
+    "banpo"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-18"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
    "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
    "url": "https://blog.naver.com/daechidong-math/224510313471",
    "postedAt": "2026-12-09",
@@ -448,6 +427,21 @@
    "bands": [
     "middle"
    ]
+  },
+  {
+   "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
+   "url": "https://blog.naver.com/nicehong7/224510555939",
+   "postedAt": "2026-12-10",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-19"
+   ],
+   "bands": []
   },
   {
    "title": "산김영준국어논술전문학원 · 개강 안내 바로가기",
@@ -765,7 +759,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -814,7 +808,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-31"

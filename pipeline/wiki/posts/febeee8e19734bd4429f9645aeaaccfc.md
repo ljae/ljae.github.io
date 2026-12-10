@@ -19,8 +19,9 @@ stale_after:
 
 ## 요약
 <!-- auto:digest -->
-- 감성 +0.00 (중립) · 신뢰도 0.49
+- 감성 -0.31 (부정) · 신뢰도 0.80
 - 붙은 학원 1곳 · 과목 math
+- 등급반 언급: advanced·basic·top
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -28,7 +29,7 @@ stale_after:
 
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
-- [[../academies/21527|송파소마보습학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/21527|송파소마보습학원]] — 글이 이 권역을 밝힘 · 감성 -0.31
 <!-- /auto:edges -->
 
 ## 검수

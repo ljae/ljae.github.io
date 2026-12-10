@@ -442,6 +442,7 @@
 - [원더스잉글리시아카데미(Wonders English Academy)학원](academies/3000034217.md) — banpo
 - [예원아트미술교습소](academies/3000034224.md) — mokdong
 - [보컬로그실용음악학원](academies/3000034320.md) — banpo
+- [스텔라극상위영어학원](academies/3000034345.md) — daechi
 - [오늘은뮤직잠실점학원](academies/3000034375.md) — jamsil
 - [리드앤톡영어교습소](academies/3000034407.md) — mokdong
 - [반포필즈수학교습소](academies/3000034445.md) — banpo
