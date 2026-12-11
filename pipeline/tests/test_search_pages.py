@@ -507,3 +507,25 @@ def test_ranking_hub_states_counts_and_links_every_subject_page(tmp_path):
     assert '학원·교습소 2곳' in html and '1,234건' in html and '2026-12-11' in html
     assert '/g/banpo/english.html' in html and '/a/100.html' in html
     assert '"FAQPage"' in html and 'index, follow' in html
+
+
+def test_agent_feeds_match_the_ranking_and_keep_unknown_grades_out_of_bands(tmp_path):
+    regions = [{'id': 'banpo', 'name_ko': '반포', 'dong_list': ['반포동']}]
+    first = {**_scored('100', 12), 'gradeBandsBySubject': {'english': ['elem_high']},
+             'subjectScores': {'english': {'sampleSize': 12, 'total': 61, 'rankInRegion': 1, 'isRanked': True}}}
+    second = {**_scored('102', 3), 'gradeBandsBySubject': {},
+              'subjectScores': {'english': {'sampleSize': 3, 'total': 55, 'rankInRegion': 2, 'isRanked': True}}}
+    meta = {'generatedAt': '2026-12-11T00:00:00'}
+    seo.agent_feeds(tmp_path, regions, [second, first], [academy('101')], meta)
+    feed = json.loads((tmp_path/'g/banpo/english.json').read_text())
+    assert [r['id'] for r in feed['ranked']] == ['100', '102']
+    assert feed['registeredCount'] == 3 and feed['rankedCount'] == 2 and feed['asOf'] == '2026-12-11'
+    assert feed['ranked'][1]['thinSample'] is True
+    assert [r['id'] for r in feed['bands']['elem_high']] == ['100'] and feed['unknownGradeCount'] == 1
+    assert feed['sourcePage'] == 'https://openedu4u.com/g/banpo/english.html'
+    md = (tmp_path/'g/banpo/english.md').read_text()
+    assert '| 2 |' in md and '(표본 부족)' in md and '추천이 아니라' in md
+    hub = json.loads((tmp_path/'ranking/index.json').read_text())
+    assert hub['regions'][0]['subjects'][0]['top'][0]['id'] == '100'
+    spec = json.loads((tmp_path/'openapi.json').read_text())
+    assert '/g/{region}/{subject}.json' in spec['paths']
