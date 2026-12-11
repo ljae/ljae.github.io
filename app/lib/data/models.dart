@@ -357,6 +357,9 @@ class ClaimEvidence {
   final String? url;
   final String? postedAt;
 
+  /// [postedAt] 의 출처. 'discovery' 면 글에 적힌 날이 아니라 처음 확인한 날.
+  final String? dateSource;
+
   /// active | revoked | stale
   final String status;
   final String? revokedReason;
@@ -368,6 +371,7 @@ class ClaimEvidence {
     required this.quote,
     this.url,
     this.postedAt,
+    this.dateSource,
     this.status = 'active',
     this.revokedReason,
   });
@@ -379,6 +383,7 @@ class ClaimEvidence {
     quote: (j['quote'] ?? '') as String,
     url: j['url'] as String?,
     postedAt: j['postedAt'] as String?,
+    dateSource: j['dateSource'] as String?,
     status: (j['status'] ?? 'active') as String,
     revokedReason: j['revokedReason'] as String?,
   );
@@ -670,6 +675,20 @@ class AcademyProfile {
       .any((s) => s != null && s.quotes.isNotEmpty);
 }
 
+/// 후기 원문 링크 곁에 늘 붙이는 작성일 표기.
+///
+/// 날짜가 없다고 줄을 비우지 않는다 — 비면 '최근 글' 로 읽힌다. 세 경우를
+/// 다른 말로 적는다:
+///   글에 적힌 날           '작성 2026-11-14'
+///   처음 확인한 날(발견일)  '작성 2026-11-24 무렵' — 그 사이에 올라온 글이다
+///   모름                  '작성일 미확인'
+String postDateLabel(String? postedAt, [String? dateSource]) {
+  final d = postedAt?.trim() ?? '';
+  if (d.isEmpty) return '작성일 미확인';
+  final day = d.length >= 10 ? d.substring(0, 10) : d;
+  return dateSource == 'discovery' ? '작성 $day 무렵' : '작성 $day';
+}
+
 /// 근거 한 건. 파이프라인 evidence.py 가 고르고 발췌한다.
 ///
 /// [snippet] 은 글의 앞머리가 아니라 **학원 이름이 나온 대목**이다. 앞
@@ -682,6 +701,9 @@ class Evidence {
   final String title;
   final String snippet;
   final String? postedAt;
+
+  /// [postedAt] 의 출처. 'discovery' 면 글에 적힌 날이 아니라 처음 확인한 날.
+  final String? dateSource;
   final double sentiment;
   final double credibility;
 
@@ -712,6 +734,7 @@ class Evidence {
     required this.title,
     required this.snippet,
     this.postedAt,
+    this.dateSource,
     required this.sentiment,
     required this.credibility,
     this.branchBasis,
@@ -729,6 +752,7 @@ class Evidence {
     title: (j['title'] ?? '') as String,
     snippet: (j['snippet'] ?? '') as String,
     postedAt: j['posted_at'] as String?,
+    dateSource: j['date_source'] as String?,
     sentiment: (j['sentiment'] as num?)?.toDouble() ?? 0,
     credibility: (j['credibility'] as num?)?.toDouble() ?? 0,
     branchBasis: j['branch_basis'] as String?,
@@ -1046,6 +1070,35 @@ class Academy {
       }
     }
     return refs;
+  }
+
+  /// 출처 목록의 작성일 표기 — [sourceRefs] 와 같은 장부를 같은 순서로 돈다.
+  /// 같은 원문이 여러 곳에 있으면 날짜를 아는 쪽을 쓴다.
+  Map<String, String> get sourceDates {
+    final known = <String, String>{};
+    void put(String? url, String? postedAt, [String? dateSource]) {
+      if (url == null || url.isEmpty) return;
+      if ((postedAt ?? '').trim().isEmpty) return;
+      known.putIfAbsent(url, () => postDateLabel(postedAt, dateSource));
+    }
+
+    for (final e in evidence) {
+      put(e.url, e.postedAt, e.dateSource);
+    }
+    for (final c in selectivityEvidence) {
+      put(c.url, c.postedAt, c.dateSource);
+    }
+    for (final f in facts.values) {
+      for (final q in [...f.quotes, for (final b in f.byBand.values) ...b.quotes]) {
+        put(q.url, q.postedAt, q.dateSource);
+      }
+    }
+    for (final s in profile?.sections ?? const <ProfileSection>[]) {
+      for (final q in s.quotes) {
+        put(q.url, q.postedAt);
+      }
+    }
+    return {for (final url in sourceRefs.keys) url: known[url] ?? postDateLabel(null)};
   }
 
   /// 큐레이션 브랜드명(brand)을 표시에 쓰지 않는다. 브랜드는 지점을

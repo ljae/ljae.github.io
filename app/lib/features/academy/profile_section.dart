@@ -244,7 +244,7 @@ class _ProfileQuoteTile extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      quote.postedAt ?? '작성일 미상',
+                      postDateLabel(quote.postedAt),
                       style: text.labelSmall?.copyWith(
                         color: AppColors.mutedOn(dark),
                       ),

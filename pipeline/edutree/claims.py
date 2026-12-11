@@ -686,6 +686,7 @@ def extract(mention: dict, names=None, rivals=frozenset()) -> list[dict]:
             "extractor": ("rule:sel_v1" if raw["kind"].startswith("sel.")
                           else "rule:fact_v1"),
             "posted_at": posted,
+            "date_source": mention.get("date_source"),
             "author_hash": mention.get("author_hash"),
             "source_url": mention.get("source_url"),
             "band": mention.get("band"),
@@ -1039,6 +1040,7 @@ def evidence_for(rows: list[dict], limit: int = 6) -> dict[str, list[dict]]:
                 "quote": r["quote"],
                 "url": r.get("source_url"),
                 "postedAt": str(r["posted_at"]) if r.get("posted_at") else None,
+                "dateSource": r.get("date_source"),
                 "status": r.get("status", "active"),
                 "revokedReason": r.get("revoked_reason"),
             })
