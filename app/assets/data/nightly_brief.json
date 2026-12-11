@@ -1,18 +1,18 @@
 {
- "day": "2026-12-10",
- "previousDay": "2026-12-09",
- "generatedAt": "2026-12-10T05:40:34.980045+00:00",
- "ranked": 484,
- "rankedBefore": 481,
- "entered": 3,
- "left": 0,
- "moved": 94,
+ "day": "2026-12-11",
+ "previousDay": "2026-12-10",
+ "generatedAt": "2026-12-11T08:05:57.374547+00:00",
+ "ranked": 485,
+ "rankedBefore": 484,
+ "entered": 4,
+ "left": 3,
+ "moved": 121,
  "scoringChanged": false,
  "newFirsts": [
   {
-   "name": "송파폴리어학원",
+   "name": "권's독한과학학원",
    "region": "잠실",
-   "subject": "영어",
+   "subject": "과학",
    "from": 2,
    "to": 1
   }
@@ -20,25 +20,25 @@
  "newFirstCount": 1,
  "topRises": [
   {
-   "name": "목동이화무용학원",
-   "region": "목동",
-   "subject": "예체능",
-   "from": 21,
-   "to": 14
-  },
-  {
-   "name": "유스실용음악학원",
+   "name": "올댓뮤직성인음악학원",
    "region": "잠실",
    "subject": "예체능",
-   "from": 12,
-   "to": 8
+   "from": 22,
+   "to": 9
   },
   {
-   "name": "더시크댄스학원",
-   "region": "목동",
+   "name": "오하운폴댄스학원",
+   "region": "잠실",
    "subject": "예체능",
-   "from": 6,
+   "from": 10,
    "to": 3
+  },
+  {
+   "name": "리틀바하음악학원",
+   "region": "잠실",
+   "subject": "예체능",
+   "from": 26,
+   "to": 22
   }
  ],
  "daechi": {
@@ -46,7 +46,7 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 68,
+  "calendarCount": 65,
   "homepageEvents": 15,
   "rooms": {
    "elem_low": {
@@ -121,9 +121,9 @@
     ],
     "news": [
      {
-      "title": "대치동 원수학 입학테스트 대비｜모의고사까지 풀고 시험장에 가야....",
-      "url": "https://blog.naver.com/neosbird/224510814935",
-      "postedAt": "2026-12-10",
+      "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
+      "url": "https://blog.naver.com/onesononedaughter/224512431236",
+      "postedAt": "2026-12-11",
       "kind": "test",
       "regions": [
        "daechi"
@@ -134,18 +134,16 @@
       "bands": []
      },
      {
-      "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
-      "url": "https://blog.naver.com/nicehong7/224510555939",
-      "postedAt": "2026-12-10",
+      "title": "2028 논술 전형 분석 및 대치동 메이드학원 설명회 안내",
+      "url": "https://blog.naver.com/mademaths/224512003721",
+      "postedAt": "2026-12-11",
       "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "설명회",
+      "label": "메이드 설명회",
       "source": "blog",
-      "dates": [
-       "2026-12-19"
-      ],
+      "dates": [],
       "bands": []
      }
     ],
@@ -224,9 +222,9 @@
     ],
     "news": [
      {
-      "title": "대치동 원수학 입학테스트 대비｜모의고사까지 풀고 시험장에 가야....",
-      "url": "https://blog.naver.com/neosbird/224510814935",
-      "postedAt": "2026-12-10",
+      "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
+      "url": "https://blog.naver.com/onesononedaughter/224512431236",
+      "postedAt": "2026-12-11",
       "kind": "test",
       "regions": [
        "daechi"
@@ -237,18 +235,16 @@
       "bands": []
      },
      {
-      "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
-      "url": "https://blog.naver.com/nicehong7/224510555939",
-      "postedAt": "2026-12-10",
+      "title": "2028 논술 전형 분석 및 대치동 메이드학원 설명회 안내",
+      "url": "https://blog.naver.com/mademaths/224512003721",
+      "postedAt": "2026-12-11",
       "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "설명회",
+      "label": "메이드 설명회",
       "source": "blog",
-      "dates": [
-       "2026-12-19"
-      ],
+      "dates": [],
       "bands": []
      }
     ],
@@ -262,24 +258,6 @@
      "rises": []
     },
     "thisWeek": [
-     {
-      "title": "[입시_설명회]2026.12.넥스트닥_입시 및 2027중학교(대치,강남)설명회(2,....",
-      "url": "https://blog.naver.com/iwillbee/224510599414",
-      "postedAt": "2026-12-10",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-10"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
      {
       "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
       "url": "https://blog.naver.com/mathlevel/224496318579",
@@ -341,13 +319,31 @@
        "2026-12-15"
       ],
       "bands": []
+     },
+     {
+      "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
+      "url": "https://blog.naver.com/daechidong-math/224510313471",
+      "postedAt": "2026-12-09",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-18"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
      }
     ],
     "news": [
      {
-      "title": "대치동 원수학 입학테스트 대비｜모의고사까지 풀고 시험장에 가야....",
-      "url": "https://blog.naver.com/neosbird/224510814935",
-      "postedAt": "2026-12-10",
+      "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
+      "url": "https://blog.naver.com/onesononedaughter/224512431236",
+      "postedAt": "2026-12-11",
       "kind": "test",
       "regions": [
        "daechi"
@@ -358,24 +354,21 @@
       "bands": []
      },
      {
-      "title": "한대부고 합격자반(예비고1) 영어 겨울특강 개강 안내(대치 다원 강....",
-      "url": "https://blog.naver.com/polly0819/224510802347",
-      "postedAt": "2026-12-10",
-      "kind": "open",
+      "title": "2028 논술 전형 분석 및 대치동 메이드학원 설명회 안내",
+      "url": "https://blog.naver.com/mademaths/224512003721",
+      "postedAt": "2026-12-11",
+      "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "메이드 설명회",
       "source": "blog",
       "dates": [],
-      "bands": [
-       "middle",
-       "high"
-      ]
+      "bands": []
      },
      {
-      "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
-      "url": "https://blog.naver.com/nicehong7/224510555939",
+      "title": "[입시_설명회]2026.12.넥스트닥_입시 및 2027중학교(대치,강남)설명회(2,....",
+      "url": "https://blog.naver.com/iwillbee/224510599414",
       "postedAt": "2026-12-10",
       "kind": "session",
       "regions": [
@@ -383,10 +376,11 @@
       ],
       "label": "설명회",
       "source": "blog",
-      "dates": [
-       "2026-12-19"
-      ],
-      "bands": []
+      "dates": [],
+      "bands": [
+       "middle",
+       "high"
+      ]
      },
      {
       "title": "<대치동국어학원> 지니국어논술 반포관 설명회 후기｜중등 국어는 ....",
@@ -416,24 +410,6 @@
     },
     "thisWeek": [
      {
-      "title": "[입시_설명회]2026.12.넥스트닥_입시 및 2027중학교(대치,강남)설명회(2,....",
-      "url": "https://blog.naver.com/iwillbee/224510599414",
-      "postedAt": "2026-12-10",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-10"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
-     {
       "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
       "url": "https://blog.naver.com/mathlevel/224496318579",
       "postedAt": "2026-11-28",
@@ -494,13 +470,31 @@
        "2026-12-15"
       ],
       "bands": []
+     },
+     {
+      "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
+      "url": "https://blog.naver.com/daechidong-math/224510313471",
+      "postedAt": "2026-12-09",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-18"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
      }
     ],
     "news": [
      {
-      "title": "대치동 원수학 입학테스트 대비｜모의고사까지 풀고 시험장에 가야....",
-      "url": "https://blog.naver.com/neosbird/224510814935",
-      "postedAt": "2026-12-10",
+      "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
+      "url": "https://blog.naver.com/onesononedaughter/224512431236",
+      "postedAt": "2026-12-11",
       "kind": "test",
       "regions": [
        "daechi"
@@ -511,51 +505,48 @@
       "bands": []
      },
      {
-      "title": "한대부고 합격자반(예비고1) 영어 겨울특강 개강 안내(대치 다원 강....",
-      "url": "https://blog.naver.com/polly0819/224510802347",
-      "postedAt": "2026-12-10",
+      "title": "2028학년도 수능 대비 대치예찬학원 ONLY ONE 소수정예 윈터스쿨 개강!",
+      "url": "https://blog.naver.com/yechan_math/224512574752",
+      "postedAt": "2026-12-11",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "예찬 개강",
       "source": "blog",
       "dates": [],
       "bands": [
-       "middle",
        "high"
       ]
      },
      {
-      "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
-      "url": "https://blog.naver.com/nicehong7/224510555939",
-      "postedAt": "2026-12-10",
+      "title": "송파재수수학학원 1월 개강! 대치동·메가 재수종합반 노하우를 담....",
+      "url": "https://blog.naver.com/bakteria86/224512351406",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "regions": [
+       "daechi",
+       "jamsil"
+      ],
+      "label": "재수 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "high"
+      ]
+     },
+     {
+      "title": "2028 논술 전형 분석 및 대치동 메이드학원 설명회 안내",
+      "url": "https://blog.naver.com/mademaths/224512003721",
+      "postedAt": "2026-12-11",
       "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "설명회",
+      "label": "메이드 설명회",
       "source": "blog",
-      "dates": [
-       "2026-12-19"
-      ],
+      "dates": [],
       "bands": []
-     },
-     {
-      "title": "스카이입시교육학원 대치동점, 2027학년도 신학기 설명회 개최…예비 고...",
-      "url": "https://www.cwn.kr/news/articleView.html?idxno=63711",
-      "postedAt": "2026-12-08",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "스카이 설명회",
-      "source": "news",
-      "dates": [],
-      "bands": [
-       "middle",
-       "high"
-      ]
      }
     ],
     "newAcademies": [],

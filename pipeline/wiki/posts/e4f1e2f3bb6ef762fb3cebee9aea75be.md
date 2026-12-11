@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 -0.04 (중립) · 신뢰도 0.63
-- 붙은 학원 1곳 · 과목 불명
+- 붙은 학원 2곳 · 과목 english
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -30,6 +30,7 @@ stale_after:
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
 - [[../academies/19721|서초에이프릴어학원]] — 글이 이 권역을 밝힘 · 감성 -0.04
+- [[../academies/4383|이스피릿어학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->
 
 ## 검수

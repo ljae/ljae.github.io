@@ -5,57 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-10T05:40:34.980045+00:00",
+ "generatedAt": "2026-12-11T08:05:57.374547+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[CMS목동영재관] 12월 설명회 일정 안내",
-   "url": "https://blog.naver.com/cmsedumdy/224507581211",
-   "postedAt": "2026-12-07",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-10"
-   ],
-   "bands": []
-  },
-  {
-   "title": "[입시_설명회]2026.12.넥스트닥_입시 및 2027중학교(대치,강남)설명회(2,....",
-   "url": "https://blog.naver.com/iwillbee/224510599414",
-   "postedAt": "2026-12-10",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-10"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "지니국어잠실관 겨울방학 추가 설명회 안내",
-   "url": "https://blog.naver.com/neojung90/224504066850",
-   "postedAt": "2026-12-04",
-   "kind": "session",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-10"
-   ],
-   "bands": []
-  },
   {
    "title": "[목동 국어학원]2027학년도 중등 국어 설명회와 예비중1·2·3 정규반 ....",
    "url": "https://blog.naver.com/hanearl63/224509739153",
@@ -545,7 +497,7 @@
    "title": "해커스어학원 · 12/22★유학설명회",
    "url": "http://www.hackers.ac/",
    "key": "http://www.hackers.ac/#12/22★유학설명회",
-   "postedAt": "2026-12-08",
+   "postedAt": "2026-12-11",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -759,7 +711,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -808,7 +760,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -961,7 +913,7 @@
    "title": "송파메가스터디학원 · 2028 N수 우선선발반 설명회(개강 1월 4일)",
    "url": "https://russelsp.megastudy.net/",
    "key": "https://russelsp.megastudy.net/#2028 N수 우선선발반 설명회(개강 1월 4일)",
-   "postedAt": "2026-12-08",
+   "postedAt": "2026-12-11",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -1135,7 +1087,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-08",
+   "postedAt": "2026-12-11",
    "kind": "session",
    "source": "homepage",
    "dates": [
