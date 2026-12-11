@@ -450,3 +450,60 @@ def test_not_found_page_forwards_app_routes_to_hash_addresses():
         assert not rx.search(path), path
     assert "location.replace('/#'+p+location.search)" in script
     assert "noindex, follow," in html
+
+
+# ── 후기 근거 없는 학원 상세는 noindex 로 남는다 (2026-12-11) ─────────────
+
+def _scored(aid, sample):
+    return {**academy(aid), 'score': {'sampleSize': sample, 'total': 50, 'isRanked': sample > 0}}
+
+
+def test_academy_without_evidence_is_live_noindex_and_out_of_sitemap(tmp_path):
+    regions = [{'id': 'banpo', 'name_ko': '반포'}]
+    held = []
+    urls = seo.academy_pages(tmp_path, [_scored('100', 12), _scored('101', 0)], [academy('102')],
+                             regions, held=held)
+    base = 'https://openedu4u.com/a/'
+    assert urls == [base + '100.html']
+    assert held == [base + '101.html', base + '102.html']
+    assert 'noindex, follow' in (tmp_path/'a/101.html').read_text()
+    assert 'noindex, follow' in (tmp_path/'a/102.html').read_text()
+    assert 'noindex' not in (tmp_path/'a/100.html').read_text()
+    # Without [held] the old behaviour stays: every page indexable.
+    assert len(seo.academy_pages(tmp_path, [_scored('101', 0)], [], regions)) == 1
+
+
+def test_moving_a_page_to_held_is_not_a_removal(tmp_path):
+    url = 'https://openedu4u.com/a/100.html'
+    (tmp_path/'a').mkdir()
+
+    def write(robots):
+        (tmp_path/'a/100.html').write_text(
+            f'<link rel="canonical" href="{url}"><meta name="robots" content="{robots}, follow">')
+    write('index')
+    (tmp_path/'index.html').write_text('<link rel="canonical" href="https://openedu4u.com/">')
+    first = inventory(tmp_path, ['https://openedu4u.com/', url], today='2026-12-10')
+    write('noindex')
+    second = inventory(tmp_path, ['https://openedu4u.com/'], previous=first, held=[url])
+    assert second['heldUrls'] == [url] and second['removed'] == []
+    # Held pages must really be noindex …
+    write('index')
+    with pytest.raises(ValueError, match='INVALID_HELD_PAGE'):
+        inventory(tmp_path, ['https://openedu4u.com/'], previous=first, held=[url])
+    # … and a held page that then disappears is still a removal.
+    with pytest.raises(ValueError, match='UNEXPECTED_URL_REMOVAL'):
+        inventory(tmp_path, ['https://openedu4u.com/'], previous=second)
+
+
+def test_ranking_hub_states_counts_and_links_every_subject_page(tmp_path):
+    regions = [{'id': 'banpo', 'name_ko': '반포', 'dong_list': ['반포동']}]
+    ranked = {**_scored('100', 12), 'subjectScores': {'english': {
+        'sampleSize': 12, 'total': 61, 'rankInRegion': 1, 'isRanked': True}}}
+    meta = {'generatedAt': '2026-12-11T00:00:00', 'mentionCount': 1234,
+            'weights': {'reputation': 0.35, 'selectivity': 0.35, 'momentum': 0.15, 'transparency': 0.15}}
+    assert seo.ranking_hub_page(tmp_path, regions, [ranked], [academy('101')], meta) == [
+        'https://openedu4u.com/ranking/']
+    html = (tmp_path/'ranking/index.html').read_text()
+    assert '학원·교습소 2곳' in html and '1,234건' in html and '2026-12-11' in html
+    assert '/g/banpo/english.html' in html and '/a/100.html' in html
+    assert '"FAQPage"' in html and 'index, follow' in html
