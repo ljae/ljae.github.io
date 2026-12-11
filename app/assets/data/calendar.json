@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-11T08:05:57.374547+00:00",
+ "generatedAt": "2026-12-11T10:51:24.411672+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -704,6 +704,24 @@
    ]
   },
   {
+   "title": "대치여학생독학재수스마트정일학원 · 1차 개강 2026.12.28",
+   "url": "http://www.smartjungil.co.kr",
+   "key": "http://www.smartjungil.co.kr#1차 개강 2026.12.28",
+   "postedAt": "2026-12-11",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-28"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "대치여학생독학재수스마트정일학원 개강",
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
    "url": "https://www.gosiweek.com/article/1065600078444365",
    "postedAt": "2026-11-23",
@@ -711,7 +729,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -760,7 +778,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -768,6 +786,21 @@
    "bands": [
     "high"
    ]
+  },
+  {
+   "title": "[목동 프로세스 논술] 2028학년도 논술 정규반 1월 개강 안내",
+   "url": "https://blog.naver.com/process_m/224512652759",
+   "postedAt": "2026-12-11",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "프로세스 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-01"
+   ],
+   "bands": []
   },
   {
    "title": "러셀대치학원 · 01. 02(토) 개강",
@@ -871,6 +904,24 @@
    "bands": [
     "elem_high",
     "middle"
+   ]
+  },
+  {
+   "title": "대치여학생독학재수스마트정일학원 · 2차 개강 2027.01.04",
+   "url": "http://www.smartjungil.co.kr",
+   "key": "http://www.smartjungil.co.kr#2차 개강 2027.01.04",
+   "postedAt": "2026-12-11",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-04"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "대치여학생독학재수스마트정일학원 개강",
+   "bands": [
+    "high"
    ]
   },
   {

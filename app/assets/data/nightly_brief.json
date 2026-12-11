@@ -1,12 +1,12 @@
 {
  "day": "2026-12-11",
  "previousDay": "2026-12-10",
- "generatedAt": "2026-12-11T08:05:57.374547+00:00",
- "ranked": 485,
+ "generatedAt": "2026-12-11T10:51:24.411672+00:00",
+ "ranked": 487,
  "rankedBefore": 484,
- "entered": 4,
- "left": 3,
- "moved": 121,
+ "entered": 7,
+ "left": 4,
+ "moved": 145,
  "scoringChanged": false,
  "newFirsts": [
   {
@@ -20,11 +20,18 @@
  "newFirstCount": 1,
  "topRises": [
   {
+   "name": "오늘과내일",
+   "region": "목동",
+   "subject": "수학",
+   "from": 35,
+   "to": 13
+  },
+  {
    "name": "올댓뮤직성인음악학원",
    "region": "잠실",
    "subject": "예체능",
    "from": 22,
-   "to": 9
+   "to": 13
   },
   {
    "name": "오하운폴댄스학원",
@@ -32,13 +39,6 @@
    "subject": "예체능",
    "from": 10,
    "to": 3
-  },
-  {
-   "name": "리틀바하음악학원",
-   "region": "잠실",
-   "subject": "예체능",
-   "from": 26,
-   "to": 22
   }
  ],
  "daechi": {
@@ -46,8 +46,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 65,
-  "homepageEvents": 15,
+  "calendarCount": 68,
+  "homepageEvents": 17,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -120,6 +120,19 @@
      }
     ],
     "news": [
+     {
+      "title": "대치동 수학학원 글로리수학｜2027 겨울방학 신입생 모집 시작 및 수....",
+      "url": "https://blog.naver.com/hnc_jenny/224512668721",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "글로리 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
      {
       "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
       "url": "https://blog.naver.com/onesononedaughter/224512431236",
@@ -221,6 +234,19 @@
      }
     ],
     "news": [
+     {
+      "title": "대치동 수학학원 글로리수학｜2027 겨울방학 신입생 모집 시작 및 수....",
+      "url": "https://blog.naver.com/hnc_jenny/224512668721",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "글로리 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
      {
       "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
       "url": "https://blog.naver.com/onesononedaughter/224512431236",
@@ -341,6 +367,19 @@
     ],
     "news": [
      {
+      "title": "대치동 수학학원 글로리수학｜2027 겨울방학 신입생 모집 시작 및 수....",
+      "url": "https://blog.naver.com/hnc_jenny/224512668721",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "글로리 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
       "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
       "url": "https://blog.naver.com/onesononedaughter/224512431236",
       "postedAt": "2026-12-11",
@@ -380,22 +419,6 @@
       "bands": [
        "middle",
        "high"
-      ]
-     },
-     {
-      "title": "<대치동국어학원> 지니국어논술 반포관 설명회 후기｜중등 국어는 ....",
-      "url": "https://blog.naver.com/goldencompass_/224509941112",
-      "postedAt": "2026-12-09",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "지니 설명회",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "middle"
       ]
      }
     ],
@@ -492,6 +515,19 @@
     ],
     "news": [
      {
+      "title": "대치동 수학학원 글로리수학｜2027 겨울방학 신입생 모집 시작 및 수....",
+      "url": "https://blog.naver.com/hnc_jenny/224512668721",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "글로리 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
       "title": "대치동 소마 수학학원 총정리｜입학시험·레벨업·챌린지반 실제 후....",
       "url": "https://blog.naver.com/onesononedaughter/224512431236",
       "postedAt": "2026-12-11",
@@ -503,21 +539,6 @@
       "source": "blog",
       "dates": [],
       "bands": []
-     },
-     {
-      "title": "2028학년도 수능 대비 대치예찬학원 ONLY ONE 소수정예 윈터스쿨 개강!",
-      "url": "https://blog.naver.com/yechan_math/224512574752",
-      "postedAt": "2026-12-11",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "예찬 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "high"
-      ]
      },
      {
       "title": "송파재수수학학원 1월 개강! 대치동·메가 재수종합반 노하우를 담....",
