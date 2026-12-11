@@ -799,6 +799,17 @@ class _EvidenceTile extends ConsumerWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  // 작성일은 늘 보인다. 낡은 후기인지가 링크를 열기 전에
+                  // 읽혀야 한다 — 칩 줄 끝에 두면 좁은 화면에서 밀려난다.
+                  const SizedBox(height: 2),
+                  Text(
+                    '${postDateLabel(evidence.postedAt, evidence.dateSource)}'
+                    ' · ${evidence.sourceLabel}',
+                    style: text.labelMedium?.copyWith(
+                      color: AppColors.mutedOn(dark),
+                      fontFeatures: const [FontFeature.tabularFigures()],
+                    ),
+                  ),
                   const SizedBox(height: 4),
                   HighlightedText(
                     evidence.snippet,
@@ -821,9 +832,6 @@ class _EvidenceTile extends ConsumerWidget {
                             ? AppColors.verified
                             : AppColors.slate,
                       ),
-                      Chip2(evidence.sourceLabel, color: AppColors.slate),
-                      if (evidence.postedAt != null)
-                        Chip2(evidence.postedAt!, color: AppColors.mist),
                       Chip2(
                         positive ? '긍정' : '부정',
                         color: positive
@@ -887,6 +895,7 @@ class _SourceList extends StatelessWidget {
     final refs = academy.sourceRefs;
     if (refs.isEmpty) return const SizedBox.shrink();
     final titles = {for (final e in academy.evidence) e.url: e.title};
+    final dates = academy.sourceDates;
     final rows = refs.entries.toList()..sort((a, b) => a.value - b.value);
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -920,6 +929,14 @@ class _SourceList extends StatelessWidget {
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpace.sm),
+                      Text(
+                        dates[r.key] ?? postDateLabel(null),
+                        style: text.labelSmall?.copyWith(
+                          color: AppColors.mutedOn(dark),
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
@@ -1640,7 +1657,7 @@ class _ClaimQuote extends ConsumerWidget {
                 ),
                 Text(
                   [
-                    if (claim.postedAt != null) claim.postedAt!,
+                    postDateLabel(claim.postedAt, claim.dateSource),
                     // 왜 빠졌는지가 보여야 한다. 그냥 사라지면 다음 사람이
                     // 같은 이의를 다시 제기한다.
                     if (dead) claim.statusLabel!,

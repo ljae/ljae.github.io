@@ -178,6 +178,9 @@ def export_rows(chosen: list, candidates) -> list[dict]:
             # 앞 120자가 아니라 이름을 품은 발췌다.
             "snippet": ex["text"][:EXCERPT_WIDTH + 60],
             "posted_at": m.get("posted_at"),
+            # 날짜가 '처음 확인한 날'(discovery) 인지 글에 적힌 날인지. 화면이
+            # 둘을 같은 말로 적으면 확인일이 작성일로 읽힌다.
+            "date_source": m.get("date_source"),
             "sentiment": m.get("sentiment"),
             "credibility": m.get("credibility"),
             "branch_basis": m.get("branch_basis"),

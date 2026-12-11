@@ -26,10 +26,9 @@ import 'wheel_selector.dart';
 const navItems = <(String path, String label, IconData icon)>[
   ('/rank', '학원 탐색', Icons.search_outlined),
   ('/calendar', '일정', Icons.calendar_month_outlined),
-  if (Env.parentCompareEnabled)
-    ('/compare', '비교 노트', Icons.compare_arrows_outlined)
-  else
-    ('/tree', '학습 경로', Icons.account_tree_outlined),
+  // 비교 노트는 메뉴에서 뺐다(2026-12-11 사용자 결정). 라우트(`/compare`)는
+  // 살아 있어 학원 화면의 '비교 노트 N곳 →' 로는 계속 들어간다.
+  ('/tree', '학습 경로', Icons.account_tree_outlined),
   ('/map', '학군지도', Icons.map_outlined),
 ];
 

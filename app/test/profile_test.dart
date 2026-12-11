@@ -186,7 +186,7 @@ void main() {
       await tester.tap(find.text('레벨테스트'));
       await tester.pump();
       expect(find.text(firstQuote), findsOneWidget);
-      expect(find.text('2026-02-11'), findsOneWidget);
+      expect(find.text('작성 2026-02-11'), findsOneWidget);
       await tester.tap(find.text('레벨테스트'));
       await tester.pump();
       expect(find.text(firstQuote), findsNothing);
