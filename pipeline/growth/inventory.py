@@ -42,7 +42,9 @@ def semantic_hash(document: str) -> str:
 
 
 def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
-              aliases=None, notices=None, allow_removals=False, require_reachable=False) -> dict:
+              aliases=None, notices=None, held=None, allow_removals=False, require_reachable=False) -> dict:
+    """[held]: live, linked pages kept out of the sitemap with 'noindex, follow' (academy
+    pages without review evidence). Moving a page there is not a removal."""
     if not urls or len(urls) != len(set(urls)):
         raise ValueError("EMPTY_OR_DUPLICATE_SITEMAP")
     previous = previous or {"pages": {}}
@@ -93,7 +95,17 @@ def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
             if broken:
                 issues.append(dict(ruleId="route.broken_internal_link.v1", url=url, severity="P0",
                                    title=broken, evidence={"href": link}))
-    removed = sorted(set(previous.get("pages", {})) - set(pages))
+    held_urls = []
+    for url in held or []:
+        parser = PageParser()
+        file = site_dir / (urlsplit(url).path.lstrip('/'))
+        if file.is_file():
+            parser.feed(file.read_text(encoding='utf-8'))
+        if url in pages or parser.canonical != url or not parser.noindex:
+            raise ValueError(f'INVALID_HELD_PAGE: {url}')
+        held_urls.append(url)
+    held_set = set(held_urls)
+    removed = sorted(set(previous.get("pages", {})) - set(pages) - held_set)
     known_aliases = aliases or {}
     compatibility = {}
     origin = urlsplit(urls[0])
@@ -104,7 +116,9 @@ def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
         parser = PageParser()
         if file.is_file():
             parser.feed(file.read_text(encoding='utf-8'))
-        if target_url not in pages or parser.canonical != target_url or parser.noindex:
+        # A compatibility copy of a held page carries the same noindex.
+        target_ok = target_url in pages or target_url in held_set
+        if not target_ok or parser.canonical != target_url or (parser.noindex and target_url not in held_set):
             raise ValueError(f'INVALID_COMPATIBILITY_PAGE: {old_url}')
         compatibility[old_url] = target_url
     removed_compatibility = sorted(set(previous.get('compatibilityUrls', {})) - set(compatibility) - set(pages))
@@ -117,10 +131,12 @@ def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
         file = site_dir / 'a' / f'{aid}.html'
         if file.is_file():
             parser.feed(file.read_text(encoding='utf-8'))
-        if url in pages or url in compatibility or parser.canonical != url or not parser.noindex:
+        if url in pages or url in compatibility or url in held_set or parser.canonical != url or not parser.noindex:
             raise ValueError(f'INVALID_UNAVAILABLE_PAGE: {url}')
         unavailable[url] = checked_at
-    missing_notices = set(previous.get('unavailableUrls', {})) - set(unavailable) - set(pages) - set(compatibility)
+    missing_notices = set(previous.get('unavailableUrls', {})) - set(unavailable) - set(pages) - set(compatibility) - held_set
+    # A held page that vanishes is a removal like any other.
+    missing_notices |= set(previous.get('heldUrls', []) or []) - held_set - set(pages) - set(compatibility) - set(unavailable)
     unexpected = [url for url in removed if url not in compatibility and url not in unavailable]
     removed_compatibility = [url for url in removed_compatibility if url not in unavailable]
     if (unexpected or removed_compatibility or missing_notices) and not allow_removals:
@@ -148,6 +164,7 @@ def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
             raise ValueError(f'UNREACHABLE_SEARCH_PAGES: {len(unreachable)} URLs; {unreachable[:8]}')
     return {"schemaVersion": 1, "generatedAt": today, "templateVersion": "search-detail-v2",
             "pages": pages, "compatibilityUrls": compatibility, "unavailableUrls": unavailable,
+            "heldUrls": held_urls,
             "removed": removed + removed_compatibility, "issues": issues}
 
 

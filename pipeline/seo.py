@@ -126,7 +126,7 @@ def site_chrome(json_alternate: str | None = None) -> tuple[str, str]:
             + '<link rel="alternate" type="application/json" href="/search-index.json" title="학원 검색 색인">'
             + '<script defer src="/search.js"></script><!-- site-chrome:end -->')
     nav = ('<!-- site-chrome:start --><nav class="site-nav" aria-label="사이트">'
-           '<a href="/explore/">학원 검색</a><a href="/browse/">학군·과목</a><a href="/method.html">산식</a></nav>'
+           '<a href="/ranking/">학원 순위</a><a href="/explore/">학원 검색</a><a href="/browse/">학군·과목</a><a href="/method.html">산식</a></nav>'
            '<a class="ai-chip" href="/llms.txt" title="AI·프로그램용 자료 안내">AI 데이터</a>'
            '<form class="site-search" action="/explore/" method="get" role="search">'
            '<label class="sr-only" for="site-q">학원 검색</label>'
@@ -288,8 +288,24 @@ def evidence_links(a, limit: int = 5) -> list[dict]:
     return links
 
 
+def academy_indexable(a, evaluated: bool) -> bool:
+    """Ask search engines to index an academy page only when it holds review evidence.
+
+    A page with only a name and an address says nothing that NEIS and map services
+    do not already say. Thousands of them made the whole site read as thin to search
+    engines (2026-12-11 decision). Such pages stay live and linked with
+    'noindex, follow'; they come back to the sitemap the day evidence arrives.
+    """
+    if not evaluated:
+        return False
+    scores = [a.get("score"), *((a.get("subjectScores") or {}).values())]
+    return any((s or {}).get("sampleSize") for s in scores)
+
+
 def academy_pages(out: Path, academies, registry, regions, meta=None,
-                  aliases=None) -> list[str]:
+                  aliases=None, held: list | None = None) -> list[str]:
+    """Indexable academy URLs. With [held], pages without evidence are written as
+    noindex and their URLs go to [held] instead of the returned (sitemap) list."""
     region_name = {r["id"]: r["name_ko"] for r in regions}
     all_entities = list(academies) + list(registry)
     entities = {str(a["id"]): a for a in all_entities}
@@ -299,6 +315,8 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
     pilot = json.loads((ROOT/'pipeline/data/search_content_pilot.json').read_text())
     treatment_ids = set(pilot['treatmentIds'])
     control_ids = set(pilot.get('controlIds') or [])
+    # The snippet experiment's pages stay indexed whatever their evidence.
+    pilot_ids = {str(i) for i in treatment_ids | control_ids}
     groups = {}
     for a in all_entities:
         for subject in a.get("subjects") or []:
@@ -402,9 +420,13 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         breadcrumb = [("학원실록", f"{SITE}/"), (reg, f"{SITE}/g/{rid}.html"), (name, f"{SITE}/a/{aid}.html")]
         document = page(title, desc, f'{SITE}/a/{aid}.html', '\n'.join(body), ld, breadcrumb,
                         json_alternate=f'/a/{aid}.json')
+        if held is not None and aid not in pilot_ids and not academy_indexable(a, aid in evaluated_ids):
+            document = document.replace('index, follow,', 'noindex, follow,', 1)
+            held.append(f'{SITE}/a/{aid}.html')
+        else:
+            urls.append(f'{SITE}/a/{aid}.html')
         documents[aid] = document
         (out / "a" / f'{aid}.html').write_text(document, encoding="utf-8")
-        urls.append(f'{SITE}/a/{aid}.html')
     for old, new in (aliases or {}).items():
         # Same useful content, current canonical. GitHub Pages serves HTTP 200, not 301.
         notice = f'<p class="panel">이 등록 정보는 <a href="/a/{new}.html">현재 학원 정보</a>로 통합되었습니다.</p>'
@@ -490,7 +512,8 @@ def browse_page(out: Path, regions, academies, registry, tracks) -> list[str]:
     url = f"{SITE}/browse/"
     title = "대치·목동·반포·잠실 학원 찾기 — 학군·과목별 목록 | 학원실록"
     desc = "대치·목동·반포·잠실의 학원을 지역과 과목별로 찾아보세요. 학원 주소와 등록 정보, 학군별 학교와 학년별 학습 경로를 함께 확인할 수 있습니다."
-    body = ['<h1>학군·과목별 학원 찾기</h1>', f'<p class="sub">{esc(desc)}</p>']
+    body = ['<h1>학군·과목별 학원 찾기</h1>', f'<p class="sub">{esc(desc)}</p>',
+            '<p><a href="/ranking/">대치·목동·반포·잠실 과목별 학원 순위 한눈에 보기 →</a></p>']
     entities = list(academies) + list(registry)
     for region in regions:
         rid, name = region['id'], region['name_ko']
@@ -663,7 +686,7 @@ def region_pages(out: Path, regions, academies, registry, schools, meta) -> list
              f"고등학교 {sum(1 for s in sch if s['level']=='high')}곳이 있습니다."),
             ("트리스코어는 어떻게 계산되나요?",
              f"{formula_line(meta, ', ')}를 합산합니다. "
-             f"유효 표본 {min_sample(meta)}건 미만은 순위에서 제외합니다. "
+             f"후기 근거 {min_sample(meta)}건 미만도 순위에 넣되 '표본 부족'으로 표시하고 근거가 두꺼운 학원 아래에 둡니다. "
              f"자세한 산식은 {SITE}/method.html 에 전부 공개합니다."),
         ]
         body.append("<h2>자주 묻는 질문</h2>")
@@ -1017,6 +1040,93 @@ def _card(a, region_label, subject=None, s=None, bands=()):
             f'<span class="chips">{chips}</span></div></a></li>')
 
 
+def ranking_hub_page(out: Path, regions, academies, registry, meta=None) -> list[str]:
+    """/ranking/ — the answer page for '학원 순위': every region × subject top 3 on one page.
+
+    The opening paragraph is written to be quoted as is: what is ranked, from what,
+    as of when, and what the number is not. Every figure comes from this build's data.
+    """
+    url = f"{SITE}/ranking/"
+    entities = list(academies) + list(registry)
+    asof = ((meta or {}).get("generatedAt") or "")[:10]
+    stamp = asof[:7].replace("-", ".")
+    sections, ranked_total, ranked_ids = [], 0, set()
+    for region in regions:
+        rid, name = region["id"], region["name_ko"]
+        groups = subject_groups(a for a in entities if a.get("regionId") == rid)
+        rows_html = []
+        for subject, rows in groups.items():
+            if subject == "general":
+                continue
+            label = SUBJECTS[subject]
+            ranked = ranked_rows(rows, subject)
+            ranked_total += len(ranked)
+            ranked_ids.update(str(a["id"]) for a, _ in ranked)
+            top = " · ".join(
+                f'<a href="/a/{esc(a["id"])}.html">{s["rankInRegion"]}위 {esc(a.get("displayName") or a["name"])}</a>'
+                + ("" if (s.get("sampleSize") or 0) >= min_sample(meta) else " <small>표본 부족</small>")
+                for a, s in ranked[:3]) or '<span class="note">후기 근거로 순위를 매긴 학원이 아직 없습니다</span>'
+            rows_html.append(
+                f'<tr><th scope="row"><a href="/g/{esc(rid)}/{subject}.html">{esc(name)} {esc(label)}학원</a></th>'
+                f'<td>{top}</td><td>{len(ranked)}곳 / {len(rows):,}곳</td></tr>')
+        sections.append(
+            f'<section class="panel" aria-labelledby="r-{esc(rid)}"><h2 id="r-{esc(rid)}">'
+            f'<a href="/g/{esc(rid)}.html">{esc(name)} 학원 순위</a></h2>'
+            '<table><caption>과목별 상위 3곳 · 순위 대상 / 등록 학원 수</caption>'
+            '<thead><tr><th scope="col">과목</th><th scope="col">상위 3곳</th><th scope="col">순위 / 전체</th></tr></thead><tbody>'
+            + "".join(rows_html) + '</tbody></table></section>')
+    mentions = (meta or {}).get("mentionCount") or 0
+    region_names = "·".join(r["name_ko"] for r in regions)
+    title = (f"학원 순위 — {region_names} 과목별 학원 순위"
+             + (f" ({stamp})" if stamp else "") + " | 학원실록")
+    desc = (f"서울 {region_names} 학군의 학원 {len(entities):,}곳 중 후기 근거가 있는 "
+            f"{len(ranked_ids):,}곳의 과목별 순위. 수학·영어·국어·과학·예체능 상위 학원과 표본 수, 산식을 한 페이지에서 봅니다.")
+    answer = (f"학원실록은 서울 {region_names} 네 학군에 등록된 학원·교습소 {len(entities):,}곳(NEIS 공시)을 "
+              f"과목별로 정리하고, 공개 커뮤니티 글 {mentions:,}건에서 학원 이름이 나온 후기를 근거로 "
+              f"{len(ranked_ids):,}곳에 학군·과목별 순위를 매깁니다. "
+              f"점수(트리스코어)는 {formula_line(meta, ' · ')}로 계산하며, 이용자 별점이나 광고가 아닌 추정 지표입니다."
+              + (f" 자료 기준 {asof}, 매일 갱신합니다." if asof else ""))
+    faq = [
+        ("학원 순위는 어떻게 매기나요?",
+         f"네이버 카페·블로그 등 공개 글에서 학원 이름이 나온 후기를 모아 {formula_line(meta, ', ')}를 합산합니다. "
+         "순위는 학군과 과목마다 따로 매깁니다. 같은 학원도 과목마다 근거와 점수가 다릅니다. "
+         f"산식과 한계는 {SITE}/method.html 에 모두 공개합니다."),
+        ("'표본 부족'은 무슨 뜻인가요?",
+         f"후기 근거가 {min_sample(meta)}건 미만인 학원입니다. 순위에는 넣되 그렇게 표시하고, "
+         "근거가 두꺼운 학원 아래에 둡니다."),
+        ("순위에 없는 학원은 평가가 나쁜 학원인가요?",
+         "아닙니다. 후기 근거가 0건이면 점수를 내지 않습니다. '근거 없음'은 '낮은 점수'가 아니라 "
+         "아직 판단할 자료가 없다는 뜻입니다. 등록된 학원은 모두 학군·과목별 전체 목록에 있습니다."),
+        ("학원비(교습비)로도 비교하나요?",
+         "비교하지 않습니다. 공시에 교습 시간이 없어 금액만으로는 비교가 성립하지 않기 때문입니다."),
+        ("초등·중등·고등별 순위도 있나요?",
+         "있습니다. 위 표의 과목 링크를 누르면 예비초~초3·초4~초6·중등·고등별 순위가 이어집니다. "
+         "대상 학년은 공시·학원 안내·후기에 근거가 있을 때만 적습니다."),
+    ]
+    body = [f'<h1>{esc(region_names)} 학원 순위</h1>',
+            f'<p class="sub">{esc(answer)}</p>',
+            *([f'<p class="note">자료 기준 <time datetime="{asof}">{asof}</time> · 순위 대상 {ranked_total:,}건(학군×과목) · '
+               f'<a href="{SITE}/method.html">산식과 한계</a></p>'] if asof else []),
+            *sections,
+            '<h2>자주 묻는 질문</h2>']
+    for q, a_ in faq:
+        body.append(f"<h3>{esc(q)}</h3><p>{esc(a_)}</p>")
+    body.append('<p><a class="cta" href="/explore/">학원 이름으로 찾기</a> '
+                '<a class="cta secondary" href="/browse/">학군·과목별 전체 목록</a></p>')
+    ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+           "description": desc, "url": url, "inLanguage": "ko-KR",
+           **({"dateModified": asof} if asof else {}),
+           "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"}},
+          {"@context": "https://schema.org", "@type": "FAQPage",
+           "mainEntity": [{"@type": "Question", "name": q,
+                           "acceptedAnswer": {"@type": "Answer", "text": a_}} for q, a_ in faq]}]
+    (out / "ranking").mkdir(parents=True, exist_ok=True)
+    (out / "ranking/index.html").write_text(
+        page(title, desc, url, "\n".join(body), ld, [("학원실록", f"{SITE}/"), ("학원 순위", url)]),
+        encoding="utf-8")
+    return [url]
+
+
 def explore_page(out: Path, regions, academies, registry, meta=None) -> list[str]:
     """/explore/ — one fast search over every academy. Cards and facet counts are in the HTML itself."""
     url = f"{SITE}/explore/"
@@ -1196,6 +1306,8 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> No
 - 분석한 커뮤니티 글 {counts['mentions']:,}건 (네이버 검색 API)
 
 ## 학군 × 과목별 학원 순위·목록
+네 학군 · 과목별 순위를 한 페이지에: {SITE}/ranking/
+
 {chr(10).join(directory)}
 
 순위 상위 10곳과 학년 구간별 상위를 한 문서로: {SITE}/llms-full.txt
@@ -1237,7 +1349,7 @@ AUTO_NOTICE_SHARE = 0.01
 
 def _previous_academy_ids(previous: dict | None) -> set[str]:
     ids = set()
-    for key in ('pages', 'compatibilityUrls', 'unavailableUrls'):
+    for key in ('pages', 'compatibilityUrls', 'unavailableUrls', 'heldUrls'):
         for url in (previous or {}).get(key, {}) or {}:
             m = _ACADEMY_URL.search(urlsplit(url).path)
             if m:
@@ -1421,13 +1533,16 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
         if (out / "openedu" / existing).is_file():
             urls.append(f"{SITE}/openedu/{existing}")
     urls += method_page(out, meta)
+    urls += ranking_hub_page(out, regions, academies, registry, meta)
     urls += explore_page(out, regions, academies, registry, meta)
     urls += browse_page(out, regions, academies, registry, tracks)
     urls += subject_pages(out, regions, academies, registry, meta)
     urls += region_pages(out, regions, academies, registry, schools, meta)
     urls += track_pages(out, tracks, academies)
     urls += school_pages(out, schools, regions)
-    urls += academy_pages(out, academies, registry, regions, meta, aliases)
+    held: list[str] = []
+    urls += academy_pages(out, academies, registry, regions, meta, aliases, held=held)
+    print(f"학원 상세: 색인 요청 {sum(1 for u in urls if '/a/' in u):,}곳 · 후기 근거 없어 noindex {len(held):,}곳")
     index = agent_data(out, academies, registry, regions, meta)
     print(f"검색 색인 {index['count']:,}곳 · 학원별 JSON {index['count']:,}개")
     # Before inventory: the explore page links to llms.txt and the link check needs the file.
@@ -1454,7 +1569,7 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
               f"현재 자료에 없음 → 안내 페이지 {len(auto_notices)}건 (새로 {len(set(auto_notices) - carried)}건)")
 
     manifest = inventory(out, urls, previous=previous, aliases=aliases, notices=notices,
-                         allow_removals=allow_removals, require_reachable=True)
+                         held=held, allow_removals=allow_removals, require_reachable=True)
     # Names let a later notice page say which academy used to live at the URL.
     manifest["academyNames"] = {**notice_names, **{
         aid: (a.get("displayName") or a.get("name")) for aid, a in entities.items()
