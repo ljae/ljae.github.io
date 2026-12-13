@@ -1,44 +1,36 @@
 {
- "day": "2026-12-12",
- "previousDay": "2026-12-11",
- "generatedAt": "2026-12-12T07:49:01.687071+00:00",
- "ranked": 486,
- "rankedBefore": 487,
- "entered": 4,
- "left": 5,
- "moved": 122,
+ "day": "2026-12-13",
+ "previousDay": "2026-12-12",
+ "generatedAt": "2026-12-13T06:41:51.063796+00:00",
+ "ranked": 492,
+ "rankedBefore": 486,
+ "entered": 8,
+ "left": 1,
+ "moved": 193,
  "scoringChanged": false,
- "newFirsts": [
-  {
-   "name": "청담어학원",
-   "region": "잠실",
-   "subject": "영어",
-   "from": 2,
-   "to": 1
-  }
- ],
- "newFirstCount": 1,
+ "newFirsts": [],
+ "newFirstCount": 0,
  "topRises": [
   {
-   "name": "사고력수학시매쓰학원",
+   "name": "메이드학원",
    "region": "대치",
    "subject": "수학",
-   "from": 17,
-   "to": 14
+   "from": 44,
+   "to": 12
   },
   {
-   "name": "하이원학원",
-   "region": "대치",
+   "name": "시대인재반포센터",
+   "region": "반포",
    "subject": "수학",
-   "from": 19,
-   "to": 16
+   "from": 11,
+   "to": 4
   },
   {
-   "name": "서울예대실용음악학원",
+   "name": "목동바른미술학원",
    "region": "목동",
    "subject": "예체능",
-   "from": 4,
-   "to": 2
+   "from": 10,
+   "to": 6
   }
  ],
  "daechi": {
@@ -46,32 +38,23 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 69,
-  "homepageEvents": 18,
+  "calendarCount": 64,
+  "homepageEvents": 17,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
     "ranking": {
-     "newFirsts": [],
+     "newFirsts": [
+      {
+       "name": "에버라틴댄스A학원",
+       "subject": "예체능",
+       "from": null,
+       "to": 1
+      }
+     ],
      "rises": []
     },
     "thisWeek": [
-     {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "수준 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
-      "bands": []
-     },
      {
       "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
       "url": "https://blog.naver.com/dcsmartjungil/224482099366",
@@ -134,24 +117,7 @@
       "bands": []
      }
     ],
-    "news": [
-     {
-      "title": "포도밭학원 초등 시간표 2027년 1월, 대치동 예비초4·5·6 논술 개강 ....",
-      "url": "https://blog.naver.com/grapebat_/224513490621",
-      "postedAt": "2026-12-12",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "포도밭 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_low",
-       "elem_high"
-      ]
-     }
-    ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -163,22 +129,6 @@
     },
     "thisWeek": [
      {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "수준 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
-      "bands": []
-     },
-     {
       "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
       "url": "https://blog.naver.com/dcsmartjungil/224482099366",
       "postedAt": "2026-11-18",
@@ -240,24 +190,7 @@
       "bands": []
      }
     ],
-    "news": [
-     {
-      "title": "포도밭학원 초등 시간표 2027년 1월, 대치동 예비초4·5·6 논술 개강 ....",
-      "url": "https://blog.naver.com/grapebat_/224513490621",
-      "postedAt": "2026-12-12",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "포도밭 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_low",
-       "elem_high"
-      ]
-     }
-    ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -269,22 +202,6 @@
     },
     "thisWeek": [
      {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "수준 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
-      "bands": []
-     },
-     {
       "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
       "url": "https://blog.naver.com/dcsmartjungil/224482099366",
       "postedAt": "2026-11-18",
@@ -366,19 +283,19 @@
     ],
     "news": [
      {
-      "title": "<대치동국어학원> 지니국어논술 반포관 설명회 후기｜중등 국어는 ....",
-      "url": "https://blog.naver.com/goldencompass_/224509941112",
-      "postedAt": "2026-12-09",
-      "kind": "session",
+      "title": "[대치NS신불당관] 김찬 선생님 고등수학 겨울방학 개강 | 예비고1 학....",
+      "url": "https://blog.naver.com/dhkang0010/224514462520",
+      "postedAt": "2026-12-13",
+      "kind": "open",
       "regions": [
-       "daechi",
-       "banpo"
+       "daechi"
       ],
-      "label": "지니 설명회",
+      "label": "김찬 개강",
       "source": "blog",
       "dates": [],
       "bands": [
-       "middle"
+       "middle",
+       "high"
       ]
      }
     ],
@@ -388,39 +305,17 @@
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [
+     "newFirsts": [],
+     "rises": [
       {
-       "name": "이도국어학원",
-       "subject": "국어·논술",
-       "from": 2,
-       "to": 1
-      },
-      {
-       "name": "두각",
-       "subject": "과학",
-       "from": 2,
-       "to": 1
+       "name": "메이드학원",
+       "subject": "수학",
+       "from": 34,
+       "to": 9
       }
-     ],
-     "rises": []
+     ]
     },
     "thisWeek": [
-     {
-      "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-      "url": "https://blog.naver.com/mathlevel/224496318579",
-      "postedAt": "2026-11-28",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "수준 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-12"
-      ],
-      "bands": []
-     },
      {
       "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
       "url": "https://blog.naver.com/dcsmartjungil/224482099366",
@@ -502,6 +397,22 @@
      }
     ],
     "news": [
+     {
+      "title": "[대치NS신불당관] 김찬 선생님 고등수학 겨울방학 개강 | 예비고1 학....",
+      "url": "https://blog.naver.com/dhkang0010/224514462520",
+      "postedAt": "2026-12-13",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "김찬 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "middle",
+       "high"
+      ]
+     },
      {
       "title": "송파재수수학학원 1월 개강! 대치동·메가 재수종합반 노하우를 담....",
       "url": "https://blog.naver.com/bakteria86/224512351406",

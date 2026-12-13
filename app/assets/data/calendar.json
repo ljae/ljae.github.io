@@ -5,109 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-12T07:49:01.687071+00:00",
+ "generatedAt": "2026-12-13T06:41:51.063796+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "12월 12일 대치수준수학 반포관 학부모 설명회",
-   "url": "https://blog.naver.com/mathlevel/224496318579",
-   "postedAt": "2026-11-28",
-   "kind": "session",
-   "regions": [
-    "daechi",
-    "banpo"
-   ],
-   "label": "수준 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-12"
-   ],
-   "bands": []
-  },
-  {
-   "title": "[청담어학원 목동] 무료입학테스트 기간 연장 안내 (~12/12 토)",
-   "url": "https://blog.naver.com/cdi_mokdong/224503044487",
-   "postedAt": "2026-12-03",
-   "kind": "test",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "청담 테스트",
-   "source": "blog",
-   "dates": [
-    "2026-12-12"
-   ],
-   "bands": []
-  },
-  {
-   "title": "반포세정 · 다가오는 설명회",
-   "url": "https://banpo.sejungedu.com/",
-   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-12",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-12"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "반포세정 설명회",
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "잠실 고교입시 설명회 12월 12일, 잠실파크리오에 위치한 파머스영어....",
-   "url": "https://blog.naver.com/pamusjamsil/224500293982",
-   "postedAt": "2026-12-01",
-   "kind": "session",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "파머스 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-12"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "잠실 수학학원 겨울 입학테스트 2027 | CMS 11/30 마감·와이즈만 무료 12....",
-   "url": "https://blog.naver.com/studiousweet/224490190953",
-   "postedAt": "2026-11-24",
-   "kind": "test",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "테스트",
-   "source": "blog",
-   "dates": [
-    "2026-12-12"
-   ],
-   "bands": []
-  },
-  {
-   "title": "해커스어학원 · 12/12_SAT·유학설명회",
-   "url": "http://www.hackers.ac/",
-   "key": "http://www.hackers.ac/#12/12_SAT·유학설명회",
-   "postedAt": "2026-12-01",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-12"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "해커스 설명회",
-   "bands": [
-    "high"
-   ]
-  },
   {
    "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
    "url": "https://blog.naver.com/dcsmartjungil/224482099366",
@@ -546,6 +446,23 @@
    ]
   },
   {
+   "title": "목동 국어하기좋은날 양천관 12/23 고3 · N수 설명회 | 2028 수능 국어 ....",
+   "url": "https://blog.naver.com/rainbowmilkcow/224513626592",
+   "postedAt": "2026-12-12",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-23"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
    "url": "https://blog.naver.com/tm_math/224496756617",
    "postedAt": "2026-11-29",
@@ -746,7 +663,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -795,7 +712,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
