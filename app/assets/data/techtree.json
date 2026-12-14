@@ -59,15 +59,15 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "math_hi_naesin": 203,
+    "math_hi_naesin": 209,
     "math_hi_suneung": 22,
     "math_hi_top": 11,
-    "sci_hi_naesin": 33,
+    "sci_hi_naesin": 32,
     "sci_hi_suneung": 11,
     "sci_hi_two": 7,
     "kor_hi_suneung": 19
    },
-   "academyCount": 260
+   "academyCount": 267
   },
   {
    "id": "dest_snu_top",
@@ -104,16 +104,16 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "math_hi_naesin": 203,
+    "math_hi_naesin": 209,
     "math_hi_suneung": 22,
     "math_hi_top": 11,
     "kor_hi_suneung": 19,
-    "kor_hi_nonsul": 53,
+    "kor_hi_nonsul": 52,
     "eng_hi_suneung": 19,
-    "eng_hi_adv": 43,
+    "eng_hi_adv": 44,
     "sci_hi_suneung": 11
    },
-   "academyCount": 307
+   "academyCount": 316
   },
   {
    "id": "dest_abroad",
@@ -144,14 +144,14 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "eng_el_phonics": 71,
-    "eng_el_academy": 155,
+    "eng_el_phonics": 72,
+    "eng_el_academy": 156,
     "eng_el_rw": 21,
     "eng_mid_test": 1,
-    "math_el_basic": 159,
+    "math_el_basic": 162,
     "math_mid_preview": 8
    },
-   "academyCount": 335
+   "academyCount": 340
   },
   {
    "id": "dest_science_hs",
@@ -184,14 +184,14 @@
    "linkable": true,
    "stageCounts": {
     "math_el_thinking": 29,
-    "math_el_competition": 11,
+    "math_el_competition": 12,
     "math_mid_kmo": 3,
     "math_mid_yeongjae": 3,
-    "sci_el_lab": 16,
+    "sci_el_lab": 17,
     "sci_el_gifted": 6,
     "sci_mid_olympiad": 2
    },
-   "academyCount": 56
+   "academyCount": 58
   },
   {
    "id": "dest_foreign_hs",
@@ -221,15 +221,15 @@
    ],
    "linkable": true,
    "stageCounts": {
-    "eng_el_academy": 155,
-    "eng_mid_naesin": 143,
+    "eng_el_academy": 156,
+    "eng_mid_naesin": 144,
     "eng_mid_test": 1,
-    "math_mid_naesin": 174,
+    "math_mid_naesin": 177,
     "math_mid_preview": 8,
-    "kor_mid_naesin": 43,
+    "kor_mid_naesin": 44,
     "kor_mid_deep": 5
    },
-   "academyCount": 484
+   "academyCount": 490
   },
   {
    "id": "dest_early",

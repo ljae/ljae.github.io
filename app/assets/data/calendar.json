@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-13T06:41:51.063796+00:00",
+ "generatedAt": "2026-12-14T05:54:07.350204+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -38,6 +38,24 @@
     "2026-12-14"
    ],
    "bands": []
+  },
+  {
+   "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
+   "url": "https://blog.naver.com/iwillbee/224515017268",
+   "postedAt": "2026-12-14",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "knsx파인만 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-14",
+    "2026-12-16"
+   ],
+   "bands": [
+    "high"
+   ]
   },
   {
    "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
@@ -411,10 +429,28 @@
    ]
   },
   {
+   "title": "송파메가스터디학원 · 2027 정시 지원전략 설명회",
+   "url": "https://russelsp.megastudy.net/",
+   "key": "https://russelsp.megastudy.net/#2027 정시 지원전략 설명회",
+   "postedAt": "2026-12-14",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-22"
+   ],
+   "regions": [
+    "jamsil"
+   ],
+   "label": "메가 설명회",
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "해커스어학원 · 12/22★유학설명회",
    "url": "http://www.hackers.ac/",
    "key": "http://www.hackers.ac/#12/22★유학설명회",
-   "postedAt": "2026-12-11",
+   "postedAt": "2026-12-14",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -663,7 +699,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -712,7 +748,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -859,6 +895,21 @@
    ]
   },
   {
+   "title": "도개고 영어, 어휘가 44.8%｜대치영어 도개고 전담반 1월 4일 개강",
+   "url": "https://blog.naver.com/daechi_official/224515371101",
+   "postedAt": "2026-12-14",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
    "title": "러셀목동학원 · 01. 04(월) 개강",
    "url": "https://russelmd.megastudy.net/",
    "key": "https://russelmd.megastudy.net/#01. 04(월) 개강",
@@ -875,6 +926,21 @@
    "bands": [
     "high"
    ]
+  },
+  {
+   "title": "목동 윈터스쿨 | 2027 이투스 목동학원 윈터스쿨 1월 4일 개강, 예비 ....",
+   "url": "https://blog.naver.com/etoos_mokdong/224515626422",
+   "postedAt": "2026-12-14",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
   },
   {
    "title": "송파메가스터디학원 · 01. 04(월) 개강",
@@ -1072,7 +1138,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-11",
+   "postedAt": "2026-12-14",
    "kind": "session",
    "source": "homepage",
    "dates": [
