@@ -119,11 +119,10 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENEDU_SUMMARY_PROVIDER: ${{ vars.OPENEDU_SUMMARY_PROVIDER }}
           OPENEDU_SUMMARY_MODEL: ${{ vars.OPENEDU_SUMMARY_MODEL }}
-          # Parent-service pilot: preserve cached summaries, with no new paid
-          # model calls. Paid escalation requires a separate approved budget.
-          OPENEDU_SUMMARY_PER_RUN: '0'
-          OPENEDU_CLAIM_LLM_LIMIT: '0'
-          OPENEDU_PROFILE_PER_RUN: '0'
+          # Daily Gemini API budget (override via repo vars anytime).
+          OPENEDU_SUMMARY_PER_RUN: ${{ vars.OPENEDU_SUMMARY_PER_RUN || '200' }}
+          OPENEDU_CLAIM_LLM_LIMIT: ${{ vars.OPENEDU_CLAIM_LLM_LIMIT || '0' }}
+          OPENEDU_PROFILE_PER_RUN: ${{ vars.OPENEDU_PROFILE_PER_RUN || '40' }}
           OPENEDU_SUMMARY_WORKERS: ${{ vars.OPENEDU_SUMMARY_WORKERS }}
         run: |
           if [ "$DIRECTORY_ONLY" = "true" ]; then
