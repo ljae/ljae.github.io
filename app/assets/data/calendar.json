@@ -5,73 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-14T05:54:07.350204+00:00",
+ "generatedAt": "2026-12-15T12:20:49.827786+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[2027학년도 정규반] 스마트정일학원 대치점·송파점, 12월 14일 개강",
-   "url": "https://blog.naver.com/dcsmartjungil/224482099366",
-   "postedAt": "2026-11-18",
-   "kind": "open",
-   "regions": [
-    "daechi",
-    "jamsil"
-   ],
-   "label": "스마트정일 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-14"
-   ],
-   "bands": []
-  },
-  {
-   "title": "[신대 수학전문학원 목동 秀 학원] 12월 개강!",
-   "url": "https://blog.naver.com/mokdongsu/224504129867",
-   "postedAt": "2026-12-04",
-   "kind": "open",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "신대 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-14"
-   ],
-   "bands": []
-  },
-  {
-   "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
-   "url": "https://blog.naver.com/iwillbee/224515017268",
-   "postedAt": "2026-12-14",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "knsx파인만 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-14",
-    "2026-12-16"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "대치명인 Mi-ON 줌 LIVE 설명회｜겨울방학 영어·국어·수학 일정 및 신....",
-   "url": "https://blog.naver.com/dcskymath/224490260847",
-   "postedAt": "2026-11-24",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-14"
-   ],
-   "bands": []
-  },
   {
    "title": "`노피곰 대치메가메타학원 설명회`",
    "url": "https://blog.naver.com/nopigom9330/224503121626",
@@ -102,6 +38,23 @@
    ],
    "label": "잇올스파르타목동1독학 설명회",
    "bands": []
+  },
+  {
+   "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
+   "url": "https://blog.naver.com/iwillbee/224515017268",
+   "postedAt": "2026-12-14",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "knsx파인만 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-16"
+   ],
+   "bands": [
+    "high"
+   ]
   },
   {
    "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
@@ -603,6 +556,25 @@
    ]
   },
   {
+   "title": "반포세정 · 다가오는 설명회",
+   "url": "https://banpo.sejungedu.com/",
+   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
+   "postedAt": "2026-12-15",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-26"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "반포세정 설명회",
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
    "title": "휴브레인입시컨설팅센터학원 · [2026학년도 특목고/자사고 합격자 대상 예비고1 설명회]",
    "url": "http://www.huebrain.co.kr/",
    "key": "http://www.huebrain.co.kr/#[2026학년도 특목고/자사고 합격자 대상 예비고1 설명회]",
@@ -699,7 +671,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-30"
@@ -748,7 +720,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -805,7 +777,6 @@
    ],
    "label": "유준형화학교습소 개강",
    "bands": [
-    "middle",
     "high"
    ]
   },
@@ -890,6 +861,23 @@
     "daechi"
    ],
    "label": "대치여학생독학재수스마트정일학원 개강",
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "대치청출어람 소수정예 재수선행반 개강안내, 수능을 준비하는 1년....",
+   "url": "https://blog.naver.com/chchul2002/224517229443",
+   "postedAt": "2026-12-15",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
    "bands": [
     "high"
    ]
