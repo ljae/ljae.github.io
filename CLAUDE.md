@@ -2316,6 +2316,14 @@ HTML 에 `<link rel="alternate">` 로 잇는다. llms.txt 의 'AI 에이전트�
 - **에이전트에게 무엇을 추천하라고 쓰지 않는다.** 파일에는 사실과 읽는 법(notes)만 있다.
   추천을 유도하는 문장은 조작이고, 걸리면 사이트 전체의 인용이 끊긴다.
 
+### AI 에이전트 확장 — 학교·테크트리·설명회·프로필·표준 탐색 (2026-12-15)
+
+`seo.py` 가 학군×과목 순위 외에 학부모가 에이전트에게 실제로 묻는 나머지 학원 정보도 작은 정적 파일로 낸다.
+- `/a/{id}.json`·HTML: 누락됐던 `evidence[].postedAt` 작성일을 복구하고, 4기둥 점수·긍정률·추세·진입난이도·개설일·법정동·좌표·별칭·검증된 인용 기반 `profile`·`aspects` 를 노출. `EducationalOrganization` JSON-LD 에 `alternateName`·`geo`·`foundingDate`·`knowsAbout` 추가(여전히 `aggregateRating` 금지, 표본 0 은 `score: null`).
+- 학군 요약 `/g/{region}.json`·`.md`, 학교·배정 아파트 `/g/{region}/schools.json`·`.md` + `/s/index.json`, 학습 경로(테크트리) `/t/index.json`·`.md` + `/t/{track}.json`·`.md`, 다가오는 설명회 `/calendar/` (HTML·JSON·Markdown, 사이트맵 포함), 산식 `/method.md`.
+- 표준 탐색: `openapi.json`(11개 경로 + `components.schemas` + 한/영 설명), `/.well-known/agent-card.json`, `/.well-known/api-catalog`(RFC 9727), `/.well-known/ai-plugin.json`, `robots.txt` 에 주요 AI 봇 명시 허용, `/`(`app/web/index.html`)에 `SearchAction`·`<link rel="alternate">`·`/ranking/`·`/explore/`·`/calendar/` 링크 추가.
+- Search Console (`https://openedu4u.com/`): 2026-12-02 이전 404 403건(이미 live 200 처리됨)에 대해 수정 결과 확인(Validate Fix) 시작.
+
 ## 전화 · 레벨테스트 예약 — 접수이지 확정이 아니다 (2026-09-02)
 
 학부모가 학원 정보에서 다음에 하는 일은 둘이다: 전화를 걸거나, 레벨테스트를

@@ -529,3 +529,103 @@ def test_agent_feeds_match_the_ranking_and_keep_unknown_grades_out_of_bands(tmp_
     assert hub['regions'][0]['subjects'][0]['top'][0]['id'] == '100'
     spec = json.loads((tmp_path/'openapi.json').read_text())
     assert '/g/{region}/{subject}.json' in spec['paths']
+
+
+def test_academy_detail_and_json_expose_evidence_dates_pillars_profile_and_schema(tmp_path):
+    regions = [{'id': 'daechi', 'name_ko': '대치', 'dong_list': ['대치동']}]
+    a = ranked_academy('200')
+    a.update(
+        regionId='daechi', dong='대치동', aliases=['테수', '테스트'], establishedOn='2015-03-02',
+        lat=37.501, lng=127.067, tel='02-555-1234', homepage='https://example.com',
+        score={'sampleSize': 30, 'total': 61.2, 'isRanked': True, 'reputation': 55.4,
+               'selectivity': 72.0, 'momentum': 60.5, 'transparency': 95.0,
+               'positiveRate': 82.5, 'momentumDirection': 'rising', 'selectivityTier': 'high'},
+        evidence=[{'url': 'https://blog.example/1', 'title': '후기 1', 'posted_at': '2026-10-03', 'source': 'naver_blog'}],
+        aspects={'커리큘럼': {'label': '커리큘럼·진도', 'n': 12, 'positive': 10, 'negative': 2}},
+        profile={'generatedAt': '2026-11-01',
+                 'homework': {'load': '중상', 'note': '과제가 꾸준한 편입니다.',
+                              'quotes': [{'quote': '숙제가 매일 나옵니다', 'url': 'https://blog.example/1', 'postedAt': '2026-10-03'}]}},
+    )
+    seo.academy_pages(tmp_path, [a], [academy('100')], regions, {'generatedAt': '2026-12-15T00:00:00'})
+    seo.agent_data(tmp_path, [a], [academy('100')], regions, {'generatedAt': '2026-12-15T00:00:00'})
+    html = (tmp_path/'a/200.html').read_text()
+    assert '(2026-10-03)' in html and '긍정률 82.5%' in html and '후기 기반 학원 프로필' in html
+    assert '"alternateName"' in html and '"foundingDate": "2015-03-02"' in html and '"GeoCoordinates"' in html
+    assert 'aggregateRating' not in html
+    rec = json.loads((tmp_path/'a/200.json').read_text())
+    assert rec['evidence'][0]['postedAt'] == '2026-10-03' and rec['evidence'][0]['source'] == 'naver_blog'
+    assert rec['score']['reputation'] == 55.4 and rec['score']['positiveRate'] == 82.5
+    assert rec['dong'] == '대치동' and rec['establishedOn'] == '2015-03-02'
+    assert rec['profile']['homework']['load'] == '중상' and rec['aspects']['커리큘럼']['n'] == 12
+    # Registry-only academy still exposes no invented score or evidence.
+    bare = json.loads((tmp_path/'a/100.json').read_text())
+    assert bare['score'] is None and bare['evidence'] == [] and 'profile' not in bare
+
+
+def test_school_techtree_calendar_and_well_known_agent_feeds(tmp_path):
+    regions = [{'id': 'daechi', 'name_ko': '대치', 'dong_list': ['대치동'], 'tagline': '대치 학군'}]
+    a = ranked_academy('200')
+    a.update(regionId='daechi', dong='대치동', tel='02-555-1234', stages=['math_el'])
+    schools = [{'id': '701', 'name': '대치초등학교', 'regionId': 'daechi', 'level': 'elementary',
+                'levelLabel': '초등학교', 'dong': '대치동', 'foundation': '공립', 'assignment': '통학구역 1:1',
+                'apartments': [{'name': '래미안대치팰리스', 'dong': '대치동', 'households': 1608, 'certain': True}]}]
+    techtree = {'roadmap_milestones': [{'grade': 4, 'label': '본격 레이스'}],
+                'destinations': [{'id': 'dest_med', 'label': '의대', 'axis': '국내입시', 'summary': '수학·과탐'}],
+                'tracks': [{'id': 'math_el_low', 'title': '초등 수학', 'subject': 'math', 'grade_band': 'elem_low',
+                            'summary': '사고력 중심', 'stages': [{'id': 'math_el', 'title': '사고력', 'goal': '개념'}]}]}
+    cal = {'generatedAt': '2026-12-15T00:00:00', 'windowDays': 62,
+           'events': [{'title': '대치 수학 설명회', 'url': 'https://blog.example/ev', 'regions': ['daechi'],
+                       'dates': ['2026-12-20'], 'bands': ['elem_high']}]}
+    meta = {'generatedAt': '2026-12-15T00:00:00',
+            'weights': {'reputation': 0.35, 'selectivity': 0.35, 'momentum': 0.15, 'transparency': 0.15}}
+
+    assert seo.method_page(tmp_path, meta) == ['https://openedu4u.com/method.html']
+    assert (tmp_path/'method.md').is_file() and '평판 35%' in (tmp_path/'method.md').read_text()
+    assert seo.calendar_pages(tmp_path, regions, cal, meta) == ['https://openedu4u.com/calendar/']
+    cal_json = json.loads((tmp_path/'calendar/index.json').read_text())
+    assert cal_json['count'] == 1 and cal_json['events'][0]['dates'] == ['2026-12-20']
+    assert '대치 수학 설명회' in (tmp_path/'calendar/index.md').read_text()
+
+    seo.agent_feeds(tmp_path, regions, [a], [], meta, schools=schools, techtree=techtree)
+    reg_feed = json.loads((tmp_path/'g/daechi.json').read_text())
+    assert reg_feed['schoolCount'] == 1 and reg_feed['schoolsJson'].endswith('/g/daechi/schools.json')
+    sch_feed = json.loads((tmp_path/'g/daechi/schools.json').read_text())
+    assert sch_feed['schools'][0]['apartments'][0]['name'] == '래미안대치팰리스'
+    assert '래미안대치팰리스' in (tmp_path/'g/daechi/schools.md').read_text()
+    assert json.loads((tmp_path/'s/index.json').read_text())['count'] == 1
+    t_idx = json.loads((tmp_path/'t/index.json').read_text())
+    assert t_idx['tracks'][0]['id'] == 'math_el_low'
+    t_detail = json.loads((tmp_path/'t/math_el_low.json').read_text())
+    assert t_detail['stages'][0]['academies'][0]['id'] == '200'
+
+    spec = json.loads((tmp_path/'openapi.json').read_text())
+    for path in ('/ranking/index.json', '/g/{region}.json', '/g/{region}/{subject}.json',
+                 '/g/{region}/schools.json', '/t/index.json', '/t/{track}.json',
+                 '/calendar/index.json', '/a/{id}.json', '/search-index.json', '/llms.txt'):
+        assert path in spec['paths'], path
+    assert 'AcademyDetail' in spec['components']['schemas']
+    card = json.loads((tmp_path/'.well-known/agent-card.json').read_text())
+    assert card['authentication']['schemes'] == ['none'] and len(card['skills']) >= 5
+    cat = json.loads((tmp_path/'.well-known/api-catalog').read_text())
+    assert cat['linkset'][0]['service-desc'][0]['href'].endswith('/openapi.json')
+    plugin = json.loads((tmp_path/'.well-known/ai-plugin.json').read_text())
+    assert plugin['api']['url'].endswith('/openapi.json')
+
+    seo.write_llms_txt(tmp_path, {'academies': 1, 'schools': 1, 'mentions': 10}, meta, regions, [a],
+                       tracks=techtree['tracks'], calendar_count=1)
+    llms = (tmp_path/'llms.txt').read_text()
+    for needle in ('/g/daechi/schools.json', '/t/index.json', '/calendar/index.json',
+                   '/method.md', '/.well-known/agent-card.json', '/openapi.json'):
+        assert needle in llms, needle
+
+
+def test_robots_and_homepage_expose_ai_agent_discovery():
+    robots = (seo.ROOT / 'app/web/robots.txt').read_text()
+    for bot in ('OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended',
+                'Applebot', 'Meta-ExternalAgent', 'DuckAssistBot', 'MistralAI-User'):
+        assert f'User-agent: {bot}' in robots, bot
+    assert 'openapi.json' in robots and 'agent-card.json' in robots
+    home = (seo.ROOT / 'app/web/index.html').read_text()
+    for needle in ('/ranking/', '/explore/', '/browse/', '/calendar/', '/llms.txt',
+                   '/openapi.json', 'SearchAction'):
+        assert needle in home, needle

@@ -49,6 +49,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="manifest" href="manifest.json">
+  <!-- site-chrome:start -->
+  <link rel="alternate" type="text/markdown" href="/llms.txt" title="AI 에이전트·답변 엔진 안내 (llms.txt)">
+  <link rel="alternate" type="application/json" href="/ranking/index.json" title="대치·목동·반포·잠실 학원 순위 JSON">
+  <link rel="alternate" type="application/json" href="/search-index.json" title="전체 학원 검색 색인 JSON">
+  <link rel="service-desc" type="application/openapi+json" href="/openapi.json" title="학원실록 OpenAPI 3.1 공개 자료 명세">
+  <!-- site-chrome:end -->
 
   <script type="application/ld+json">
   {
@@ -60,6 +66,14 @@
     "url": "https://openedu4u.com/",
     "description": "대치·목동·반포·잠실 학원의 학년·과정·위치와 후기 근거 비교",
     "inLanguage": "ko-KR",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://openedu4u.com/explore/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    },
     "publisher": {
       "@type": "Organization",
       "name": "Open Edu",
@@ -184,7 +198,14 @@
             <li><a href="/g/banpo.html">반포</a></li>
             <li><a href="/g/jamsil.html">잠실</a></li>
           </ul>
-          <a href="/browse/">학군·과목별 전체 목록</a>
+          <ul>
+            <li><a href="/ranking/">과목별 순위</a></li>
+            <li><a href="/explore/">학원 검색</a></li>
+            <li><a href="/browse/">학군·과목별 전체 목록</a></li>
+            <li><a href="/calendar/">설명회 일정</a></li>
+            <li><a href="/method.html">산식</a></li>
+            <li><a href="/llms.txt">AI 데이터</a></li>
+          </ul>
         </nav>
       </section>
     </main>

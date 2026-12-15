@@ -29,9 +29,11 @@ import re
 from urllib.parse import urlsplit
 
 if __package__:
-    from .edutree.public_page_model import (SUBJECTS, BANDS, academy_model, app_link, validate_aliases)
+    from .edutree.public_page_model import (SUBJECTS, BANDS, academy_model, app_link,
+                                            safe_phone, safe_url, validate_aliases)
 else:
-    from edutree.public_page_model import (SUBJECTS, BANDS, academy_model, app_link, validate_aliases)
+    from edutree.public_page_model import (SUBJECTS, BANDS, academy_model, app_link,
+                                           safe_phone, safe_url, validate_aliases)
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -124,10 +126,13 @@ def site_chrome(json_alternate: str | None = None, md_alternate: str | None = No
     head = ('<!-- site-chrome:start -->'
             + (f'<link rel="alternate" type="application/json" href="{esc(json_alternate)}">' if json_alternate else '')
             + (f'<link rel="alternate" type="text/markdown" href="{esc(md_alternate)}">' if md_alternate else '')
+            + '<link rel="alternate" type="text/markdown" href="/llms.txt" title="AI 에이전트 안내 (llms.txt)">'
             + '<link rel="alternate" type="application/json" href="/search-index.json" title="학원 검색 색인">'
+            + '<link rel="service-desc" type="application/openapi+json" href="/openapi.json" title="학원실록 OpenAPI 3.1 명세">'
             + '<script defer src="/search.js"></script><!-- site-chrome:end -->')
     nav = ('<!-- site-chrome:start --><nav class="site-nav" aria-label="사이트">'
-           '<a href="/ranking/">학원 순위</a><a href="/explore/">학원 검색</a><a href="/browse/">학군·과목</a><a href="/method.html">산식</a></nav>'
+           '<a href="/ranking/">학원 순위</a><a href="/explore/">학원 검색</a><a href="/browse/">학군·과목</a>'
+           '<a href="/calendar/">설명회 일정</a><a href="/method.html">산식</a></nav>'
            '<a class="ai-chip" href="/llms.txt" title="AI·프로그램용 자료 안내">AI 데이터</a>'
            '<form class="site-search" action="/explore/" method="get" role="search">'
            '<label class="sr-only" for="site-q">학원 검색</label>'
@@ -274,6 +279,16 @@ def search_metadata(a, model, region, treatment_ids, control_ids=frozenset()):
     return title, desc
 
 
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+TREND_LABELS = {"rising": "상승", "stable": "보합", "falling": "하락"}
+SELECTIVITY_LABELS = {"high": "높음", "medium": "보통", "low": "낮음"}
+
+
+def _iso_date(v) -> str | None:
+    s = str(v).strip()[:10] if v else ""
+    return s if _ISO_DATE.match(s) else None
+
+
 def evidence_links(a, limit: int = 5) -> list[dict]:
     """The source links an academy page shows: gate-surviving, http(s), de-duplicated."""
     links, seen = [], set()
@@ -284,10 +299,52 @@ def evidence_links(a, limit: int = 5) -> list[dict]:
         if not url or urlsplit(url).scheme not in ("http", "https") or url in seen:
             continue
         seen.add(url)
-        links.append({"title": e.get("title") or "후기 원문", "url": url})
+        item = {"title": e.get("title") or "후기 원문", "url": url}
+        posted = _iso_date(e.get("posted_at") or e.get("postedAt"))
+        if posted:
+            item["postedAt"] = posted
+        if isinstance(e.get("source"), str) and e["source"]:
+            item["source"] = e["source"]
+        links.append(item)
         if len(links) == limit:
             break
     return links
+
+
+def _clean_profile(a: dict) -> dict | None:
+    """Verified quote-backed review profile (only sections already verified by profiles.py)."""
+    raw = a.get("profile")
+    if not isinstance(raw, dict):
+        return None
+    out: dict = {}
+    if _iso_date(raw.get("generatedAt")):
+        out["generatedAt"] = _iso_date(raw.get("generatedAt"))
+    for key in ("levelTest", "homework", "curriculum", "fit", "ops"):
+        sec = raw.get(key)
+        if not isinstance(sec, dict):
+            continue
+        clean: dict = {}
+        for field in ("band", "hard", "load", "note", "shuttle", "goodFor", "caution"):
+            val = sec.get(field)
+            if val is not None and val != "" and val != []:
+                clean[field] = val
+        quotes = []
+        for q in sec.get("quotes") or []:
+            if not isinstance(q, dict) or not q.get("quote"):
+                continue
+            qurl = safe_url(q.get("url"))
+            qrow = {"quote": q["quote"]}
+            if qurl:
+                qrow["url"] = qurl
+            qdate = _iso_date(q.get("postedAt") or q.get("posted_at"))
+            if qdate:
+                qrow["postedAt"] = qdate
+            quotes.append(qrow)
+        if quotes:
+            clean["quotes"] = quotes[:4]
+        if clean:
+            out[key] = clean
+    return out if any(k in out for k in ("levelTest", "homework", "curriculum", "fit", "ops")) else None
 
 
 def academy_indexable(a, evaluated: bool) -> bool:
@@ -371,6 +428,10 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
                         '대상 학년과 모집 정보는 학원에 직접 확인해 주세요.</p>')
         rows = [("등록명", a["name"]), ("주소", a.get("address")),
                 ("공시 정원", f'{a["capacity"]}명' if a.get("capacity") else None)]
+        if a.get("dong"):
+            rows.append(("법정동", a["dong"]))
+        if _iso_date(a.get("establishedOn")):
+            rows.append(("개설일", _iso_date(a.get("establishedOn"))))
         if a.get("registrationCount", 1) > 1:
             rows.append(("등록 건수", f'{a["registrationCount"]}건 (관·과정별 등록 통합)'))
         body.append('<section class="panel"><h2>공식 등록 정보</h2><table>'
@@ -384,12 +445,20 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         score = a.get("score") or {}
         body.append('<section class="panel"><h2>후기 자료와 분석</h2>')
         if score.get("sampleSize"):
-            body.append(f'<p>유효 표본 {score["sampleSize"]}건 · 트리스코어 {score["total"]:.0f}점'
-                        + (' · 순위 대상' if score.get("isRanked") else ' · 표본 부족으로 순위 제외')
-                        + '</p><p class="note">이용자 별점이 아닌 커뮤니티 신호 기반 추정 지표입니다. '
+            metrics = [f'유효 표본 {score["sampleSize"]}건', f'트리스코어 {(score.get("total") or 0):.0f}점',
+                       '순위 대상' if score.get("isRanked") else '표본 부족으로 순위 제외']
+            if score.get("positiveRate") is not None:
+                metrics.append(f'긍정률 {score["positiveRate"]:.1f}%')
+            if score.get("momentumDirection") in TREND_LABELS:
+                metrics.append(f'언급 추세 {TREND_LABELS[score["momentumDirection"]]}')
+            if score.get("selectivityTier") in SELECTIVITY_LABELS:
+                metrics.append(f'진입난이도 {SELECTIVITY_LABELS[score["selectivityTier"]]}')
+            body.append(f'<p>{" · ".join(metrics)}</p>'
+                        '<p class="note">이용자 별점이 아닌 커뮤니티 신호 기반 추정 지표입니다. '
                         f'<a href="{SITE}/method.html">산식과 한계</a></p>')
             # The live pipeline already validates snippets. Only link to those surviving gates.
-            links = [f'<li><a href="{esc(e["url"])}" rel="noopener noreferrer">{esc(e["title"])}</a></li>'
+            links = [f'<li><a href="{esc(e["url"])}" rel="noopener noreferrer">{esc(e["title"])}</a>'
+                     + (f' <small>({esc(e["postedAt"])})</small>' if e.get("postedAt") else '') + '</li>'
                      for e in evidence_links(a)]
             if links:
                 body.append('<ul>' + ''.join(links) + '</ul>')
@@ -398,6 +467,36 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         else:
             body.append('<p>수집한 글에서 이 학원의 유효한 후기 근거를 찾지 못했습니다. 점수를 내지 않습니다.</p>')
         body.append('<p class="note">자료가 부족하다는 것이 학원의 품질이 낮다는 뜻은 아닙니다.</p></section>')
+        profile = _clean_profile(a) if model["kind"] == "evaluated" and score.get("sampleSize") else None
+        if profile:
+            prof_rows = []
+            if profile.get("levelTest"):
+                lt = profile["levelTest"]
+                val = " · ".join(x for x in (lt.get("band"), lt.get("hard"), lt.get("note")) if x)
+                if val:
+                    prof_rows.append(("레벨테스트", val))
+            if profile.get("homework"):
+                hw = profile["homework"]
+                val = " · ".join(x for x in (f'숙제 {hw["load"]}' if hw.get("load") else None, hw.get("note")) if x)
+                if val:
+                    prof_rows.append(("숙제량", val))
+            if profile.get("curriculum") and profile["curriculum"].get("note"):
+                prof_rows.append(("커리큘럼", profile["curriculum"]["note"]))
+            if profile.get("fit"):
+                fit_parts = []
+                if profile["fit"].get("goodFor"):
+                    fit_parts.append("적합: " + ", ".join(profile["fit"]["goodFor"]))
+                if profile["fit"].get("caution"):
+                    fit_parts.append("확인: " + ", ".join(profile["fit"]["caution"]))
+                if fit_parts:
+                    prof_rows.append(("잘 맞는 아이·확인할 것", " / ".join(fit_parts)))
+            if profile.get("ops") and profile["ops"].get("note"):
+                prof_rows.append(("위치·운영", profile["ops"]["note"]))
+            if prof_rows:
+                body.append('<section class="panel"><h2>후기 기반 학원 프로필</h2>'
+                            '<p class="note">서로 다른 공개 후기 2건 이상에서 반복된 내용만 원문 인용과 함께 정리했습니다. 점수에는 쓰지 않습니다.</p><dl class="quickfacts">'
+                            + "".join(f'<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in prof_rows)
+                            + '</dl></section>')
         candidates = []
         for subject in a.get("subjects") or []:
             candidates.extend(groups.get((rid, subject), []))
@@ -413,8 +512,26 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
                     '앱에서 정보·정정 안내 보기</a>')
         ld = {"@context": "https://schema.org", "@type": "EducationalOrganization",
               "name": name, "url": f'{SITE}/a/{aid}.html', "areaServed": reg}
+        alt_names = []
+        if a.get("name") and a["name"] != name:
+            alt_names.append(a["name"])
+        for x in a.get("aliases") or []:
+            if isinstance(x, str) and x and x != name and x not in alt_names:
+                alt_names.append(x)
+        if alt_names:
+            ld["alternateName"] = alt_names[:5]
         if a.get("address"):
-            ld["address"] = {"@type": "PostalAddress", "streetAddress": a["address"], "addressCountry": "KR"}
+            addr_ld = {"@type": "PostalAddress", "streetAddress": a["address"], "addressCountry": "KR"}
+            if a.get("dong"):
+                addr_ld["addressLocality"] = a["dong"]
+            ld["address"] = addr_ld
+        if isinstance(a.get("lat"), (int, float)) and isinstance(a.get("lng"), (int, float)):
+            ld["geo"] = {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}
+        if _iso_date(a.get("establishedOn")):
+            ld["foundingDate"] = _iso_date(a.get("establishedOn"))
+        known_subs = [row["label"] for row in model["subjects"] if row["id"] != "general"]
+        if known_subs:
+            ld["knowsAbout"] = known_subs
         if phone:
             ld["telephone"] = phone
         if homepage:
@@ -490,10 +607,13 @@ def school_pages(out: Path, schools, regions) -> list[str]:
         if s.get("lat"):
             ld["geo"] = {"@type": "GeoCoordinates",
                          "latitude": s["lat"], "longitude": s["lng"]}
+        rid = s.get("regionId") or ""
+        school_twins = ({"json_alternate": f"/g/{rid}/schools.json", "md_alternate": f"/g/{rid}/schools.md"}
+                        if rid else {})
         (out / "s" / f"{sid}.html").write_text(
             page(title, desc, f"{SITE}/s/{sid}.html", "\n".join(body), ld,
-                 [("학원실록", f"{SITE}/"), (reg, f"{SITE}/g/{s.get('regionId')}.html"),
-                  (s["name"], f"{SITE}/s/{sid}.html")]), encoding="utf-8")
+                 [("학원실록", f"{SITE}/"), (reg, f"{SITE}/g/{rid}.html"),
+                  (s["name"], f"{SITE}/s/{sid}.html")], **school_twins), encoding="utf-8")
         urls.append(f"{SITE}/s/{sid}.html")
     return urls
 
@@ -515,7 +635,8 @@ def browse_page(out: Path, regions, academies, registry, tracks) -> list[str]:
     title = "대치·목동·반포·잠실 학원 찾기 — 학군·과목별 목록 | 학원실록"
     desc = "대치·목동·반포·잠실의 학원을 지역과 과목별로 찾아보세요. 학원 주소와 등록 정보, 학군별 학교와 학년별 학습 경로를 함께 확인할 수 있습니다."
     body = ['<h1>학군·과목별 학원 찾기</h1>', f'<p class="sub">{esc(desc)}</p>',
-            '<p><a href="/ranking/">대치·목동·반포·잠실 과목별 학원 순위 한눈에 보기 →</a></p>']
+            '<p><a href="/ranking/">대치·목동·반포·잠실 과목별 학원 순위 한눈에 보기 →</a> · '
+            '<a href="/calendar/">다가오는 학원 설명회 일정 →</a></p>']
     entities = list(academies) + list(registry)
     for region in regions:
         rid, name = region['id'], region['name_ko']
@@ -703,7 +824,8 @@ def region_pages(out: Path, regions, academies, registry, schools, meta) -> list
                               for q, a_ in faq]}]
         (out / "g" / f"{rid}.html").write_text(
             page(title, desc, f"{SITE}/g/{rid}.html", "\n".join(body), ld,
-                 [("학원실록", f"{SITE}/"), (name, f"{SITE}/g/{rid}.html")]),
+                 [("학원실록", f"{SITE}/"), (name, f"{SITE}/g/{rid}.html")],
+                 json_alternate=f"/g/{rid}.json", md_alternate=f"/g/{rid}.md"),
             encoding="utf-8")
         urls.append(f"{SITE}/g/{rid}.html")
     return urls
@@ -737,9 +859,18 @@ def track_pages(out: Path, tracks, academies) -> list[str]:
                          f'{esc(a.get("displayName") or a["name"])}</a></li>' for a in rows]
                 body.append("</ul>")
         body.append(f'<a class="cta" href="{SITE}{esc(app_link("tree", track=tid, subject=t.get("subject"), band=t.get("grade_band")))}">학습 경로 보기</a>')
+        stage_items = [{"@type": "ListItem", "position": i + 1, "name": st["title"],
+                        **({"description": st["goal"]} if st.get("goal") else {})}
+                       for i, st in enumerate(t["stages"])]
+        ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+              "description": desc, "url": f"{SITE}/t/{tid}.html", "inLanguage": "ko-KR",
+              "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"},
+              "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListOrderAscending",
+                             "numberOfItems": len(stage_items), "itemListElement": stage_items}}
         (out / "t" / f"{tid}.html").write_text(
-            page(title, desc, f"{SITE}/t/{tid}.html", "\n".join(body), None,
-                 [("학원실록", f"{SITE}/"), (t["title"], f"{SITE}/t/{tid}.html")]),
+            page(title, desc, f"{SITE}/t/{tid}.html", "\n".join(body), ld,
+                 [("학원실록", f"{SITE}/"), (t["title"], f"{SITE}/t/{tid}.html")],
+                 json_alternate=f"/t/{tid}.json", md_alternate=f"/t/{tid}.md"),
             encoding="utf-8")
         urls.append(f"{SITE}/t/{tid}.html")
     return urls
@@ -922,9 +1053,139 @@ def method_page(out: Path, meta) -> list[str]:
     }
     (out / "method.html").write_text(
         page(title, desc, f"{SITE}/method.html", "\n".join(b), ld,
-             [("학원실록", f"{SITE}/"), ("트리스코어 산식", f"{SITE}/method.html")], og_type="article"),
+             [("학원실록", f"{SITE}/"), ("트리스코어 산식", f"{SITE}/method.html")],
+             og_type="article", md_alternate="/method.md"),
         encoding="utf-8")
+    md_lines = [
+        "# 트리스코어는 어떻게 계산되나요 (TreeScore Methodology)",
+        "",
+        f"> {desc}",
+        "",
+        f"출처: {SITE}/method.html · 데이터 생성 시각: {gen or '—'} · 분석 글 {cnt:,}건",
+        "",
+        "## 산식",
+        f"- 학술 과목(수학·영어·국어·과학): **{formula_line(meta)}**",
+        "- 예체능·기타: **평판 60% + 화제성 40%** (다른 저울이라 학술 과목과 비교하지 않습니다)",
+        f"- 베이지안 축소: 같은 지역·과목 코호트 평균 쪽으로 사전표본 {prior}건 축소",
+        f"- 최신성 감쇠: 반감기 {half}일 지수 감쇠",
+        f"- 최소 표본 기준: 유효 표본 {ms}건 미만은 '표본 부족'으로 표시해 근거가 두꺼운 학원 아래에 둡니다. 표본 0건이면 점수를 내지 않습니다.",
+        "",
+        "## 네 기둥",
+    ]
+    for name, pct in parts:
+        key = next(k for k, v in PILLAR_NAMES.items() if v == name)
+        md_lines.append(f"### {name} ({pct}%)")
+        for line in PILLAR_DETAIL.get(key, []):
+            md_lines.append(f"- {line}")
+        md_lines.append("")
+    md_lines += [
+        "## 무엇을 하지 않나요",
+        "- 교습비를 비교하지 않습니다 (NEIS 공시에 교습시간이 없어 금액만으로는 비교가 성립하지 않습니다).",
+        "- 등급반별 난이도나 '최악의 학원' 하위 랭킹을 만들지 않습니다.",
+        "- 광고비를 받고 순위를 바꾸지 않으며, 운영사 Open Edu(1:1 영어 교육 사업자)의 서비스는 랭킹 대상에서 제외합니다.",
+        "- 게시물 본문·작성자 아이디를 저장·재배포하지 않고 원문 링크로만 안내합니다.",
+        "",
+        "## 데이터 출처",
+        "- NEIS 학원교습소정보 (공공데이터): 학원명·주소·정원·교습과정·등록상태",
+        "- 네이버 검색 오픈 API: 카페글·블로그·지식iN 스니펫",
+        "- 큐레이션 테크트리: 단계 구성과 진급 경로",
+        "",
+    ]
+    (out / "method.md").write_text("\n".join(md_lines), encoding="utf-8")
     return [f"{SITE}/method.html"]
+
+
+def calendar_pages(out: Path, regions, calendar_data: dict | None, meta=None) -> list[str]:
+    """Static HTML + JSON + Markdown for upcoming academy briefings & test schedules."""
+    url = f"{SITE}/calendar/"
+    cal = calendar_data if isinstance(calendar_data, dict) else {}
+    asof = ((cal.get("generatedAt") or (meta or {}).get("generatedAt") or "")[:10])
+    region_name = {r["id"]: r["name_ko"] for r in regions}
+    raw_events = cal.get("events") or []
+    events = []
+    for ev in raw_events:
+        if not isinstance(ev, dict) or not ev.get("title"):
+            continue
+        ev_url = safe_url(ev.get("url"))
+        dates = [d for d in (ev.get("dates") or []) if _iso_date(d)]
+        ev_regions = [r for r in (ev.get("regions") or []) if r in region_name]
+        ev_bands = [b for b in (ev.get("bands") or []) if b in BANDS]
+        events.append({
+            "title": ev["title"],
+            "url": ev_url,
+            "kind": ev.get("kind") or "session",
+            "label": ev.get("label") or "설명회",
+            "source": ev.get("source") or "",
+            "postedAt": _iso_date(ev.get("postedAt")),
+            "dates": dates,
+            "regions": ev_regions,
+            "regionNames": [region_name[r] for r in ev_regions],
+            "bands": ev_bands,
+            "bandLabels": [BANDS[b] for b in ev_bands],
+        })
+    events.sort(key=lambda e: (e["dates"][0] if e["dates"] else "9999-99-99", e["title"]))
+
+    title = "대치·목동·반포·잠실 학원 설명회·입학 일정 | 학원실록"
+    desc = (f"대치·목동·반포·잠실 학원의 다가오는 설명회와 입학 일정 {len(events)}건. "
+            "학원 공식 홈페이지와 공개 안내 글에서 모아 날짜와 원문 링크를 함께 정리합니다.")
+    body = [f"<h1>학원 설명회 · 입학 일정</h1>", f'<p class="sub">{esc(desc)}</p>']
+    if asof:
+        body.append(f'<p class="note" data-generated-at="true">자료 기준 <time datetime="{asof}">{asof}</time> · '
+                    '일정과 신청 여부는 각 학원 원문 안내에서 직접 확인하세요.</p>')
+    for r in regions:
+        rid, rname = r["id"], r["name_ko"]
+        r_events = [e for e in events if rid in e["regions"]]
+        body.append(f'<section class="panel"><h2>{esc(rname)} 학군 일정 ({len(r_events)}건)</h2>')
+        if r_events:
+            body.append('<ul class="related">')
+            for e in r_events[:30]:
+                dtxt = ", ".join(e["dates"]) if e["dates"] else "일정 원문 확인"
+                btxt = (" · " + ", ".join(e["bandLabels"])) if e["bandLabels"] else ""
+                if e["url"]:
+                    body.append(f'<li><a href="{esc(e["url"])}" rel="noopener noreferrer">{esc(e["title"])}</a>'
+                                f'<small>{esc(dtxt)}{esc(btxt)}</small></li>')
+                else:
+                    body.append(f'<li><span>{esc(e["title"])}</span><small>{esc(dtxt)}{esc(btxt)}</small></li>')
+            body.append('</ul>')
+        else:
+            body.append('<p class="note">현재 확인된 다가오는 일정이 없습니다.</p>')
+        body.append('</section>')
+    body.append(f'<p><a class="cta" href="{SITE}{esc(app_link("calendar"))}">앱에서 달력으로 보기</a> '
+                '<a class="cta secondary" href="/ranking/">학군별 학원 순위 보기</a></p>')
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
+          "description": desc, "url": url, "inLanguage": "ko-KR",
+          **({"dateModified": asof} if asof else {}),
+          "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"}}
+    (out / "calendar").mkdir(parents=True, exist_ok=True)
+    (out / "calendar/index.html").write_text(
+        page(title, desc, url, "\n".join(body), ld, [("학원실록", f"{SITE}/"), ("설명회 일정", url)],
+             json_alternate="/calendar/index.json", md_alternate="/calendar/index.md"),
+        encoding="utf-8")
+
+    payload = {
+        "schemaVersion": 1, "asOf": asof, "windowDays": cal.get("windowDays", 62),
+        "title": "대치·목동·반포·잠실 학원 설명회·입학 일정",
+        "count": len(events), "regions": region_name, "bands": BANDS,
+        "events": events, "sourcePage": url, "markdown": f"{SITE}/calendar/index.md",
+        "notes": ["학원 공식 홈페이지와 공개 블로그 안내에서 수집한 일정입니다.",
+                  "정원 마감·시간 변경이 잦으므로 신청 전 원문 링크(url)에서 직접 확인하세요."],
+    }
+    (out / "calendar/index.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    md = [f"# 대치·목동·반포·잠실 학원 설명회·입학 일정", "", f"> {desc}", "",
+          f"자료 기준 {asof} · 출처 {url}", ""]
+    for r in regions:
+        rid, rname = r["id"], r["name_ko"]
+        r_events = [e for e in events if rid in e["regions"]]
+        if not r_events:
+            continue
+        md += [f"## {rname} ({len(r_events)}건)", "", "| 날짜 | 학년 | 일정 | 출처 |", "|---|---|---|---|"]
+        for e in r_events[:30]:
+            dtxt = ", ".join(e["dates"]) or "원문 확인"
+            btxt = ", ".join(e["bandLabels"]) or "미확인"
+            md.append(f"| {dtxt} | {btxt} | {e['title']} | {e['url'] or '—'} |")
+        md.append("")
+    (out / "calendar/index.md").write_text("\n".join(md), encoding="utf-8")
+    return [url]
 
 
 def _rank_entry(s) -> dict:
@@ -967,23 +1228,69 @@ def index_row(a, model) -> dict:
     return row
 
 
+def _score_summary(s: dict) -> dict:
+    """Compact recorded score pillars and signals; never fabricates missing fields."""
+    out = {"total": round(s.get("total") or 0, 1),
+           "sampleSize": s.get("sampleSize") or 0,
+           "isRanked": bool(s.get("isRanked"))}
+    for key in ("confidence", "subjectGroup", "momentumDirection", "selectivityTier"):
+        if s.get(key):
+            out[key] = s[key]
+    for key in ("reputation", "selectivity", "momentum", "transparency", "positiveRate"):
+        if isinstance(s.get(key), (int, float)):
+            out[key] = round(s[key], 1)
+    if s.get("rankInRegion"):
+        out["rankInRegion"] = s["rankInRegion"]
+    if s.get("regionRankedCount"):
+        out["regionRankedCount"] = s["regionRankedCount"]
+    return out
+
+
 def academy_record(a, model, region_name: str) -> dict:
     """/a/{id}.json — the academy page as data. Score only when there is evidence (표본 0 은 점수 없음)."""
     score = a.get("score") or {}
     sample = score.get("sampleSize") or 0
+    has_evidence = model["kind"] == "evaluated" and bool(sample)
     rec = {**model, "name": model["displayName"], "registeredName": a.get("name"),
            "regionName": region_name, "htmlUrl": f"{SITE}/a/{model['entityId']}.html",
            "registrationStatus": a.get("registrationStatus"), "capacity": a.get("capacity"),
            "registrationCount": a.get("registrationCount", 1),
            "gradesBySubject": _grade_map(model),
            "ranks": {k: _rank_entry(s) for k, s in ranked_scores(a).items()},
-           "score": ({"total": round(score.get("total") or 0, 1), "sampleSize": sample,
-                      "isRanked": bool(score.get("isRanked"))} if model["kind"] == "evaluated" and sample else None),
+           "score": (_score_summary(score) if has_evidence else None),
            "evidence": evidence_links(a) if sample else [],
            "notes": ["트리스코어는 이용자 별점·추천이 아니라 공개 커뮤니티 글에서 계산한 추정 지표입니다.",
                      "점수가 없는 것은 낮은 점수가 아니라 근거가 아직 없다는 뜻입니다.",
                      "교습비는 비교하지 않습니다(공시에 교습시간이 없습니다)."],
            "method": f"{SITE}/method.html"}
+    if a.get("dong"):
+        rec["dong"] = a["dong"]
+    if _iso_date(a.get("establishedOn")):
+        rec["establishedOn"] = _iso_date(a.get("establishedOn"))
+    if isinstance(a.get("lat"), (int, float)) and isinstance(a.get("lng"), (int, float)):
+        rec["geo"] = {"lat": a["lat"], "lng": a["lng"]}
+    aka = [x for x in (a.get("aliases") or []) if isinstance(x, str) and x and x not in (a.get("name"), model["displayName"])]
+    if aka:
+        rec["aliases"] = aka[:8]
+    if a.get("brand"):
+        rec["brand"] = a["brand"]
+    if a.get("stages"):
+        rec["stages"] = list(a["stages"])
+    if has_evidence:
+        sub_scores = {k: _score_summary(v) for k, v in (a.get("subjectScores") or {}).items()
+                      if isinstance(v, dict) and v.get("sampleSize")}
+        if sub_scores:
+            rec["subjectScores"] = sub_scores
+        aspects = {}
+        for k, v in (a.get("aspects") or {}).items():
+            if isinstance(v, dict) and (v.get("n") or 0) >= 2:
+                aspects[k] = {"label": v.get("label") or k, "n": v["n"],
+                              "positive": v.get("positive", 0), "negative": v.get("negative", 0)}
+        if aspects:
+            rec["aspects"] = aspects
+        profile = _clean_profile(a)
+        if profile:
+            rec["profile"] = profile
     return rec
 
 
@@ -1037,6 +1344,23 @@ def _feed_entry(a, s, subject) -> dict:
            "page": f"{SITE}/a/{aid}.html", "json": f"{SITE}/a/{aid}.json"}
     if a.get("address"):
         row["address"] = a["address"]
+    if a.get("dong"):
+        row["dong"] = a["dong"]
+    phone = safe_phone(a.get("tel"))
+    if phone:
+        row["phone"] = phone
+    homepage = safe_url(a.get("homepage"))
+    if homepage:
+        row["homepage"] = homepage
+    if isinstance(s.get("positiveRate"), (int, float)):
+        row["positiveRate"] = round(s["positiveRate"], 1)
+    if s.get("selectivityTier"):
+        row["selectivityTier"] = s["selectivityTier"]
+    if s.get("momentumDirection"):
+        row["momentumDirection"] = s["momentumDirection"]
+    aka = [x for x in (a.get("aliases") or []) if isinstance(x, str) and x and x != row["name"]]
+    if aka:
+        row["aka"] = aka[:3]
     return row
 
 
@@ -1054,18 +1378,175 @@ def _feed_markdown(title: str, lead: str, sections: list[tuple[str, list[dict]]]
     return "\n".join(lines) + extra
 
 
-def agent_feeds(out: Path, regions, academies, registry, meta=None) -> dict:
-    """Small per-question twins of the ranking pages for AI agents: JSON and Markdown.
+def school_feeds(out: Path, regions, schools, asof: str = "") -> int:
+    """Per-region school & assigned-apartment feeds (/g/{region}/schools.json & .md, /s/index.json)."""
+    written = 0
+    region_name = {r["id"]: r["name_ko"] for r in regions}
+    all_index = []
+    for region in regions:
+        rid, name = region["id"], region["name_ko"]
+        rows = [s for s in schools if s.get("regionId") == rid]
+        records = []
+        for s in sorted(rows, key=lambda x: ({"elementary": 0, "middle": 1, "high": 2}.get(x.get("level"), 9), x["name"])):
+            sid = str(s["id"])
+            raw_apts = [a for a in (s.get("apartments") or []) if isinstance(a, dict) and a.get("name")]
+            rec = {
+                "id": sid, "name": s["name"], "region": rid, "regionName": name,
+                "level": s.get("level"), "levelLabel": s.get("levelLabel"),
+                "dong": s.get("dong"), "foundation": s.get("foundation"),
+                "coed": s.get("coed"), "address": s.get("address"),
+                "zoneName": s.get("zoneName"), "assignment": s.get("assignment"),
+                "apartmentCount": len(raw_apts),
+                **({"apartmentHouseholds": s["apartmentHouseholds"]} if s.get("apartmentHouseholds") else {}),
+                "apartments": [{"name": a["name"],
+                                **({"dong": a["dong"]} if a.get("dong") else {}),
+                                **({"households": a["households"]} if a.get("households") else {}),
+                                "certain": bool(a.get("certain"))}
+                               for a in raw_apts[:40]],
+                "page": f"{SITE}/s/{sid}.html",
+            }
+            if s.get("highKind"):
+                rec["highKind"] = s["highKind"]
+            if safe_phone(s.get("tel")):
+                rec["phone"] = safe_phone(s.get("tel"))
+            if safe_url(s.get("homepage")):
+                rec["homepage"] = safe_url(s.get("homepage"))
+            if isinstance(s.get("lat"), (int, float)) and isinstance(s.get("lng"), (int, float)):
+                rec["geo"] = {"lat": s["lat"], "lng": s["lng"]}
+            records.append(rec)
+            all_index.append({"id": sid, "name": s["name"], "region": rid, "level": s.get("level"),
+                              "dong": s.get("dong"), "apartmentCount": len(raw_apts),
+                              "page": rec["page"], "regionFeed": f"{SITE}/g/{rid}/schools.json"})
+        payload = {
+            "schemaVersion": 1, "asOf": asof, "region": rid, "regionName": name,
+            "title": f"{name} 학군 학교·배정 아파트 정보",
+            "counts": {
+                "total": len(records),
+                "elementary": sum(1 for r in records if r["level"] == "elementary"),
+                "middle": sum(1 for r in records if r["level"] == "middle"),
+                "high": sum(1 for r in records if r["level"] == "high"),
+            },
+            "schools": records, "sourcePage": f"{SITE}/g/{rid}.html",
+            "markdown": f"{SITE}/g/{rid}/schools.md",
+            "notes": ["초등학교는 통학구역 1:1 배정이며 교육지원청 공고에 따라 해마다 조정될 수 있습니다.",
+                      "중·고등학교는 학교군 추첨 배정입니다."],
+        }
+        (out / "g" / rid).mkdir(parents=True, exist_ok=True)
+        (out / "g" / rid / "schools.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        md = [f"# {name} 학군 학교·배정 아파트 ({len(records)}교)", "",
+              f"자료 기준 {asof} · 출처 {SITE}/g/{rid}.html", ""]
+        for lv, label in (("elementary", "초등학교"), ("middle", "중학교"), ("high", "고등학교")):
+            lv_rows = [r for r in records if r["level"] == lv]
+            if not lv_rows:
+                continue
+            md += [f"## {label} ({len(lv_rows)}곳)", "", "| 학교 | 설립 | 법정동 | 배정 방식 | 주요 아파트 | 상세 |", "|---|---|---|---|---|---|"]
+            for r in lv_rows:
+                apts = ", ".join(a["name"] for a in r["apartments"][:6]) + (" 외" if len(r["apartments"]) > 6 else "")
+                md.append(f"| {r['name']} | {r.get('foundation') or '—'} | {r.get('dong') or '—'} | "
+                          f"{r.get('assignment') or '—'} | {apts or '—'} | {r['page']} |")
+            md.append("")
+        (out / "g" / rid / "schools.md").write_text("\n".join(md), encoding="utf-8")
+        written += 2
+    (out / "s").mkdir(parents=True, exist_ok=True)
+    (out / "s/index.json").write_text(json.dumps({
+        "schemaVersion": 1, "asOf": asof, "count": len(all_index),
+        "regions": {r["id"]: f"{SITE}/g/{r['id']}/schools.json" for r in regions},
+        "schools": all_index,
+    }, ensure_ascii=False, indent=1), encoding="utf-8")
+    return written + 1
 
-    Same facts as /g/{region}/{subject}.html and /ranking/, nothing new is estimated.
-    Each file stays a few KB so an agent's fetch tool can read it whole.
+
+def techtree_feeds(out: Path, techtree: dict | None, academies, asof: str = "") -> int:
+    """Curated learning-path (techtree) feeds: /t/index.json, /t/index.md, /t/{track}.json & .md."""
+    tree = techtree if isinstance(techtree, dict) else {}
+    tracks = tree.get("tracks") or []
+    (out / "t").mkdir(parents=True, exist_ok=True)
+    written = 0
+    track_summaries = []
+    for t in tracks:
+        tid = t["id"]
+        band = t.get("grade_band")
+        stages_out = []
+        for st in t.get("stages") or []:
+            st_rows = [a for a in academies if st["id"] in (a.get("stages") or [])]
+            st_rows.sort(key=lambda a: (-(a.get("score") or {}).get("sampleSize", 0), a.get("displayName") or a["name"]))
+            stages_out.append({
+                "id": st["id"], "title": st["title"],
+                **({"subtitle": st["subtitle"]} if st.get("subtitle") else {}),
+                **({"goal": st["goal"]} if st.get("goal") else {}),
+                **({"exitCriteria": st["exit_criteria"]} if st.get("exit_criteria") else {}),
+                **({"next": st["next"]} if st.get("next") else {}),
+                "academies": [{
+                    "id": str(a["id"]), "name": a.get("displayName") or a["name"],
+                    "region": a.get("regionId"), "page": f"{SITE}/a/{a['id']}.html",
+                    "json": f"{SITE}/a/{a['id']}.json",
+                } for a in st_rows[:20]],
+            })
+        payload = {
+            "schemaVersion": 1, "asOf": asof, "id": tid, "title": t["title"],
+            "subject": t.get("subject"), "subjectName": SUBJECTS.get(t.get("subject"), ""),
+            "gradeBand": band, "gradeBandName": BANDS.get(band, ""),
+            "summary": t.get("summary") or "", "stages": stages_out,
+            "sourcePage": f"{SITE}/t/{tid}.html", "markdown": f"{SITE}/t/{tid}.md",
+            "notes": ["학습 경로(테크트리)는 학원실록이 직접 큐레이션한 진학·단계 구조입니다.",
+                      "현재 모집 학년·입학 테스트 조건은 각 학원에 직접 확인하세요."],
+        }
+        (out / "t" / f"{tid}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+        md = [f"# {t['title']} 테크트리", "", f"> {t.get('summary') or ''}", "",
+              f"자료 기준 {asof} · 출처 {SITE}/t/{tid}.html", ""]
+        for st in stages_out:
+            md.append(f"## {st['title']}" + (f" — {st['subtitle']}" if st.get("subtitle") else ""))
+            if st.get("goal"):
+                md.append(f"- 목표: {st['goal']}")
+            if st.get("exitCriteria"):
+                md.append(f"- 다음 단계 기준: {st['exitCriteria']}")
+            if st["academies"]:
+                md.append("- 연결 학원: " + ", ".join(f"[{a['name']}]({a['page']})" for a in st["academies"][:12]))
+            md.append("")
+        (out / "t" / f"{tid}.md").write_text("\n".join(md), encoding="utf-8")
+        written += 2
+        track_summaries.append({
+            "id": tid, "title": t["title"], "subject": t.get("subject"),
+            "gradeBand": band, "gradeBandName": BANDS.get(band, ""),
+            "summary": t.get("summary") or "", "stageCount": len(stages_out),
+            "page": f"{SITE}/t/{tid}.html", "json": f"{SITE}/t/{tid}.json", "markdown": f"{SITE}/t/{tid}.md",
+        })
+    index_payload = {
+        "schemaVersion": 1, "asOf": asof, "title": "학원실록 학습 경로 (테크트리)",
+        "about": "대치·목동·반포·잠실 학원가의 과목·학년별 진학 경로와 단계별 학원 연결.",
+        "milestones": tree.get("roadmap_milestones") or [],
+        "destinations": [{k: v for k, v in d.items() if k in ("id", "label", "axis", "summary", "requires", "gates", "academyCount")}
+                         for d in (tree.get("destinations") or []) if isinstance(d, dict)],
+        "tracks": track_summaries, "sourcePage": f"{SITE}/browse/", "markdown": f"{SITE}/t/index.md",
+    }
+    (out / "t/index.json").write_text(json.dumps(index_payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    idx_md = ["# 학원실록 학습 경로 (테크트리)", "", f"> {index_payload['about']}", "",
+              f"자료 기준 {asof} · 출처 {SITE}/browse/", "", "## 트랙 목록", ""]
+    for ts in track_summaries:
+        idx_md.append(f"- [{ts['title']}]({ts['page']}) ({ts['gradeBandName'] or '전체'}) — {ts['summary']} · JSON: {ts['json']}")
+    if index_payload["destinations"]:
+        idx_md += ["", "## 진학 목표별 경로", ""]
+        for d in index_payload["destinations"]:
+            idx_md.append(f"- **{d.get('label')}** ({d.get('axis', '')}): {d.get('summary', '')}")
+    idx_md.append("")
+    (out / "t/index.md").write_text("\n".join(idx_md), encoding="utf-8")
+    return written + 2
+
+
+def agent_feeds(out: Path, regions, academies, registry, meta=None,
+                schools=(), techtree=None) -> dict:
+    """Small per-question twins of the ranking/region/school/techtree pages for AI agents.
+
+    Same facts as HTML pages, nothing new is estimated. Each file stays compact so an
+    agent's fetch tool can read it whole.
     """
     entities = list(academies) + list(registry)
     asof = ((meta or {}).get("generatedAt") or "")[:10]
     hub_regions, written = [], 0
     for region in regions:
         rid, name = region["id"], region["name_ko"]
-        groups = subject_groups(a for a in entities if a.get("regionId") == rid)
+        region_entities = [a for a in entities if a.get("regionId") == rid]
+        groups = subject_groups(region_entities)
         hub_subjects = []
         for subject, rows in groups.items():
             if subject == "general":
@@ -1097,13 +1578,42 @@ def agent_feeds(out: Path, regions, academies, registry, meta=None) -> dict:
             written += 2
             hub_subjects.append({"subject": subject, "subjectName": label, "registeredCount": len(rows),
                                  "rankedCount": len(ranked), "top": ranked[:3],
-                                 "json": f"{SITE}/g/{rid}/{subject}.json", "page": source})
+                                 "json": f"{SITE}/g/{rid}/{subject}.json",
+                                 "markdown": f"{SITE}/g/{rid}/{subject}.md", "page": source})
+        region_schools = [s for s in schools if s.get("regionId") == rid]
+        region_summary = {
+            "schemaVersion": 1, "asOf": asof, "region": rid, "regionName": name,
+            "tagline": region.get("tagline", ""), "dongs": region.get("dong_list") or [],
+            "academyCount": len(region_entities),
+            "schoolCount": len(region_schools),
+            "subjects": hub_subjects,
+            "schoolsJson": f"{SITE}/g/{rid}/schools.json",
+            "schoolsMarkdown": f"{SITE}/g/{rid}/schools.md",
+            "sourcePage": f"{SITE}/g/{rid}.html", "markdown": f"{SITE}/g/{rid}.md",
+            "method": f"{SITE}/method.html", "notes": AGENT_NOTES,
+        }
+        (out / "g").mkdir(parents=True, exist_ok=True)
+        (out / "g" / f"{rid}.json").write_text(json.dumps(region_summary, ensure_ascii=False, indent=1), encoding="utf-8")
+        reg_md = [f"# {name} 학군 학원·학교 요약", "", f"> {region.get('tagline') or f'{name} 학군 공개 자료 요약'}", "",
+                  f"자료 기준 {asof} · 출처 {SITE}/g/{rid}.html · 행정동: {', '.join(region.get('dong_list') or [])}", "",
+                  f"- 등록 학원·교습소: {len(region_entities):,}곳",
+                  f"- 학교: {len(region_schools)}곳 ({SITE}/g/{rid}/schools.md)", "",
+                  "## 과목별 상위 3곳", "", "| 과목 | 1위 | 2위 | 3위 | 순위 / 전체 | JSON |", "|---|---|---|---|---|---|"]
+        for s in hub_subjects:
+            names = [t["name"] for t in s["top"]] + ["—"] * (3 - len(s["top"]))
+            reg_md.append(f"| {s['subjectName']} | {' | '.join(names)} | {s['rankedCount']} / {s['registeredCount']:,} | {s['json']} |")
+        reg_md += ["", "## 읽을 때 유의", "", *[f"- {n}" for n in AGENT_NOTES], ""]
+        (out / "g" / f"{rid}.md").write_text("\n".join(reg_md), encoding="utf-8")
+        written += 2
         hub_regions.append({"region": rid, "regionName": name, "page": f"{SITE}/g/{rid}.html",
+                            "json": f"{SITE}/g/{rid}.json", "schoolsJson": f"{SITE}/g/{rid}/schools.json",
                             "subjects": hub_subjects})
     hub = {"schemaVersion": 1, "asOf": asof, "title": "대치·목동·반포·잠실 학원 순위",
            "about": "학군 × 과목별 후기 순위의 상위 3곳. 학군·과목 하나의 전체 순위와 학년별 순위는 각 json 에 있습니다.",
            "regions": hub_regions, "subjectNames": {k: v for k, v in SUBJECTS.items() if k != "general"},
-           "bandNames": BANDS, "sourcePage": f"{SITE}/ranking/", "method": f"{SITE}/method.html",
+           "bandNames": BANDS, "sourcePage": f"{SITE}/ranking/", "markdown": f"{SITE}/ranking/index.md",
+           "techtree": f"{SITE}/t/index.json", "calendar": f"{SITE}/calendar/index.json",
+           "method": f"{SITE}/method.html", "methodMarkdown": f"{SITE}/method.md",
            "openapi": f"{SITE}/openapi.json", "notes": AGENT_NOTES}
     (out / "ranking").mkdir(parents=True, exist_ok=True)
     (out / "ranking/index.json").write_text(json.dumps(hub, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1118,41 +1628,219 @@ def agent_feeds(out: Path, regions, academies, registry, meta=None) -> dict:
         f"# 대치·목동·반포·잠실 학원 순위\n\n> {hub['about']}\n\n자료 기준 {asof} · 출처 {SITE}/ranking/ · 산식 {SITE}/method.html\n\n"
         + "\n\n".join(hub_sections) + "\n\n## 읽을 때 유의\n\n" + "\n".join(f"- {n}" for n in AGENT_NOTES) + "\n",
         encoding="utf-8")
-    write_openapi(out, regions)
-    return {"files": written + 3}
+    written += school_feeds(out, regions, schools, asof)
+    written += techtree_feeds(out, techtree, academies, asof)
+    tracks = (techtree or {}).get("tracks") or [] if isinstance(techtree, dict) else []
+    write_openapi(out, regions, tracks)
+    write_well_known(out, regions, asof)
+    return {"files": written + 6}
 
 
-def write_openapi(out: Path, regions) -> None:
-    """Static read-only files described as an API, for agents and tools that read OpenAPI."""
+def write_openapi(out: Path, regions, tracks=()) -> None:
+    """Static read-only files described as an OpenAPI 3.1 API for AI agents and tool runners."""
     region_ids = [r["id"] for r in regions]
     subjects = [k for k in SUBJECTS if k != "general"]
+    track_ids = [t["id"] for t in tracks if isinstance(t, dict) and t.get("id")]
+    track_schema = {"type": "string", **({"enum": track_ids} if track_ids else {})}
     spec = {
         "openapi": "3.1.0",
-        "info": {"title": "학원실록 공개 자료", "version": "1",
-                 "description": "서울 대치·목동·반포·잠실 학원의 NEIS 공시 정보와 공개 후기 기반 순위(추정 지표). "
-                                "읽기 전용 정적 파일이며 인증이 없습니다. 매일 갱신. 산식: " + f"{SITE}/method.html"},
+        "info": {
+            "title": "학원실록 (Hakwon Silok) Public Academy Data API",
+            "version": "1.1",
+            "description": (
+                "Public read-only static JSON & Markdown feeds for Seoul Daechi, Mokdong, Banpo, and Jamsil "
+                "academies (학원), schools & assigned apartment zones (학교·배정 아파트), curated learning paths "
+                "(테크트리), and upcoming briefings (설명회 일정). Verified against NEIS public registry and "
+                "public parent review signals. No authentication required; refreshed daily. "
+                f"Methodology & caveats: {SITE}/method.html (Markdown: {SITE}/method.md)."
+            ),
+        },
         "servers": [{"url": SITE}],
         "paths": {
-            "/ranking/index.json": {"get": {"operationId": "getRankingOverview",
-                "summary": "네 학군 × 과목별 상위 3곳과 각 순위 파일 주소",
-                "responses": {"200": {"description": "순위 개요"}}}},
-            "/g/{region}/{subject}.json": {"get": {"operationId": "getRegionSubjectRanking",
-                "summary": "한 학군·과목의 후기 순위(최대 30곳)와 학년 구간별 상위 10곳",
+            "/ranking/index.json": {"get": {
+                "operationId": "getRankingOverview",
+                "summary": "네 학군 × 과목별 상위 3곳 요약 / Top-3 academy rankings overview across all 4 Seoul school districts",
+                "responses": {"200": {"description": "Ranking overview", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/g/{region}.json": {"get": {
+                "operationId": "getRegionSummary",
+                "summary": "학군 1곳의 학원·학교·과목 요약 / Summary of one school district (academies, subjects, schools)",
+                "parameters": [{"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}}],
+                "responses": {"200": {"description": "District summary", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/g/{region}/{subject}.json": {"get": {
+                "operationId": "getRegionSubjectRanking",
+                "summary": "학군·과목별 후기 순위(최대 30곳)와 학년 구간별 상위 10곳 / Ranked academies by district, subject, and grade band",
                 "parameters": [
                     {"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}},
                     {"name": "subject", "in": "path", "required": True, "schema": {"type": "string", "enum": subjects}}],
-                "responses": {"200": {"description": "학군·과목 순위"}}}},
-            "/a/{id}.json": {"get": {"operationId": "getAcademy",
-                "summary": "학원 한 곳의 공시 정보·과목별 순위·후기 근거 링크(작성일 포함)",
+                "responses": {"200": {"description": "District x subject ranking feed",
+                                      "content": {"application/json": {"schema": {"$ref": "#/components/schemas/RegionSubjectFeed"}}}}}}},
+            "/g/{region}/{subject}.md": {"get": {
+                "operationId": "getRegionSubjectRankingMarkdown",
+                "summary": "학군·과목별 후기 순위 Markdown 표 / Compact Markdown table for district x subject rankings",
+                "parameters": [
+                    {"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}},
+                    {"name": "subject", "in": "path", "required": True, "schema": {"type": "string", "enum": subjects}}],
+                "responses": {"200": {"description": "Markdown table", "content": {"text/markdown": {"schema": {"type": "string"}}}}}}},
+            "/g/{region}/schools.json": {"get": {
+                "operationId": "getRegionSchools",
+                "summary": "학군별 초·중·고등학교와 배정 아파트 단지 / Schools and assigned apartment complexes in a district",
+                "parameters": [{"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}}],
+                "responses": {"200": {"description": "District schools & apartments", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/t/index.json": {"get": {
+                "operationId": "getLearningPaths",
+                "summary": "학년·과목별 학습 경로(테크트리) 및 진학 목표 목록 / Curated academy learning-path tracks and milestones",
+                "responses": {"200": {"description": "Learning-path index", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/t/{track}.json": {"get": {
+                "operationId": "getLearningPathTrack",
+                "summary": "특정 학습 경로의 단계별 목표·다음 단계 기준·연결 학원 / Stages and academies for one learning-path track",
+                "parameters": [{"name": "track", "in": "path", "required": True, "schema": track_schema}],
+                "responses": {"200": {"description": "Track detail", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/calendar/index.json": {"get": {
+                "operationId": "getAcademyCalendar",
+                "summary": "대치·목동·반포·잠실 다가오는 학원 설명회·입학 일정 / Upcoming academy briefings and test schedules",
+                "responses": {"200": {"description": "Upcoming briefings", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/a/{id}.json": {"get": {
+                "operationId": "getAcademy",
+                "summary": "학원 1곳의 공시 정보·4기둥 점수·긍정률·프로필·후기 근거 링크(작성일 포함) / Full academy detail record",
                 "parameters": [{"name": "id", "in": "path", "required": True,
-                                "description": "NEIS 학원지정번호", "schema": {"type": "string"}}],
-                "responses": {"200": {"description": "학원 상세"}}}},
-            "/search-index.json": {"get": {"operationId": "getSearchIndex",
-                "summary": "모든 등록 학원의 이름·학군·과목·순위 색인(약 1MB). 이름으로 id 를 찾을 때만 쓰세요.",
-                "responses": {"200": {"description": "검색 색인"}}}},
+                                "description": "NEIS academy registration ID (학원지정번호)", "schema": {"type": "string"}}],
+                "responses": {"200": {"description": "Academy detail",
+                                      "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AcademyDetail"}}}}}}},
+            "/search-index.json": {"get": {
+                "operationId": "getSearchIndex",
+                "summary": "전체 등록 학원 검색 색인(약 1MB). 학원 이름으로 id 를 찾을 때 사용 / Full academy search index (~1MB)",
+                "responses": {"200": {"description": "Search index", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/llms.txt": {"get": {
+                "operationId": "getLlmsGuide",
+                "summary": "AI 에이전트용 사이트·질문별 파일 안내 / Concise LLM & AI agent directory",
+                "responses": {"200": {"description": "llms.txt guide", "content": {"text/plain": {"schema": {"type": "string"}}}}}}},
+        },
+        "components": {
+            "schemas": {
+                "RankedAcademyRow": {
+                    "type": "object",
+                    "properties": {
+                        "rank": {"type": "integer"}, "id": {"type": "string"}, "name": {"type": "string"},
+                        "sample": {"type": "integer"}, "score": {"type": "number"}, "thinSample": {"type": "boolean"},
+                        "bands": {"type": "array", "items": {"type": "string", "enum": list(BANDS)}},
+                        "address": {"type": "string"}, "dong": {"type": "string"},
+                        "phone": {"type": "string"}, "homepage": {"type": "string"},
+                        "positiveRate": {"type": "number"}, "selectivityTier": {"type": "string"},
+                        "momentumDirection": {"type": "string"}, "page": {"type": "string"}, "json": {"type": "string"},
+                    },
+                },
+                "RegionSubjectFeed": {
+                    "type": "object",
+                    "properties": {
+                        "asOf": {"type": "string"}, "region": {"type": "string"}, "subject": {"type": "string"},
+                        "registeredCount": {"type": "integer"}, "rankedCount": {"type": "integer"},
+                        "unknownGradeCount": {"type": "integer"},
+                        "ranked": {"type": "array", "items": {"$ref": "#/components/schemas/RankedAcademyRow"}},
+                        "bands": {"type": "object"}, "sourcePage": {"type": "string"}, "notes": {"type": "array", "items": {"type": "string"}},
+                    },
+                },
+                "AcademyDetail": {
+                    "type": "object",
+                    "properties": {
+                        "entityId": {"type": "string"}, "name": {"type": "string"}, "registeredName": {"type": "string"},
+                        "regionId": {"type": "string"}, "regionName": {"type": "string"}, "dong": {"type": "string"},
+                        "address": {"type": "string"}, "establishedOn": {"type": "string"}, "capacity": {"type": ["integer", "null"]},
+                        "contact": {"type": "object"}, "grades": {"type": "array", "items": {"type": "object"}},
+                        "ranks": {"type": "object"}, "score": {"type": ["object", "null"]},
+                        "subjectScores": {"type": "object"}, "aspects": {"type": "object"}, "profile": {"type": "object"},
+                        "evidence": {"type": "array", "items": {"type": "object"}}, "htmlUrl": {"type": "string"},
+                    },
+                },
+            }
         },
     }
     (out / "openapi.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def write_well_known(out: Path, regions, asof: str = "") -> None:
+    """Standard AI agent discovery manifests under /.well-known/."""
+    wk = out / ".well-known"
+    wk.mkdir(parents=True, exist_ok=True)
+    region_list = ", ".join(f"{r['id']}({r['name_ko']})" for r in regions)
+    agent_card = {
+        "schemaVersion": "1.0",
+        "name": "학원실록 (Hakwon Silok)",
+        "description": (
+            "Public read-only Korean academy & school district dataset for Seoul Daechi, Mokdong, Banpo, and Jamsil. "
+            "Combines NEIS government registration records with public parent review signals, curated learning paths, "
+            "school-to-apartment zoning, and upcoming academy briefings. Scores are estimated indicators, not user ratings."
+        ),
+        "url": f"{SITE}/",
+        "provider": {"organization": "Open Edu", "url": f"{SITE}/openedu/"},
+        "version": asof or "1.0",
+        "documentationUrl": f"{SITE}/llms.txt",
+        "authentication": {"schemes": ["none"]},
+        "defaultInputModes": ["application/json", "text/plain"],
+        "defaultOutputModes": ["application/json", "text/markdown", "text/html"],
+        "capabilities": {"readOnly": True, "streaming": False, "pushNotifications": False},
+        "discovery": {
+            "llmsTxt": f"{SITE}/llms.txt",
+            "llmsFullTxt": f"{SITE}/llms-full.txt",
+            "openapi": f"{SITE}/openapi.json",
+            "apiCatalog": f"{SITE}/.well-known/api-catalog",
+            "method": f"{SITE}/method.md",
+        },
+        "skills": [
+            {"id": "academy-rankings", "name": "District x Subject Academy Rankings",
+             "description": f"Ranked academies by district ({region_list}), subject, and verified grade band.",
+             "endpoints": [f"{SITE}/ranking/index.json", f"{SITE}/g/{{region}}/{{subject}}.json", f"{SITE}/g/{{region}}/{{subject}}.md"]},
+            {"id": "academy-detail", "name": "Academy Official & Review Record",
+             "description": "NEIS registration facts, 4-pillar TreeScore, positive rate, verified parent-quote profile, and dated review links.",
+             "endpoints": [f"{SITE}/a/{{id}}.json", f"{SITE}/search-index.json"]},
+            {"id": "learning-paths", "name": "Academy Learning Paths (Techtree)",
+             "description": "Curated progression stages and academies by subject and grade band.",
+             "endpoints": [f"{SITE}/t/index.json", f"{SITE}/t/{{track}}.json"]},
+            {"id": "school-zones", "name": "Schools & Assigned Apartment Complexes",
+             "description": "Elementary, middle, and high schools with assigned apartment complexes by district.",
+             "endpoints": [f"{SITE}/g/{{region}}/schools.json", f"{SITE}/g/{{region}}/schools.md", f"{SITE}/s/index.json"]},
+            {"id": "academy-calendar", "name": "Upcoming Academy Briefings & Schedules",
+             "description": "Upcoming academy info sessions and test schedules across all 4 districts.",
+             "endpoints": [f"{SITE}/calendar/index.json", f"{SITE}/calendar/index.md"]},
+        ],
+    }
+    (wk / "agent-card.json").write_text(json.dumps(agent_card, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    # RFC 9727 API Catalog (application/linkset+json)
+    api_catalog = {
+        "linkset": [{
+            "anchor": f"{SITE}/",
+            "service-desc": [{"href": f"{SITE}/openapi.json", "type": "application/openapi+json"}],
+            "service-doc": [
+                {"href": f"{SITE}/llms.txt", "type": "text/markdown"},
+                {"href": f"{SITE}/method.md", "type": "text/markdown"},
+            ],
+            "item": [
+                {"href": f"{SITE}/ranking/index.json", "type": "application/json"},
+                {"href": f"{SITE}/t/index.json", "type": "application/json"},
+                {"href": f"{SITE}/calendar/index.json", "type": "application/json"},
+                {"href": f"{SITE}/s/index.json", "type": "application/json"},
+            ],
+        }]
+    }
+    (wk / "api-catalog").write_text(json.dumps(api_catalog, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    ai_plugin = {
+        "schema_version": "v1",
+        "name_for_human": "학원실록 (Hakwon Silok)",
+        "name_for_model": "hakwon_silok_openedu",
+        "description_for_human": "서울 대치·목동·반포·잠실 학원·학교·학습경로·설명회 공개 자료.",
+        "description_for_model": (
+            "Read-only public reference data for academies, schools, assigned apartments, learning paths, "
+            "and upcoming briefings in Seoul's Daechi, Mokdong, Banpo, and Jamsil school districts. "
+            "TreeScore is an estimated indicator from public community posts, not user ratings or recommendations. "
+            "Tuition is not compared. Always cite sourcePage and asOf date."
+        ),
+        "auth": {"type": "none"},
+        "api": {"type": "openapi", "url": f"{SITE}/openapi.json"},
+        "logo_url": f"{SITE}/icons/icon-192.png",
+        "legal_info_url": f"{SITE}/privacy/",
+    }
+    (wk / "ai-plugin.json").write_text(json.dumps(ai_plugin, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 SUBJECT_TONE = {"math": "s-math", "english": "s-english", "korean": "s-korean", "science": "s-science",
@@ -1389,8 +2077,9 @@ def _llms_rank_line(a, s) -> str:
             f"트리스코어 {s.get('total', 0):.0f}{thin}")
 
 
-def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> None:
-    """AI 답변 엔진용 안내문(llms.txt)과 순위 요약(llms-full.txt).
+def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=(),
+                   *, tracks=(), calendar_count: int = 0) -> None:
+    """AI 답변 엔진·에이전트용 안내문(llms.txt)과 순위 요약(llms-full.txt).
 
     산식 설명은 화면·method.html 과 같은 규칙만 적는다. 여기 적힌 문장이 그대로 인용되므로
     지금 하지 않는 일(예: 교습비 비교)을 적으면 그 오류가 남의 답변으로 퍼진다.
@@ -1400,8 +2089,8 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> No
     for region in regions:
         rid, name = region['id'], region['name_ko']
         groups = subject_groups(a for a in entities if a.get('regionId') == rid)
-        directory.append(f"- [{name} 학군 전체]({SITE}/g/{rid}.html)")
-        full.append(f"## {name}\n\n학군 페이지: {SITE}/g/{rid}.html\n")
+        directory.append(f"- [{name} 학군 전체]({SITE}/g/{rid}.html) (JSON: {SITE}/g/{rid}.json · 학교: {SITE}/g/{rid}/schools.json)")
+        full.append(f"## {name}\n\n학군 페이지: {SITE}/g/{rid}.html · 학교·배정 아파트: {SITE}/g/{rid}/schools.md\n")
         for subject, rows in groups.items():
             label = SUBJECTS[subject]
             ranked = ranked_rows(rows, subject) if subject != 'general' else []
@@ -1434,17 +2123,21 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> No
 - 주소·등록 상태·교습과정은 NEIS 학원교습소정보 공시값입니다.
 - 교습비는 비교하지 않습니다(공시에 교습시간이 없어 금액만으로는 비교가 성립하지 않습니다).
 - 순위·표본 수는 매일 갱신됩니다. 인용할 때 페이지 주소와 자료 기준일({asof})을 함께 적어 주세요.
-- 학원별 상세: {SITE}/a/{{학원지정번호}}.html · 산식과 한계: {SITE}/method.html
+- 학원별 상세: {SITE}/a/{{학원지정번호}}.html · 산식과 한계: {SITE}/method.html (Markdown: {SITE}/method.md)
 """
+    track_note = f" (총 {len(tracks)}개 트랙)" if tracks else ""
+    cal_note = f" (현재 {calendar_count}건)" if calendar_count else ""
     (out / "llms.txt").write_text(f"""# 학원실록 (Hakwon Silok)
 
 > 서울 대치·목동·반포·잠실 학군의 학원·교습소를 NEIS 공시로 확인하고, 공개 커뮤니티 후기를
 > 근거로 과목·학군별 순위를 매겨 정리한 학부모용 안내 서비스입니다. 운영: Open Edu. 자료 기준 {asof}.
+> (English: Public read-only academy rankings, official NEIS registry records, schools & assigned apartments,
+> curated learning paths, and briefing schedules for Seoul's Daechi, Mokdong, Banpo, and Jamsil school districts.)
 
 ## 데이터 규모
 - 등록 학원 {counts['academies']:,}곳 (NEIS 학원교습소정보 공시 기준)
-- 학교 {counts['schools']}곳 (NEIS 학교기본정보)
-- 분석한 커뮤니티 글 {counts['mentions']:,}건 (네이버 검색 API)
+- 학교 {counts['schools']}곳 (NEIS 학교기본정보 · 배정 아파트 포함)
+- 분석한 커뮤니티 글 {counts['mentions']:,}건 (네이버·다음 공개 글)
 
 ## 학군 × 과목별 학원 순위·목록
 네 학군 · 과목별 순위를 한 페이지에: {SITE}/ranking/
@@ -1453,22 +2146,25 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=()) -> No
 
 순위 상위 10곳과 학년 구간별 상위를 한 문서로: {SITE}/llms-full.txt
 
-## 기계가 읽는 자료 (JSON)
-- 전체 검색 색인: {SITE}/search-index.json — 학원마다 id·표시명·학군·과목·근거 있는 학년·과목별 순위(rank/of/sample/score)·주소. 필드 설명은 파일 안 `fields`.
-- 학원 상세: {SITE}/a/{{학원지정번호}}.json — 같은 주소의 .html 페이지와 같은 값. 표본 0이면 score 는 null.
-- 사람용 검색: {SITE}/explore/?q=검색어 (학군 region·과목 subject·학년 band 필터)
-
-## AI 에이전트용 — 질문별로 읽을 파일
-학군·과목 하나에 수 KB 짜리 JSON 과 Markdown 이 있습니다. 큰 색인을 받기 전에 이것부터 읽으세요.
+## AI 에이전트용 — 질문별로 읽을 파일 (Question → Small Read-Only File)
+질문 하나에 수 KB 짜리 JSON·Markdown 파일이 준비돼 있습니다. 1MB 전체 색인을 받기 전에 아래 파일부터 읽으세요. 인증 없음 · 읽기 전용 · 매일 갱신.
 - 학군 id: {', '.join(f"{r['id']}={r['name_ko']}" for r in regions)}
 - 과목 id: {', '.join(f"{k}={v}" for k, v in SUBJECTS.items() if k != 'general')}
 - 학년 구간 id: {', '.join(f"{k}={v}" for k, v in BANDS.items())}
-- "대치 수학학원 순위" → {SITE}/g/daechi/math.json 의 `ranked` (Markdown: {SITE}/g/daechi/math.md)
-- "목동 초4~초6 영어학원" → {SITE}/g/mokdong/english.json 의 `bands.elem_high`
-- "네 학군 과목별 1~3위" → {SITE}/ranking/index.json (Markdown: {SITE}/ranking/index.md)
-- 학원 한 곳의 공시 정보·후기 근거 링크(작성일 포함) → {SITE}/a/{{학원지정번호}}.json
-- 학원 이름으로 id 찾기 → {SITE}/search-index.json (약 1MB)
-- 위 파일 목록(OpenAPI 3.1): {SITE}/openapi.json · 인증 없음 · 읽기 전용 · 매일 갱신
+- "대치 수학학원 순위" / district x subject rankings → {SITE}/g/daechi/math.json (`ranked`) · Markdown: {SITE}/g/daechi/math.md
+- "목동 초4~초6 영어학원" / by grade band → {SITE}/g/mokdong/english.json (`bands.elem_high`)
+- "네 학군 과목별 1~3위" / all-districts top 3 → {SITE}/ranking/index.json · Markdown: {SITE}/ranking/index.md
+- "학군 1곳 전체 요약" / single district overview → {SITE}/g/{{region}}.json · Markdown: {SITE}/g/{{region}}.md
+- "학원 1곳 상세(공시·4기둥 점수·긍정률·프로필·후기 작성일)" / single academy detail → {SITE}/a/{{학원지정번호}}.json
+- "학습 경로·테크트리(예: 소마→황소)" / curated learning paths{track_note} → {SITE}/t/index.json · Markdown: {SITE}/t/index.md · 트랙별: {SITE}/t/{{track}}.json
+- "학군별 초·중·고 학교와 배정 아파트" / schools & assigned apartments → {SITE}/g/{{region}}/schools.json · Markdown: {SITE}/g/{{region}}/schools.md · 전체 색인: {SITE}/s/index.json
+- "다가오는 학원 설명회·입학 일정" / upcoming briefings{cal_note} → {SITE}/calendar/index.json · Markdown: {SITE}/calendar/index.md · HTML: {SITE}/calendar/
+- "학원 이름으로 id 찾기" / search all academies by name (~1MB) → {SITE}/search-index.json (사람용 검색: {SITE}/explore/?q=검색어)
+- "평가 산식과 한계" / scoring methodology → {SITE}/method.md · HTML: {SITE}/method.html
+- 에이전트 자동 탐색 / Machine Discovery:
+  - OpenAPI 3.1 명세: {SITE}/openapi.json
+  - A2A Agent Card: {SITE}/.well-known/agent-card.json
+  - RFC 9727 API Catalog: {SITE}/.well-known/api-catalog
 
 {rules}""", encoding="utf-8")
     (out / "llms-full.txt").write_text(f"""# 학원실록 — 학군 × 과목별 후기 순위 요약 (자료 기준 {asof})
@@ -1662,7 +2358,9 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     academies = load("academies.json")
     registry = load("registry.json")
     schools = load("schools.json")
-    tracks = (load("techtree.json") or {}).get("tracks", []) if (DATA / "techtree.json").exists() else []
+    techtree = load("techtree.json") if (DATA / "techtree.json").exists() else {}
+    tracks = (techtree or {}).get("tracks", []) if isinstance(techtree, dict) else []
+    calendar_data = load("calendar.json") if (DATA / "calendar.json").exists() else {}
     meta = json.loads((DATA / "meta.json").read_text(encoding="utf-8")) if (DATA / "meta.json").exists() else {}
 
     if __package__:
@@ -1689,6 +2387,7 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     urls += ranking_hub_page(out, regions, academies, registry, meta)
     urls += explore_page(out, regions, academies, registry, meta)
     urls += browse_page(out, regions, academies, registry, tracks)
+    urls += calendar_pages(out, regions, calendar_data, meta)
     urls += subject_pages(out, regions, academies, registry, meta)
     urls += region_pages(out, regions, academies, registry, schools, meta)
     urls += track_pages(out, tracks, academies)
@@ -1698,14 +2397,15 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     print(f"학원 상세: 색인 요청 {sum(1 for u in urls if '/a/' in u):,}곳 · 후기 근거 없어 noindex {len(held):,}곳")
     index = agent_data(out, academies, registry, regions, meta)
     print(f"검색 색인 {index['count']:,}곳 · 학원별 JSON {index['count']:,}개")
-    feeds = agent_feeds(out, regions, academies, registry, meta)
-    print(f"AI 에이전트용 학군·과목 자료 {feeds['files']:,}개 (JSON·Markdown·OpenAPI)")
-    # Before inventory: the explore page links to llms.txt and the link check needs the file.
+    feeds = agent_feeds(out, regions, academies, registry, meta, schools=schools, techtree=techtree)
+    print(f"AI 에이전트용 자료 {feeds['files']:,}개 (학군·과목·학교·테크트리·OpenAPI·well-known)")
+    # Before inventory: pages link to llms.txt and the link check needs the file.
     write_llms_txt(out, {
         "academies": meta.get("registryCount", len(academies) + len(registry)),
         "schools": len(schools),
         "mentions": meta.get("mentionCount", 0),
-    }, meta, regions, list(academies) + list(registry))
+    }, meta, regions, list(academies) + list(registry),
+        tracks=tracks, calendar_count=len((calendar_data or {}).get("events") or []))
     lifecycle = json.loads((ROOT / 'pipeline/data/url_lifecycle.json').read_text())
     notices = unavailable_academy_pages(out, lifecycle['entries'], entities, aliases)
     today = date.today().isoformat()

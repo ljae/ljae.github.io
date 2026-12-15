@@ -82,7 +82,7 @@ def inventory(site_dir: Path, urls: list[str], *, previous=None, today=None,
                     aid = route.split('/')[-1]
                     if not (site_dir / 'a' / f'{aid}.html').is_file():
                         broken = "학원 상세가 없는 앱 경로"
-                elif route.split('/')[1] not in ('', 'rank', 'tree', 'map', 'method', 'admin', 'board', 'sources', 'compare'):
+                elif route.split('/')[1] not in ('', 'rank', 'tree', 'map', 'method', 'admin', 'board', 'sources', 'compare', 'calendar'):
                     broken = "알 수 없는 앱 경로"
             elif full.path:
                 if full.path in EXTERNALLY_MANAGED_PATHS:
