@@ -381,7 +381,9 @@ def test_제공자는_있는_키로_고른다(fresh_summarize):
     # 요약은 점수에 안 쓰이므로 제공자를 갈아끼워도 산식의 설명이 안 바뀐다.
     # 실제로 Anthropic 잔액이 없어 Gemini 로 옮겼다.
     m = reload_with(GEMINI_API_KEY="g")
-    assert (m.PROVIDER, m.MODEL) == ("gemini", "gemini-3.7-flash")
+    assert (m.PROVIDER, m.MODEL) == ("gemini", "gemini-3.5-flash-lite")
+    assert m._gemini_thinking_config("gemini-3.5-flash-lite") == {"thinkingLevel": "minimal"}
+    assert m._gemini_thinking_config("gemini-3.7-flash") == {"thinkingBudget": 0}
 
     m = reload_with(ANTHROPIC_API_KEY="a")
     assert (m.PROVIDER, m.MODEL) == ("anthropic", "claude-opus-5")

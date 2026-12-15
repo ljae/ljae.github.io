@@ -83,7 +83,7 @@ else:
 # ★ 빈 문자열과 미설정은 다르다. GitHub Actions 는 정의 안 된 vars 를
 #   **빈 문자열**로 넘기므로 os.getenv 의 기본값이 안 먹는다.
 #   int("") 는 ValueError 라 야간 작업이 여기서 죽는다.
-_DEFAULT_MODEL = {"anthropic": "claude-opus-5", "gemini": "gemini-3.7-flash"}
+_DEFAULT_MODEL = {"anthropic": "claude-opus-5", "gemini": "gemini-3.5-flash-lite"}
 MODEL = _env("OPENEDU_SUMMARY_MODEL") or _DEFAULT_MODEL.get(PROVIDER, "")
 
 GEMINI_URL = ("https://generativelanguage.googleapis.com/v1beta/"
@@ -180,6 +180,13 @@ class _Fatal(RuntimeError):
     """다시 시도해도 소용없는 실패. 바로 멈추라는 신호."""
 
 
+def _gemini_thinking_config(model: str) -> dict:
+    low = (model or "").lower()
+    if "flash-lite" in low or low.startswith(("gemini-3.5", "gemini-3.1")):
+        return {"thinkingLevel": "minimal"}
+    return {"thinkingBudget": 0}
+
+
 def _call_gemini(session, body: str, system: str | None = None,
                  max_tokens: int = 2048) -> str:
     """Gemini REST. SDK 를 새로 들이지 않는다 — 호출이 한 종류뿐이라
@@ -197,9 +204,9 @@ def _call_gemini(session, body: str, system: str | None = None,
             # 남은 자리가 모자라 문장이 잘렸다(실측 1,091건 중 8건).
             "maxOutputTokens": max_tokens,
             "temperature": 0.2,
-            # 요약에 사고 예산을 쓰지 않는다. 켜 두면 maxOutputTokens 를
-            # 사고가 먼저 먹어 본문이 빈 채로 끝난다.
-            "thinkingConfig": {"thinkingBudget": 0},
+            # 요약에 사고 예산을 최소화한다. gemini-3.5-flash-lite 계열은
+            # thinkingBudget: 0 을 400 으로 거부하고 thinkingLevel: minimal 을 받는다.
+            "thinkingConfig": _gemini_thinking_config(MODEL),
         },
     }
     r = session.post(GEMINI_URL.format(model=MODEL),
@@ -217,7 +224,7 @@ def _call_gemini(session, body: str, system: str | None = None,
     if finish and finish != "STOP":
         raise RuntimeError(f"응답이 끝나지 않았다(finishReason={finish})")
     parts = (cand.get("content") or {}).get("parts") or []
-    return "".join(p.get("text", "") for p in parts).strip()
+    return "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
 
 
 def _load() -> dict[str, str]:
