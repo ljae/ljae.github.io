@@ -5,40 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-15T12:20:49.827786+00:00",
+ "generatedAt": "2026-12-16T08:04:45.457274+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "`노피곰 대치메가메타학원 설명회`",
-   "url": "https://blog.naver.com/nopigom9330/224503121626",
-   "postedAt": "2026-12-03",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "메가메타 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-15"
-   ],
-   "bands": []
-  },
-  {
-   "title": "잇올스파르타목동1독학 · 라이브 설명회",
-   "url": "https://www.itall.com/main#study-space",
-   "key": "https://www.itall.com/main#study-space#라이브 설명회",
-   "postedAt": "2026-12-09",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-15"
-   ],
-   "regions": [
-    "mokdong"
-   ],
-   "label": "잇올스파르타목동1독학 설명회",
-   "bands": []
-  },
   {
    "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
    "url": "https://blog.naver.com/iwillbee/224515017268",
@@ -278,6 +247,25 @@
    ],
    "label": "산김영준 개강",
    "bands": []
+  },
+  {
+   "title": "세정학원 · 다가오는 설명회",
+   "url": "https://sejungedu.com",
+   "key": "https://sejungedu.com#다가오는 설명회",
+   "postedAt": "2026-12-16",
+   "kind": "session",
+   "source": "homepage",
+   "dates": [
+    "2026-12-19"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "세정 설명회",
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "지니국어논술 반포 학부모 설명회 한 번 더 합니다.",

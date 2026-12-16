@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.41
-- 붙은 학원 5곳 · 과목 english·korean·math·science
+- 붙은 학원 6곳 · 과목 english·korean·math·science
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -32,6 +32,7 @@ stale_after:
 - [[../academies/3000034500|목동해법독서논술교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000034140|해냄수학교습소]] — 글이 이 권역을 밝힘 · 감성 +0.27
 - [[../academies/3000039720|버튼잉글리쉬영어교습소]] — 글이 이 권역을 밝힘 · 감성 +0.27
+- [[../academies/3000041463|늘품수학교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000023424|목동하연과학교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->
 

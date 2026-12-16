@@ -1,36 +1,36 @@
 {
- "day": "2026-12-15",
- "previousDay": "2026-12-14",
- "generatedAt": "2026-12-15T12:20:49.827786+00:00",
- "ranked": 498,
- "rankedBefore": 497,
- "entered": 4,
- "left": 3,
- "moved": 216,
+ "day": "2026-12-16",
+ "previousDay": "2026-12-15",
+ "generatedAt": "2026-12-16T08:04:45.457274+00:00",
+ "ranked": 502,
+ "rankedBefore": 498,
+ "entered": 5,
+ "left": 1,
+ "moved": 161,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
   {
-   "name": "해법수학교실대치학원",
+   "name": "대치세이노학원",
    "region": "대치",
    "subject": "수학",
-   "from": 75,
-   "to": 32
+   "from": 41,
+   "to": 21
   },
   {
-   "name": "프랜시스파커어학원",
+   "name": "목동그린섬미술학원",
    "region": "목동",
+   "subject": "예체능",
+   "from": 21,
+   "to": 16
+  },
+  {
+   "name": "아이엘이",
+   "region": "대치",
    "subject": "영어",
-   "from": 38,
-   "to": 18
-  },
-  {
-   "name": "강대학원",
-   "region": "목동",
-   "subject": "수학",
-   "from": 25,
-   "to": 15
+   "from": 6,
+   "to": 2
   }
  ],
  "daechi": {
@@ -38,38 +38,23 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 67,
-  "homepageEvents": 18,
+  "calendarCount": 66,
+  "homepageEvents": 17,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
     "ranking": {
-     "newFirsts": [
+     "newFirsts": [],
+     "rises": [
       {
-       "name": "디랩코딩학원",
-       "subject": "기타",
-       "from": null,
-       "to": 1
+       "name": "아이엘이",
+       "subject": "영어",
+       "from": 6,
+       "to": 2
       }
-     ],
-     "rises": []
+     ]
     },
     "thisWeek": [
-     {
-      "title": "`노피곰 대치메가메타학원 설명회`",
-      "url": "https://blog.naver.com/nopigom9330/224503121626",
-      "postedAt": "2026-12-03",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "메가메타 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-15"
-      ],
-      "bands": []
-     },
      {
       "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
       "url": "https://blog.naver.com/nicehong7/224510555939",
@@ -94,24 +79,22 @@
     "label": "초4~초6",
     "ranking": {
      "newFirsts": [],
-     "rises": []
+     "rises": [
+      {
+       "name": "아이엘이",
+       "subject": "영어",
+       "from": 6,
+       "to": 2
+      },
+      {
+       "name": "대치세이노학원",
+       "subject": "수학",
+       "from": 10,
+       "to": 6
+      }
+     ]
     },
     "thisWeek": [
-     {
-      "title": "`노피곰 대치메가메타학원 설명회`",
-      "url": "https://blog.naver.com/nopigom9330/224503121626",
-      "postedAt": "2026-12-03",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "메가메타 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-15"
-      ],
-      "bands": []
-     },
      {
       "title": "대치동코딩학원·정보올림피아드학원, 겨울방학 설명회 (12/19 토)",
       "url": "https://blog.naver.com/nicehong7/224510555939",
@@ -135,25 +118,24 @@
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [],
-     "rises": []
+     "newFirsts": [
+      {
+       "name": "아이엘이",
+       "subject": "영어",
+       "from": 2,
+       "to": 1
+      }
+     ],
+     "rises": [
+      {
+       "name": "대치세이노학원",
+       "subject": "수학",
+       "from": 23,
+       "to": 10
+      }
+     ]
     },
     "thisWeek": [
-     {
-      "title": "`노피곰 대치메가메타학원 설명회`",
-      "url": "https://blog.naver.com/nopigom9330/224503121626",
-      "postedAt": "2026-12-03",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "메가메타 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-15"
-      ],
-      "bands": []
-     },
      {
       "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
       "url": "https://blog.naver.com/daechidong-math/224510313471",
@@ -186,18 +168,37 @@
        "2026-12-19"
       ],
       "bands": []
+     },
+     {
+      "title": "세정학원 · 다가오는 설명회",
+      "url": "https://sejungedu.com",
+      "key": "https://sejungedu.com#다가오는 설명회",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "source": "homepage",
+      "dates": [
+       "2026-12-19"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "세정 설명회",
+      "bands": [
+       "middle",
+       "high"
+      ]
      }
     ],
     "news": [
      {
-      "title": "[대치동 깊은생각 입학테스트 합격] 중1 학생 3명 레벨 3·4 합격 / 2027....",
-      "url": "https://blog.naver.com/tmedu303/224517306689",
-      "postedAt": "2026-12-15",
-      "kind": "test",
+      "title": "대치동중등영어, 새 학년 영어 실력을 준비하는 겨울학기 정규개강",
+      "url": "https://blog.naver.com/rbdhdll/224518789205",
+      "postedAt": "2026-12-16",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "깊은생각입학합격 테스트",
+      "label": "개강",
       "source": "blog",
       "dates": [],
       "bands": [
@@ -205,9 +206,9 @@
       ]
      },
      {
-      "title": "[개념상상 대치본원] 중등 겨울방학 특강 개강 시간표 안내",
-      "url": "https://blog.naver.com/gnss0508/224517446178",
-      "postedAt": "2026-12-15",
+      "title": "[개념상상대치본원] 중등 겨울방학 특강 개강 시간표 안내",
+      "url": "https://blog.naver.com/gnss0508/224518851636",
+      "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
        "daechi"
@@ -227,24 +228,16 @@
     "label": "고등",
     "ranking": {
      "newFirsts": [],
-     "rises": []
+     "rises": [
+      {
+       "name": "두각",
+       "subject": "국어·논술",
+       "from": 11,
+       "to": 8
+      }
+     ]
     },
     "thisWeek": [
-     {
-      "title": "`노피곰 대치메가메타학원 설명회`",
-      "url": "https://blog.naver.com/nopigom9330/224503121626",
-      "postedAt": "2026-12-03",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "메가메타 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-15"
-      ],
-      "bands": []
-     },
      {
       "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
       "url": "https://blog.naver.com/iwillbee/224515017268",
@@ -294,18 +287,54 @@
        "2026-12-19"
       ],
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "대치 소형학원 대치독수리의대관 설명회",
-      "url": "https://blog.naver.com/kachisan/224517518890",
-      "postedAt": "2026-12-15",
+      "title": "세정학원 · 다가오는 설명회",
+      "url": "https://sejungedu.com",
+      "key": "https://sejungedu.com#다가오는 설명회",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "source": "homepage",
+      "dates": [
+       "2026-12-19"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "세정 설명회",
+      "bands": [
+       "middle",
+       "high"
+      ]
+     },
+     {
+      "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
+      "url": "https://blog.naver.com/duxenglishilsan/224503062928",
+      "postedAt": "2026-12-03",
       "kind": "session",
       "regions": [
        "daechi"
       ],
-      "label": "소형 설명회",
+      "label": "설명회",
+      "source": "blog",
+      "dates": [
+       "2026-12-23"
+      ],
+      "bands": [
+       "high"
+      ]
+     }
+    ],
+    "news": [
+     {
+      "title": "대치동 대학입시 설명회, 수시 정시 전략과 무료 학생부 진단 안내",
+      "url": "https://blog.naver.com/info-wise/224518961079",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
       "source": "blog",
       "dates": [],
       "bands": [
@@ -313,17 +342,17 @@
       ]
      },
      {
-      "title": "대치청출어람 소수정예 재수선행반 개강안내, 수능을 준비하는 1년....",
-      "url": "https://blog.naver.com/chchul2002/224517229443",
-      "postedAt": "2026-12-15",
+      "title": "대치동 재수학원 멘토스, 31일 소수정예 선행반 개강…2028학년도 수능 ...",
+      "url": "https://www.gosiweek.com/article/1065587102366926",
+      "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
-      "source": "blog",
+      "label": "재수 개강",
+      "source": "news",
       "dates": [
-       "2027-01-04"
+       "2026-12-31"
       ],
       "bands": [
        "high"
