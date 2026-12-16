@@ -1,36 +1,36 @@
 {
  "day": "2026-12-16",
  "previousDay": "2026-12-15",
- "generatedAt": "2026-12-16T08:04:45.457274+00:00",
- "ranked": 502,
+ "generatedAt": "2026-12-16T23:13:07.467765+00:00",
+ "ranked": 507,
  "rankedBefore": 498,
- "entered": 5,
- "left": 1,
- "moved": 161,
+ "entered": 11,
+ "left": 2,
+ "moved": 225,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
   {
+   "name": "콴다일로",
+   "region": "대치",
+   "subject": "수학",
+   "from": 38,
+   "to": 10
+  },
+  {
+   "name": "더프라임수학학원",
+   "region": "대치",
+   "subject": "수학",
+   "from": 36,
+   "to": 18
+  },
+  {
    "name": "대치세이노학원",
    "region": "대치",
    "subject": "수학",
    "from": 41,
-   "to": 21
-  },
-  {
-   "name": "목동그린섬미술학원",
-   "region": "목동",
-   "subject": "예체능",
-   "from": 21,
-   "to": 16
-  },
-  {
-   "name": "아이엘이",
-   "region": "대치",
-   "subject": "영어",
-   "from": 6,
-   "to": 2
+   "to": 24
   }
  ],
  "daechi": {
@@ -38,21 +38,14 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 66,
+  "calendarCount": 70,
   "homepageEvents": 17,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
     "ranking": {
      "newFirsts": [],
-     "rises": [
-      {
-       "name": "아이엘이",
-       "subject": "영어",
-       "from": 6,
-       "to": 2
-      }
-     ]
+     "rises": []
     },
     "thisWeek": [
      {
@@ -71,7 +64,63 @@
       "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
+      "url": "https://blog.naver.com/stella_academy/224519538839",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
+      "url": "https://blog.naver.com/hnc_jenny/224519118108",
+      "postedAt": "2026-12-16",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
+      "url": "https://blog.naver.com/suneung-solution/224519392228",
+      "postedAt": "2026-12-16",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-02",
+       "2027-01-05"
+      ],
+      "bands": []
+     },
+     {
+      "title": "시대인대 수리논술 설명회 후기｜대치 시대인재 김기원 김종두",
+      "url": "https://blog.naver.com/happyjudy_/224519329225",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -79,20 +128,7 @@
     "label": "초4~초6",
     "ranking": {
      "newFirsts": [],
-     "rises": [
-      {
-       "name": "아이엘이",
-       "subject": "영어",
-       "from": 6,
-       "to": 2
-      },
-      {
-       "name": "대치세이노학원",
-       "subject": "수학",
-       "from": 10,
-       "to": 6
-      }
-     ]
+     "rises": []
     },
     "thisWeek": [
      {
@@ -111,27 +147,85 @@
       "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
+      "url": "https://blog.naver.com/stella_academy/224519538839",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "예비중1 영어 1월 정규반 개강 | 대치동 KNS BOOKS 교재 및 플랫폼 활용 ....",
+      "url": "https://blog.naver.com/ksh_english/224519268727",
+      "postedAt": "2026-12-16",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_high",
+       "middle"
+      ]
+     },
+     {
+      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
+      "url": "https://blog.naver.com/hnc_jenny/224519118108",
+      "postedAt": "2026-12-16",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
+      "url": "https://blog.naver.com/suneung-solution/224519392228",
+      "postedAt": "2026-12-16",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-02",
+       "2027-01-05"
+      ],
+      "bands": []
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "아이엘이",
-       "subject": "영어",
-       "from": 2,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": [
       {
-       "name": "대치세이노학원",
+       "name": "콴다일로",
        "subject": "수학",
-       "from": 23,
-       "to": 10
+       "from": 21,
+       "to": 5
+      },
+      {
+       "name": "더프라임수학학원",
+       "subject": "수학",
+       "from": 19,
+       "to": 9
       }
      ]
     },
@@ -191,8 +285,21 @@
     ],
     "news": [
      {
-      "title": "대치동중등영어, 새 학년 영어 실력을 준비하는 겨울학기 정규개강",
-      "url": "https://blog.naver.com/rbdhdll/224518789205",
+      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
+      "url": "https://blog.naver.com/stella_academy/224519538839",
+      "postedAt": "2026-12-16",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "예비중1 영어 1월 정규반 개강 | 대치동 KNS BOOKS 교재 및 플랫폼 활용 ....",
+      "url": "https://blog.naver.com/ksh_english/224519268727",
       "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
@@ -202,23 +309,38 @@
       "source": "blog",
       "dates": [],
       "bands": [
+       "elem_high",
        "middle"
       ]
      },
      {
-      "title": "[개념상상대치본원] 중등 겨울방학 특강 개강 시간표 안내",
-      "url": "https://blog.naver.com/gnss0508/224518851636",
+      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
+      "url": "https://blog.naver.com/hnc_jenny/224519118108",
+      "postedAt": "2026-12-16",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
+      "url": "https://blog.naver.com/suneung-solution/224519392228",
       "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "개념상상본원 개강",
+      "label": "수리 개강",
       "source": "blog",
-      "dates": [],
-      "bands": [
-       "middle"
-      ]
+      "dates": [
+       "2027-01-02",
+       "2027-01-05"
+      ],
+      "bands": []
      }
     ],
     "newAcademies": [],
@@ -230,10 +352,10 @@
      "newFirsts": [],
      "rises": [
       {
-       "name": "두각",
-       "subject": "국어·논술",
-       "from": 11,
-       "to": 8
+       "name": "콴다일로",
+       "subject": "수학",
+       "from": 28,
+       "to": 7
       }
      ]
     },
@@ -327,8 +449,8 @@
     ],
     "news": [
      {
-      "title": "대치동 대학입시 설명회, 수시 정시 전략과 무료 학생부 진단 안내",
-      "url": "https://blog.naver.com/info-wise/224518961079",
+      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
+      "url": "https://blog.naver.com/stella_academy/224519538839",
       "postedAt": "2026-12-16",
       "kind": "session",
       "regions": [
@@ -337,26 +459,53 @@
       "label": "설명회",
       "source": "blog",
       "dates": [],
-      "bands": [
-       "high"
-      ]
+      "bands": []
      },
      {
-      "title": "대치동 재수학원 멘토스, 31일 소수정예 선행반 개강…2028학년도 수능 ...",
-      "url": "https://www.gosiweek.com/article/1065587102366926",
+      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
+      "url": "https://blog.naver.com/hnc_jenny/224519118108",
+      "postedAt": "2026-12-16",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "겨울방학 고등수학특강, 1월 1일 개강 대치동 주연학원 1관 개별진도",
+      "url": "https://blog.naver.com/munhwa82/224519503934",
       "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "재수 개강",
-      "source": "news",
+      "label": "주연 개강",
+      "source": "blog",
       "dates": [
-       "2026-12-31"
+       "2027-01-01"
       ],
       "bands": [
        "high"
       ]
+     },
+     {
+      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
+      "url": "https://blog.naver.com/suneung-solution/224519392228",
+      "postedAt": "2026-12-16",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "수리 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-02",
+       "2027-01-05"
+      ],
+      "bands": []
      }
     ],
     "newAcademies": [],

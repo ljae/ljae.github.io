@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+광고·홍보 글이다. 1대1 수준별 맞춤교육 및 소수 정원제로 한국무용, 발레, 현대무용을 가르친다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

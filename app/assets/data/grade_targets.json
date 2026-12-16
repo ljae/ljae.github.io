@@ -4,16 +4,16 @@
  "total": 5382,
  "statuses": {
   "registered_courses": 913,
-  "unknown": 3929,
+  "unknown": 3923,
   "curated_stages": 57,
-  "review_mentions": 437,
+  "review_mentions": 443,
   "directory_guidance": 11,
   "official_guidance": 35
  },
  "bandBasisCounts": {
   "registered": 2254,
   "curated": 148,
-  "reviews": 663,
+  "reviews": 672,
   "directory": 31,
   "official": 80
  },
@@ -1049,6 +1049,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000038616",
+   "name": "와이피아노스튜디오음악교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 역삼로 306",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "28018",
    "name": "원리과학교습소",
    "regionId": "daechi",
@@ -1195,6 +1216,27 @@
   {
    "academyId": "3000024011",
    "name": "홍익미술창작소미술교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 역삼로 306",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038832",
+   "name": "연세음악학원",
    "regionId": "daechi",
    "address": "서울특별시 강남구 역삼로 306",
    "evidence": [],
@@ -5403,6 +5445,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000038874",
+   "name": "벤매쓰수학교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 역삼로 512",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "18464",
    "name": "구룡영어교습소",
    "regionId": "daechi",
@@ -5781,6 +5844,88 @@
      "high": {
       "mentions": 10,
       "authors": 10
+     }
+    }
+   }
+  },
+  {
+   "academyId": "3000038810",
+   "name": "안보라국어학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 도곡로 405",
+   "evidence": [
+    {
+     "registrationId": "3000038810",
+     "field": "review_mentions",
+     "text": "후기 19건(작성자 19명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "basis": "reviews",
+     "mentions": 19,
+     "authors": 19,
+     "share": 0.66
+    },
+    {
+     "registrationId": "3000038810",
+     "field": "review_mentions",
+     "text": "후기 8건(작성자 7명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "basis": "reviews",
+     "mentions": 8,
+     "authors": 7,
+     "share": 0.28
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "korean": [
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "korean": {
+     "middle": "reviews",
+     "high": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
+   "reviewSignals": {
+    "middle": 19,
+    "elem_high": 2,
+    "high": 8
+   },
+   "reviewSignalsBySubject": {
+    "korean": {
+     "middle": {
+      "mentions": 19,
+      "authors": 19
+     },
+     "elem_high": {
+      "mentions": 2,
+      "authors": 2
+     },
+     "high": {
+      "mentions": 8,
+      "authors": 7
      }
     }
    }
@@ -7697,6 +7842,36 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000039058",
+   "name": "내공수학교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 논현로51길 25",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
+  },
+  {
    "academyId": "25390",
    "name": "나랏말씀교습소",
    "regionId": "daechi",
@@ -8074,6 +8249,36 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000039108",
+   "name": "대치스마트해법수학교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 개포로109길 9",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000018882",
@@ -8698,7 +8903,7 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "high": 2,
-    "middle": 1
+    "middle": 2
    },
    "reviewSignalsBySubject": {
     "english": {
@@ -8707,7 +8912,7 @@
       "authors": 2
      },
      "middle": {
-      "mentions": 1,
+      "mentions": 2,
       "authors": 1
      }
     }
@@ -9021,7 +9226,7 @@
     {
      "registrationId": "3000026340",
      "field": "review_mentions",
-     "text": "후기 6건(작성자 6명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 7건(작성자 7명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -9029,14 +9234,14 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 6,
-     "authors": 6,
-     "share": 0.27
+     "mentions": 7,
+     "authors": 7,
+     "share": 0.29
     },
     {
      "registrationId": "3000026340",
      "field": "review_mentions",
-     "text": "후기 15건(작성자 13명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 16건(작성자 13명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -9044,9 +9249,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 15,
+     "mentions": 16,
      "authors": 13,
-     "share": 0.68
+     "share": 0.67
     }
    ],
    "heldCourseSignals": [],
@@ -9073,19 +9278,19 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 15,
-    "middle": 6,
+    "high": 16,
+    "middle": 7,
     "elem_high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
      "high": {
-      "mentions": 15,
+      "mentions": 16,
       "authors": 13
      },
      "middle": {
-      "mentions": 6,
-      "authors": 6
+      "mentions": 7,
+      "authors": 7
      },
      "elem_high": {
       "mentions": 1,
@@ -9527,6 +9732,67 @@
      }
     }
    }
+  },
+  {
+   "academyId": "3000038877",
+   "name": "더브리에수학교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 삼성로67길 13",
+   "evidence": [
+    {
+     "registrationId": "3000038877",
+     "field": "le_crse_list_nm",
+     "text": "중고등수학",
+     "bands": [
+      "middle",
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000038877",
+     "field": "course_names",
+     "text": "중고등수학",
+     "bands": [
+      "middle",
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "math": [
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "math": {
+     "middle": "registered",
+     "high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
   },
   {
    "academyId": "1000035896",
@@ -12915,6 +13181,60 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000038692",
+   "name": "한솔플라톤아카데미학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 삼성로 155",
+   "evidence": [
+    {
+     "registrationId": "3000038692",
+     "field": "review_mentions",
+     "text": "후기 4건(작성자 3명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "basis": "reviews",
+     "mentions": 4,
+     "authors": 3,
+     "share": 1.0
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "middle"
+   ],
+   "bySubject": {
+    "korean": [
+     "middle"
+    ]
+   },
+   "bandBasis": {
+    "korean": {
+     "middle": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
+   "reviewSignals": {
+    "middle": 4
+   },
+   "reviewSignalsBySubject": {
+    "korean": {
+     "middle": {
+      "mentions": 4,
+      "authors": 3
+     }
+    }
+   }
+  },
+  {
    "academyId": "2000003165",
    "name": "바하음악교습소",
    "regionId": "daechi",
@@ -14966,6 +15286,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000038735",
+   "name": "아틀리에도곡(ART.ELIER DOGOK)미술교습소",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 남부순환로 2737",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "30807",
    "name": "알(AL)과학교습소",
    "regionId": "daechi",
@@ -15772,7 +16113,7 @@
     {
      "registrationId": "3000024951",
      "field": "review_mentions",
-     "text": "후기 38건(작성자 38명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 39건(작성자 39명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -15780,8 +16121,8 @@
       "korean"
      ],
      "basis": "reviews",
-     "mentions": 38,
-     "authors": 38,
+     "mentions": 39,
+     "authors": 39,
      "share": 0.75
     }
    ],
@@ -15809,14 +16150,14 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 38,
+    "high": 39,
     "middle": 13
    },
    "reviewSignalsBySubject": {
     "korean": {
      "high": {
-      "mentions": 38,
-      "authors": 38
+      "mentions": 39,
+      "authors": 39
      },
      "middle": {
       "mentions": 13,
@@ -17703,17 +18044,8 @@
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {
-    "elem_low": 1
-   },
-   "reviewSignalsBySubject": {
-    "english": {
-     "elem_low": {
-      "mentions": 1,
-      "authors": 1
-     }
-    }
-   }
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
   },
   {
    "academyId": "3000012145",
@@ -18661,6 +18993,58 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038819",
+   "name": "케이엔에스초중등3관영어학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 도곡로 516",
+   "evidence": [
+    {
+     "registrationId": "3000038819",
+     "field": "name",
+     "text": "케이엔에스초중등3관영어학원",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "middle"
+   ],
+   "bySubject": {
+    "english": [
+     "middle"
+    ]
+   },
+   "bandBasis": {
+    "english": {
+     "middle": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "middle": 1
+   },
+   "reviewSignalsBySubject": {
+    "english": {
+     "middle": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000019912",
@@ -20615,7 +20999,7 @@
     {
      "registrationId": "3000017482",
      "field": "review_mentions",
-     "text": "후기 6건(작성자 4명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 7건(작성자 4명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -20623,7 +21007,7 @@
       "arts"
      ],
      "basis": "reviews",
-     "mentions": 6,
+     "mentions": 7,
      "authors": 4,
      "share": 1.0
     }
@@ -20649,12 +21033,12 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 6
+    "high": 7
    },
    "reviewSignalsBySubject": {
     "arts": {
      "high": {
-      "mentions": 6,
+      "mentions": 7,
       "authors": 4
      }
     }
@@ -23854,9 +24238,9 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_high": 11,
-    "middle": 18,
-    "elem_low": 41,
-    "high": 31
+    "middle": 19,
+    "elem_low": 44,
+    "high": 32
    },
    "reviewSignalsBySubject": {
     "english": {
@@ -23865,16 +24249,16 @@
       "authors": 11
      },
      "middle": {
-      "mentions": 18,
-      "authors": 18
+      "mentions": 19,
+      "authors": 19
      },
      "elem_low": {
-      "mentions": 41,
-      "authors": 41
+      "mentions": 44,
+      "authors": 43
      },
      "high": {
-      "mentions": 31,
-      "authors": 31
+      "mentions": 32,
+      "authors": 32
      }
     }
    }
@@ -24786,7 +25170,7 @@
     {
      "registrationId": "3000014846",
      "field": "review_mentions",
-     "text": "후기 12건(작성자 12명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 14건(작성자 14명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -24794,14 +25178,14 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 12,
-     "authors": 12,
-     "share": 0.32
+     "mentions": 14,
+     "authors": 14,
+     "share": 0.37
     },
     {
      "registrationId": "3000014846",
      "field": "review_mentions",
-     "text": "후기 25건(작성자 25명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 24건(작성자 24명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -24809,9 +25193,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 25,
-     "authors": 25,
-     "share": 0.68
+     "mentions": 24,
+     "authors": 24,
+     "share": 0.63
     }
    ],
    "heldCourseSignals": [],
@@ -24838,18 +25222,18 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 25,
-    "middle": 12
+    "high": 24,
+    "middle": 14
    },
    "reviewSignalsBySubject": {
     "math": {
      "high": {
-      "mentions": 25,
-      "authors": 25
+      "mentions": 24,
+      "authors": 24
      },
      "middle": {
-      "mentions": 12,
-      "authors": 12
+      "mentions": 14,
+      "authors": 14
      }
     }
    }
@@ -27134,7 +27518,7 @@
     {
      "registrationId": "3000024698",
      "field": "review_mentions",
-     "text": "후기 3건(작성자 3명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 4건(작성자 3명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -27142,7 +27526,7 @@
       "arts"
      ],
      "basis": "reviews",
-     "mentions": 3,
+     "mentions": 4,
      "authors": 3,
      "share": 1.0
     }
@@ -27168,12 +27552,12 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 3
+    "high": 4
    },
    "reviewSignalsBySubject": {
     "arts": {
      "high": {
-      "mentions": 3,
+      "mentions": 4,
       "authors": 3
      }
     }
@@ -28393,6 +28777,88 @@
      "elem_high": {
       "mentions": 1,
       "authors": 1
+     }
+    }
+   }
+  },
+  {
+   "academyId": "3000038824",
+   "name": "포도밭학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 역삼로 460",
+   "evidence": [
+    {
+     "registrationId": "3000038824",
+     "field": "review_mentions",
+     "text": "후기 12건(작성자 10명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "basis": "reviews",
+     "mentions": 12,
+     "authors": 10,
+     "share": 0.48
+    },
+    {
+     "registrationId": "3000038824",
+     "field": "review_mentions",
+     "text": "후기 8건(작성자 8명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "basis": "reviews",
+     "mentions": 8,
+     "authors": 8,
+     "share": 0.32
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "korean": [
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "korean": {
+     "middle": "reviews",
+     "high": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
+   "reviewSignals": {
+    "high": 8,
+    "middle": 12,
+    "elem_high": 5
+   },
+   "reviewSignalsBySubject": {
+    "korean": {
+     "high": {
+      "mentions": 8,
+      "authors": 8
+     },
+     "middle": {
+      "mentions": 12,
+      "authors": 10
+     },
+     "elem_high": {
+      "mentions": 5,
+      "authors": 5
      }
     }
    }
@@ -30147,7 +30613,7 @@
     {
      "registrationId": "3000016674",
      "field": "review_mentions",
-     "text": "후기 37건(작성자 36명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 38건(작성자 37명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -30155,8 +30621,8 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 37,
-     "authors": 36,
+     "mentions": 38,
+     "authors": 37,
      "share": 1.0
     }
    ],
@@ -30181,13 +30647,13 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 37
+    "high": 38
    },
    "reviewSignalsBySubject": {
     "math": {
      "high": {
-      "mentions": 37,
-      "authors": 36
+      "mentions": 38,
+      "authors": 37
      }
     }
    }
@@ -30467,6 +30933,27 @@
    }
   },
   {
+   "academyId": "3000038770",
+   "name": "스무살의이야기학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 선릉로82길 12",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "8183",
    "name": "대치에이프릴어학원",
    "regionId": "daechi",
@@ -30689,6 +31176,36 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000039038",
+   "name": "스터디원수학학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 남부순환로 2909",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "middle": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "middle": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000022658",
@@ -31451,6 +31968,29 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "high": 1
+   },
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038825",
+   "name": "대치인스카이에듀학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 선릉로64길 10-1",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 3
    },
    "reviewSignalsBySubject": {}
   },
@@ -32835,6 +33375,106 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038740",
+   "name": "대치혜성학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 삼성로67길 18",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038737",
+   "name": "혜성코멧학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 삼성로67길 18",
+   "evidence": [
+    {
+     "registrationId": "3000038737",
+     "field": "review_mentions",
+     "text": "후기 5건(작성자 5명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "basis": "reviews",
+     "mentions": 5,
+     "authors": 5,
+     "share": 0.5
+    },
+    {
+     "registrationId": "3000038737",
+     "field": "review_mentions",
+     "text": "후기 5건(작성자 5명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "basis": "reviews",
+     "mentions": 5,
+     "authors": 5,
+     "share": 0.5
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "english": [
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "english": {
+     "middle": "reviews",
+     "high": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
+   "reviewSignals": {
+    "middle": 5,
+    "high": 5
+   },
+   "reviewSignalsBySubject": {
+    "english": {
+     "middle": {
+      "mentions": 5,
+      "authors": 5
+     },
+     "high": {
+      "mentions": 5,
+      "authors": 5
+     }
+    }
+   }
   },
   {
    "academyId": "3000030732",
@@ -37287,6 +37927,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000039024",
+   "name": "박샘조형예술학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 선릉로82길 10",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000038018",
    "name": "박코치강남어학원",
    "regionId": "daechi",
@@ -38953,22 +39614,7 @@
     {
      "registrationId": "3000021584",
      "field": "review_mentions",
-     "text": "후기 8건(작성자 8명)이 이름 곁에서 이 구간을 말함",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "basis": "reviews",
-     "mentions": 8,
-     "authors": 8,
-     "share": 0.28
-    },
-    {
-     "registrationId": "3000021584",
-     "field": "review_mentions",
-     "text": "후기 18건(작성자 18명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 21건(작성자 21명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -38976,9 +39622,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 18,
-     "authors": 18,
-     "share": 0.62
+     "mentions": 21,
+     "authors": 21,
+     "share": 0.64
     },
     {
      "registrationId": "3000021584",
@@ -39018,12 +39664,10 @@
    "status": "review_mentions",
    "basis": "후기 반복 언급",
    "bands": [
-    "middle",
     "high"
    ],
    "bySubject": {
     "math": [
-     "middle",
      "high"
     ],
     "english": [
@@ -39035,7 +39679,6 @@
    },
    "bandBasis": {
     "math": {
-     "middle": "reviews",
      "high": "reviews"
     },
     "english": {
@@ -39048,9 +39691,9 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_low": 4,
-    "high": 27,
+    "high": 30,
     "middle": 11,
-    "elem_high": 1
+    "elem_high": 2
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -39059,12 +39702,12 @@
       "authors": 2
      },
      "high": {
-      "mentions": 18,
-      "authors": 18
+      "mentions": 21,
+      "authors": 21
      },
      "elem_high": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      },
      "middle": {
       "mentions": 8,
@@ -39754,7 +40397,8 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "middle": 1,
-    "elem_low": 2
+    "elem_low": 2,
+    "high": 1
    },
    "reviewSignalsBySubject": {}
   },
@@ -41925,6 +42569,51 @@
    }
   },
   {
+   "academyId": "3000039094",
+   "name": "에듀아고라",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 강남대로84길 8",
+   "evidence": [],
+   "heldCourseSignals": [
+    {
+     "registrationId": "3000039094",
+     "field": "le_crse_list_nm",
+     "text": "진학상담지도,실용외국어(유아/초·중·고),",
+     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
+    },
+    {
+     "registrationId": "3000042639",
+     "field": "le_crse_list_nm",
+     "text": "실용외국어(유아/초·중·고),",
+     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
+    }
+   ],
+   "unverifiedPreviousBands": [
+    "elem_low"
+   ],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "english": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "english": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
+  },
+  {
    "academyId": "3000028342",
    "name": "에듀플렉스에듀코치대치한티학원",
    "regionId": "daechi",
@@ -42051,6 +42740,27 @@
    "bands": [],
    "bySubject": {
     "english": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038842",
+   "name": "에스엔티(SNT)단대관학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 도곡로87길 7",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -42705,7 +43415,7 @@
      "basis": "reviews",
      "mentions": 4,
      "authors": 4,
-     "share": 0.5
+     "share": 0.57
     }
    ],
    "heldCourseSignals": [],
@@ -42742,8 +43452,7 @@
    "reviewSignals": {
     "middle": 6,
     "elem_low": 2,
-    "elem_high": 1,
-    "high": 1
+    "elem_high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -42764,10 +43473,6 @@
      "middle": {
       "mentions": 4,
       "authors": 4
-     },
-     "high": {
-      "mentions": 1,
-      "authors": 1
      }
     }
    }
@@ -44128,7 +44833,7 @@
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "high": 4
+    "high": 5
    },
    "reviewSignalsBySubject": {}
   },
@@ -45069,6 +45774,27 @@
    "bands": [],
    "bySubject": {
     "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000038665",
+   "name": "최혜진무용학원",
+   "regionId": "daechi",
+   "address": "서울특별시 강남구 언주로 321",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -58060,7 +58786,7 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "elem_low": 104,
+    "elem_low": 107,
     "middle": 3,
     "high": 7,
     "elem_high": 4
@@ -58068,8 +58794,8 @@
    "reviewSignalsBySubject": {
     "english": {
      "elem_low": {
-      "mentions": 104,
-      "authors": 73
+      "mentions": 107,
+      "authors": 75
      },
      "middle": {
       "mentions": 3,
@@ -64358,20 +65084,20 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 5,
-    "elem_low": 48,
+    "middle": 6,
+    "elem_low": 49,
     "high": 9,
     "elem_high": 4
    },
    "reviewSignalsBySubject": {
     "math": {
      "middle": {
-      "mentions": 5,
-      "authors": 5
+      "mentions": 6,
+      "authors": 6
      },
      "elem_low": {
-      "mentions": 48,
-      "authors": 41
+      "mentions": 49,
+      "authors": 42
      },
      "high": {
       "mentions": 9,
@@ -64540,6 +65266,27 @@
    "bands": [],
    "bySubject": {
     "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042238",
+   "name": "올바른수학학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동서로 67",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -68690,7 +69437,7 @@
     {
      "registrationId": "3000034407",
      "field": "review_mentions",
-     "text": "후기 3건(작성자 3명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 4건(작성자 4명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -68698,9 +69445,9 @@
       "english"
      ],
      "basis": "reviews",
-     "mentions": 3,
-     "authors": 3,
-     "share": 0.38
+     "mentions": 4,
+     "authors": 4,
+     "share": 0.44
     }
    ],
    "heldCourseSignals": [],
@@ -68725,7 +69472,7 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_low": 2,
-    "middle": 3,
+    "middle": 4,
     "high": 2,
     "elem_high": 1
    },
@@ -68736,8 +69483,8 @@
       "authors": 2
      },
      "middle": {
-      "mentions": 3,
-      "authors": 3
+      "mentions": 4,
+      "authors": 4
      },
      "high": {
       "mentions": 2,
@@ -73007,6 +73754,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042717",
+   "name": "칸스음악학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 중앙로32길 55",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000036316",
    "name": "권쌤멘토수학교습소",
    "regionId": "mokdong",
@@ -75597,6 +76365,36 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042817",
+   "name": "올바른미술학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동서로 213",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "elem_low": 1
+   },
+   "reviewSignalsBySubject": {
+    "arts": {
+     "elem_low": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000019440",
@@ -79197,6 +79995,379 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042327",
+   "name": "미라클수학교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로8길 29",
+   "evidence": [
+    {
+     "registrationId": "3000042327",
+     "field": "le_crse_list_nm",
+     "text": " 수학초등I",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등I",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등I",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등I",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등A",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등A",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등B",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등B",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등B",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등C",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등C",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등C",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등D",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등D",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등D",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등E",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등E",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등E",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등F",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등F",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등F",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학초등G",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학중등G",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042327",
+     "field": "course_names",
+     "text": "수학고등G",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high",
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "math": [
+     "elem_low",
+     "elem_high",
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "math": {
+     "elem_low": "registered",
+     "elem_high": "registered",
+     "middle": "registered",
+     "high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000023644",
    "name": "이큐뮤직음악교습소",
    "regionId": "mokdong",
@@ -79538,6 +80709,123 @@
     "math": []
    },
    "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042122",
+   "name": "생각의뜰독서논술교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로 385",
+   "evidence": [
+    {
+     "registrationId": "3000042122",
+     "field": "le_crse_list_nm",
+     "text": "초등논술A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술B",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술C",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술D",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술E",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042122",
+     "field": "course_names",
+     "text": "초등논술F",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high"
+   ],
+   "bySubject": {
+    "korean": [
+     "elem_low",
+     "elem_high"
+    ]
+   },
+   "bandBasis": {
+    "korean": {
+     "elem_low": "registered",
+     "elem_high": "registered"
+    }
+   },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -80199,13 +81487,18 @@
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "middle": 2
+    "middle": 2,
+    "high": 1
    },
    "reviewSignalsBySubject": {
     "english": {
      "middle": {
       "mentions": 2,
       "authors": 2
+     },
+     "high": {
+      "mentions": 1,
+      "authors": 1
      }
     }
    }
@@ -83015,6 +84308,29 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042981",
+   "name": "기출이답이다학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로 63",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "19336",
    "name": "김지영수학학원",
    "regionId": "mokdong",
@@ -83412,6 +84728,488 @@
      "elem_low": "registered",
      "elem_high": "registered",
      "middle": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042805",
+   "name": "수학의시작수학교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동중앙남로 100",
+   "evidence": [
+    {
+     "registrationId": "3000042805",
+     "field": "le_crse_list_nm",
+     "text": "수학초등A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등B",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등C",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등D",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등E",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등F",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등G",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등H",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등A",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등B",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등C",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등D",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등E",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등F",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등G",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학중등H",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학고등A",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학고등B",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042805",
+     "field": "course_names",
+     "text": "수학초등I",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high",
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "math": [
+     "elem_low",
+     "elem_high",
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "math": {
+     "elem_low": "registered",
+     "elem_high": "registered",
+     "middle": "registered",
+     "high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042666",
+   "name": "창조국어교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동중앙남로 100",
+   "evidence": [
+    {
+     "registrationId": "3000042666",
+     "field": "le_crse_list_nm",
+     "text": "중등국어다",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "중등국어다",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "중등국어라",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "고등국어가",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "초등국어가",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "초등국어나",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "초등국어다",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "초등국어라",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "중등국어가",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042666",
+     "field": "course_names",
+     "text": "중등국어나",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "korean"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high",
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "korean": [
+     "elem_low",
+     "elem_high",
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "korean": {
+     "middle": "registered",
+     "high": "registered",
+     "elem_low": "registered",
+     "elem_high": "registered"
     }
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -88535,6 +90333,123 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042803",
+   "name": "명랑아트미술교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동중앙본로30길 10",
+   "evidence": [
+    {
+     "registrationId": "3000042803",
+     "field": "le_crse_list_nm",
+     "text": "초등미술E",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042803",
+     "field": "course_names",
+     "text": "초등미술E",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042803",
+     "field": "course_names",
+     "text": "초등미술A",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042803",
+     "field": "course_names",
+     "text": "초등미술B",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042803",
+     "field": "course_names",
+     "text": "초등미술C",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042803",
+     "field": "course_names",
+     "text": "초등미술D",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "arts"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high"
+   ],
+   "bySubject": {
+    "arts": [
+     "elem_low",
+     "elem_high"
+    ]
+   },
+   "bandBasis": {
+    "arts": {
+     "elem_low": "registered",
+     "elem_high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000031929",
    "name": "모모아트미술교습소",
    "regionId": "mokdong",
@@ -89489,6 +91404,36 @@
      "high": {
       "mentions": 5,
       "authors": 5
+     }
+    }
+   }
+  },
+  {
+   "academyId": "3000042332",
+   "name": "김현구국어",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로 379",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "korean": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "korean": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
      }
     }
    }
@@ -91054,6 +92999,27 @@
    "bands": [],
    "bySubject": {
     "english": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042549",
+   "name": "신정딥매쓰수학교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 신정로7길 60-14",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -93242,6 +95208,27 @@
    }
   },
   {
+   "academyId": "3000042307",
+   "name": "발레아트무용학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 오목로 280",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000016128",
    "name": "알파트리목동캠퍼스학원",
    "regionId": "mokdong",
@@ -93584,6 +95571,216 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042547",
+   "name": "생각수학교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동로21길 13",
+   "evidence": [
+    {
+     "registrationId": "3000042547",
+     "field": "le_crse_list_nm",
+     "text": "초등수학1",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "초등수학1",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "초등수학2",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "초등수학3",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "초등수학4",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "초등수학5",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "중등수학1",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "중등수학2",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "중등수학3",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "고등수학1",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "고등수학2",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042547",
+     "field": "course_names",
+     "text": "고등수학3",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high",
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "math": [
+     "elem_low",
+     "elem_high",
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "math": {
+     "elem_low": "registered",
+     "elem_high": "registered",
+     "middle": "registered",
+     "high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "middle": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "middle": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000030416",
@@ -94606,6 +96803,100 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042769",
+   "name": "솔루션영어교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 오목로54길 9",
+   "evidence": [
+    {
+     "registrationId": "3000042769",
+     "field": "le_crse_list_nm",
+     "text": "영어A고등",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042769",
+     "field": "course_names",
+     "text": "영어A고등",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042769",
+     "field": "course_names",
+     "text": "영어B고등",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042769",
+     "field": "course_names",
+     "text": "영어C중등",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "english"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "english": [
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "english": {
+     "high": "registered",
+     "middle": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "english": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000039154",
@@ -99040,7 +101331,7 @@
    },
    "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 24,
+    "middle": 25,
     "high": 36,
     "elem_high": 21,
     "elem_low": 19
@@ -99048,8 +101339,8 @@
    "reviewSignalsBySubject": {
     "english": {
      "middle": {
-      "mentions": 24,
-      "authors": 24
+      "mentions": 25,
+      "authors": 25
      },
      "high": {
       "mentions": 36,
@@ -103255,6 +105546,112 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042384",
+   "name": "페트라수학교습소",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로10길 11",
+   "evidence": [
+    {
+     "registrationId": "3000042384",
+     "field": "le_crse_list_nm",
+     "text": " 초등수학",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042384",
+     "field": "course_names",
+     "text": "초등수학",
+     "bands": [
+      "elem_low",
+      "elem_high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042384",
+     "field": "course_names",
+     "text": "중등수학",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042384",
+     "field": "course_names",
+     "text": "중등수학2",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    },
+    {
+     "registrationId": "3000042384",
+     "field": "course_names",
+     "text": "고등수학",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
+     "basis": "registered"
+    }
+   ],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "registered_courses",
+   "basis": "교육청 등록명·교습과정",
+   "bands": [
+    "elem_low",
+    "elem_high",
+    "middle",
+    "high"
+   ],
+   "bySubject": {
+    "math": [
+     "elem_low",
+     "elem_high",
+     "middle",
+     "high"
+    ]
+   },
+   "bandBasis": {
+    "math": {
+     "elem_low": "registered",
+     "elem_high": "registered",
+     "middle": "registered",
+     "high": "registered"
+    }
+   },
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000060270",
    "name": "편선생스피치교습소",
    "regionId": "mokdong",
@@ -104592,6 +106989,27 @@
    "reviewSignalsBySubject": {}
   },
   {
+   "academyId": "3000042592",
+   "name": "엠투학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로 387",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "general": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
+  },
+  {
    "academyId": "3000027437",
    "name": "전문가집단피지에이학원",
    "regionId": "mokdong",
@@ -105829,6 +108247,42 @@
     "high": 4,
     "middle": 3
    },
+   "reviewSignalsBySubject": {}
+  },
+  {
+   "academyId": "3000042163",
+   "name": "임팩트세븐10단지관학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동서로 383",
+   "evidence": [],
+   "heldCourseSignals": [
+    {
+     "registrationId": "3000042163",
+     "field": "le_crse_list_nm",
+     "text": "실용외국어(유아/초·중·고)",
+     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
+    },
+    {
+     "registrationId": "3000042163",
+     "field": "le_crse_nm",
+     "text": "실용외국어(유아/초·중·고)",
+     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
+    }
+   ],
+   "unverifiedPreviousBands": [
+    "elem_low"
+   ],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "english": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
    "reviewSignalsBySubject": {}
   },
   {
@@ -107755,28 +110209,52 @@
    "name": "대원학원",
    "regionId": "mokdong",
    "address": "서울특별시 양천구 목동동로12길 24",
-   "evidence": [],
+   "evidence": [
+    {
+     "registrationId": "3000035070",
+     "field": "review_mentions",
+     "text": "후기 3건(작성자 2명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "high"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "basis": "reviews",
+     "mentions": 3,
+     "authors": 2,
+     "share": 0.75
+    }
+   ],
    "heldCourseSignals": [],
    "unverifiedPreviousBands": [],
    "auditedAt": "2026-12-16",
    "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "high"
+   ],
    "bySubject": {
-    "math": []
+    "math": [
+     "high"
+    ]
    },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "bandBasis": {
+    "math": {
+     "high": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 1,
+    "high": 3,
     "elem_high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
      "high": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 3,
+      "authors": 2
      },
      "elem_high": {
       "mentions": 1,
@@ -107916,7 +110394,7 @@
    "basis": "대상 학년 미확인",
    "bands": [],
    "bySubject": {
-    "general": []
+    "english": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -107924,7 +110402,18 @@
     "high": 1,
     "middle": 2
    },
-   "reviewSignalsBySubject": {}
+   "reviewSignalsBySubject": {
+    "english": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     },
+     "middle": {
+      "mentions": 2,
+      "authors": 2
+     }
+    }
+   }
   },
   {
    "academyId": "3000053109",
@@ -109547,13 +112036,13 @@
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "middle": 1
+    "middle": 2
    },
    "reviewSignalsBySubject": {
     "english": {
      "middle": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      }
     }
    }
@@ -110757,7 +113246,7 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "middle": 1,
-    "high": 1
+    "high": 2
    },
    "reviewSignalsBySubject": {
     "etc": {
@@ -110766,8 +113255,8 @@
       "authors": 1
      },
      "high": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      }
     }
    }
@@ -111247,6 +113736,27 @@
      }
     }
    }
+  },
+  {
+   "academyId": "3000042313",
+   "name": "목동최상위수학학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동동로12길 43",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "math": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
   },
   {
    "academyId": "3000032367",
@@ -112492,6 +115002,36 @@
    }
   },
   {
+   "academyId": "3000042274",
+   "name": "오늘도발레학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 목동중앙남로 3",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "elem_low": 1
+   },
+   "reviewSignalsBySubject": {
+    "arts": {
+     "elem_low": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
+  },
+  {
    "academyId": "3000038390",
    "name": "수학의봄학원",
    "regionId": "mokdong",
@@ -113621,6 +116161,36 @@
    }
   },
   {
+   "academyId": "3000042861",
+   "name": "온앤온무용아카데미학원",
+   "regionId": "mokdong",
+   "address": "서울특별시 양천구 공항대로 596",
+   "evidence": [],
+   "heldCourseSignals": [],
+   "unverifiedPreviousBands": [],
+   "auditedAt": "2026-12-16",
+   "version": "2026-09-20.3",
+   "status": "unknown",
+   "basis": "대상 학년 미확인",
+   "bands": [],
+   "bySubject": {
+    "arts": []
+   },
+   "bandBasis": {},
+   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "reviewSignals": {
+    "middle": 1
+   },
+   "reviewSignalsBySubject": {
+    "arts": {
+     "middle": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
+  },
+  {
    "academyId": "3000029045",
    "name": "클라비어음악학원",
    "regionId": "mokdong",
@@ -114496,12 +117066,12 @@
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "middle": 1
+    "middle": 2
    },
    "reviewSignalsBySubject": {
     "etc": {
      "middle": {
-      "mentions": 1,
+      "mentions": 2,
       "authors": 1
      }
     }
@@ -115010,7 +117580,7 @@
     {
      "registrationId": "3000043794",
      "field": "review_mentions",
-     "text": "후기 39건(작성자 37명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 37건(작성자 36명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -115018,8 +117588,8 @@
       "science"
      ],
      "basis": "reviews",
-     "mentions": 39,
-     "authors": 37,
+     "mentions": 37,
+     "authors": 36,
      "share": 0.97
     }
    ],
@@ -115044,14 +117614,14 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "high": 39,
+    "high": 37,
     "middle": 1
    },
    "reviewSignalsBySubject": {
     "science": {
      "high": {
-      "mentions": 39,
-      "authors": 37
+      "mentions": 37,
+      "authors": 36
      },
      "middle": {
       "mentions": 1,
@@ -117534,28 +120104,52 @@
    "name": "반포이엠수학학원",
    "regionId": "banpo",
    "address": "서울특별시 서초구 신반포로 177",
-   "evidence": [],
+   "evidence": [
+    {
+     "registrationId": "3000048746",
+     "field": "review_mentions",
+     "text": "후기 5건(작성자 2명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "basis": "reviews",
+     "mentions": 5,
+     "authors": 2,
+     "share": 0.83
+    }
+   ],
    "heldCourseSignals": [],
    "unverifiedPreviousBands": [],
    "auditedAt": "2026-12-16",
    "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
+   "status": "review_mentions",
+   "basis": "후기 반복 언급",
+   "bands": [
+    "middle"
+   ],
    "bySubject": {
-    "math": []
+    "math": [
+     "middle"
+    ]
    },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
+   "bandBasis": {
+    "math": {
+     "middle": "reviews"
+    }
+   },
+   "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 3,
+    "middle": 5,
     "high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
      "middle": {
-      "mentions": 3,
-      "authors": 1
+      "mentions": 5,
+      "authors": 2
      },
      "high": {
       "mentions": 1,
@@ -119508,7 +122102,7 @@
     {
      "registrationId": "3000034445",
      "field": "review_mentions",
-     "text": "후기 58건(작성자 58명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 59건(작성자 59명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -119516,8 +122110,8 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 58,
-     "authors": 58,
+     "mentions": 59,
+     "authors": 59,
      "share": 0.63
     }
    ],
@@ -119548,24 +122142,24 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "elem_low": 21,
-    "high": 12,
-    "middle": 58,
+    "elem_low": 20,
+    "high": 13,
+    "middle": 59,
     "elem_high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
      "elem_low": {
-      "mentions": 21,
-      "authors": 17
+      "mentions": 20,
+      "authors": 16
      },
      "high": {
-      "mentions": 12,
-      "authors": 12
+      "mentions": 13,
+      "authors": 13
      },
      "middle": {
-      "mentions": 58,
-      "authors": 58
+      "mentions": 59,
+      "authors": 59
      },
      "elem_high": {
       "mentions": 1,
@@ -121089,17 +123683,8 @@
     }
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {
-    "middle": 1
-   },
-   "reviewSignalsBySubject": {
-    "arts": {
-     "middle": {
-      "mentions": 1,
-      "authors": 1
-     }
-    }
-   }
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
   },
   {
    "academyId": "3000050279",
@@ -122220,17 +124805,8 @@
     }
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {
-    "high": 1
-   },
-   "reviewSignalsBySubject": {
-    "math": {
-     "high": {
-      "mentions": 1,
-      "authors": 1
-     }
-    }
-   }
+   "reviewSignals": {},
+   "reviewSignalsBySubject": {}
   },
   {
    "academyId": "3000041071",
@@ -127553,8 +130129,17 @@
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
+   "reviewSignals": {
+    "elem_low": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "elem_low": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000060361",
@@ -132935,7 +135520,8 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "middle": 2,
-    "high": 1
+    "high": 1,
+    "elem_low": 1
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -132944,6 +135530,10 @@
       "authors": 2
      },
      "high": {
+      "mentions": 1,
+      "authors": 1
+     },
+     "elem_low": {
       "mentions": 1,
       "authors": 1
      }
@@ -133941,7 +136531,7 @@
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
     "high": 2,
-    "middle": 1
+    "middle": 2
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -133950,8 +136540,8 @@
       "authors": 2
      },
      "middle": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      }
     }
    }
@@ -135245,7 +137835,7 @@
      "basis": "reviews",
      "mentions": 6,
      "authors": 6,
-     "share": 0.86
+     "share": 0.75
     }
    ],
    "heldCourseSignals": [],
@@ -135270,7 +137860,7 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "middle": 6,
-    "high": 1
+    "high": 2
    },
    "reviewSignalsBySubject": {
     "korean": {
@@ -135279,8 +137869,8 @@
       "authors": 6
      },
      "high": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      }
     }
    }
@@ -137126,7 +139716,7 @@
    "reviewSignals": {
     "elem_low": 1,
     "high": 2,
-    "middle": 2
+    "middle": 1
    },
    "reviewSignalsBySubject": {
     "english": {
@@ -137139,8 +139729,8 @@
       "authors": 2
      },
      "middle": {
-      "mentions": 2,
-      "authors": 2
+      "mentions": 1,
+      "authors": 1
      }
     }
    }
@@ -139867,7 +142457,7 @@
     {
      "registrationId": "3000039400",
      "field": "review_mentions",
-     "text": "후기 23건(작성자 16명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 24건(작성자 16명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -139875,14 +142465,14 @@
       "english"
      ],
      "basis": "reviews",
-     "mentions": 23,
+     "mentions": 24,
      "authors": 16,
-     "share": 0.51
+     "share": 0.5
     },
     {
      "registrationId": "3000039400",
      "field": "review_mentions",
-     "text": "후기 18건(작성자 14명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 20건(작성자 14명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -139890,9 +142480,9 @@
       "english"
      ],
      "basis": "reviews",
-     "mentions": 18,
+     "mentions": 20,
      "authors": 14,
-     "share": 0.4
+     "share": 0.42
     }
    ],
    "heldCourseSignals": [],
@@ -139925,18 +142515,18 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 23,
-    "high": 18,
+    "middle": 24,
+    "high": 20,
     "elem_high": 4
    },
    "reviewSignalsBySubject": {
     "english": {
      "middle": {
-      "mentions": 23,
+      "mentions": 24,
       "authors": 16
      },
      "high": {
-      "mentions": 18,
+      "mentions": 20,
       "authors": 14
      },
      "elem_high": {
@@ -140165,8 +142755,17 @@
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
+   "reviewSignals": {
+    "elem_high": 1
+   },
+   "reviewSignalsBySubject": {
+    "math": {
+     "elem_high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000038114",
@@ -140985,12 +143584,12 @@
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "high": 10
+    "high": 4
    },
    "reviewSignalsBySubject": {
     "korean": {
      "high": {
-      "mentions": 10,
+      "mentions": 4,
       "authors": 1
      }
     }
@@ -142628,7 +145227,7 @@
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "high": 2
+    "high": 1
    },
    "reviewSignalsBySubject": {}
   },
@@ -143380,7 +145979,7 @@
     {
      "registrationId": "17250",
      "field": "review_mentions",
-     "text": "후기 28건(작성자 28명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 27건(작성자 27명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -143388,9 +145987,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 28,
-     "authors": 28,
-     "share": 0.29
+     "mentions": 27,
+     "authors": 27,
+     "share": 0.28
     }
    ],
    "heldCourseSignals": [],
@@ -143419,7 +146018,7 @@
    "reviewSignals": {
     "elem_high": 18,
     "middle": 47,
-    "high": 28,
+    "high": 27,
     "elem_low": 5
    },
    "reviewSignalsBySubject": {
@@ -143433,8 +146032,8 @@
       "authors": 47
      },
      "high": {
-      "mentions": 28,
-      "authors": 28
+      "mentions": 27,
+      "authors": 27
      },
      "elem_low": {
       "mentions": 5,
@@ -143762,7 +146361,7 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "elem_low": 18,
+    "elem_low": 17,
     "elem_high": 7,
     "high": 10,
     "middle": 8
@@ -143770,7 +146369,7 @@
    "reviewSignalsBySubject": {
     "math": {
      "elem_low": {
-      "mentions": 14,
+      "mentions": 13,
       "authors": 8
      },
      "elem_high": {
@@ -148647,7 +151246,7 @@
     {
      "registrationId": "3000034217",
      "field": "review_mentions",
-     "text": "후기 6건(작성자 2명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 8건(작성자 2명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -148655,9 +151254,9 @@
       "english"
      ],
      "basis": "reviews",
-     "mentions": 6,
+     "mentions": 8,
      "authors": 2,
-     "share": 0.27
+     "share": 0.36
     }
    ],
    "heldCourseSignals": [
@@ -148694,27 +151293,27 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "elem_low": 11,
-    "elem_high": 2,
+    "elem_low": 10,
+    "elem_high": 1,
     "high": 3,
-    "middle": 6
+    "middle": 8
    },
    "reviewSignalsBySubject": {
     "english": {
      "elem_low": {
-      "mentions": 11,
+      "mentions": 10,
       "authors": 7
      },
      "elem_high": {
-      "mentions": 2,
-      "authors": 2
+      "mentions": 1,
+      "authors": 1
      },
      "high": {
       "mentions": 3,
       "authors": 3
      },
      "middle": {
-      "mentions": 6,
+      "mentions": 8,
       "authors": 2
      }
     }
@@ -159561,7 +162160,8 @@
    "reviewSignals": {
     "elem_high": 1,
     "elem_low": 1,
-    "middle": 6
+    "middle": 6,
+    "high": 1
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -159576,6 +162176,10 @@
      "middle": {
       "mentions": 6,
       "authors": 4
+     },
+     "high": {
+      "mentions": 1,
+      "authors": 1
      }
     }
    }
@@ -170493,14 +173097,14 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "high": 358,
-    "middle": 34,
+    "middle": 36,
     "elem_low": 7,
     "elem_high": 1
    },
    "reviewSignalsBySubject": {
     "english": {
      "high": {
-      "mentions": 45,
+      "mentions": 46,
       "authors": 44
      },
      "elem_low": {
@@ -170508,17 +173112,17 @@
       "authors": 4
      },
      "middle": {
-      "mentions": 1,
-      "authors": 1
+      "mentions": 2,
+      "authors": 2
      }
     },
     "math": {
      "high": {
-      "mentions": 241,
-      "authors": 224
+      "mentions": 240,
+      "authors": 223
      },
      "middle": {
-      "mentions": 26,
+      "mentions": 27,
       "authors": 23
      },
      "elem_low": {
@@ -170597,7 +173201,7 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "elem_low": 24,
+    "elem_low": 26,
     "middle": 2,
     "high": 5,
     "elem_high": 1
@@ -170605,8 +173209,8 @@
    "reviewSignalsBySubject": {
     "math": {
      "elem_low": {
-      "mentions": 24,
-      "authors": 24
+      "mentions": 26,
+      "authors": 25
      },
      "middle": {
       "mentions": 2,
@@ -171704,8 +174308,17 @@
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
+   "reviewSignals": {
+    "high": 1
+   },
+   "reviewSignalsBySubject": {
+    "arts": {
+     "high": {
+      "mentions": 1,
+      "authors": 1
+     }
+    }
+   }
   },
   {
    "academyId": "3000023234",
@@ -173154,18 +175767,18 @@
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "high": 2,
-    "middle": 5,
+    "middle": 7,
+    "high": 3,
     "elem_low": 1
    },
    "reviewSignalsBySubject": {
     "english": {
-     "high": {
-      "mentions": 2,
-      "authors": 2
-     },
      "middle": {
-      "mentions": 5,
+      "mentions": 7,
+      "authors": 1
+     },
+     "high": {
+      "mentions": 3,
       "authors": 1
      },
      "elem_low": {
@@ -173515,7 +176128,7 @@
    },
    "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 17,
+    "middle": 18,
     "elem_high": 31,
     "elem_low": 13,
     "high": 23
@@ -173523,8 +176136,8 @@
    "reviewSignalsBySubject": {
     "english": {
      "middle": {
-      "mentions": 17,
-      "authors": 17
+      "mentions": 18,
+      "authors": 18
      },
      "elem_high": {
       "mentions": 31,
@@ -173560,12 +176173,12 @@
      "basis": "reviews",
      "mentions": 18,
      "authors": 18,
-     "share": 0.51
+     "share": 0.53
     },
     {
      "registrationId": "3000025561",
      "field": "review_mentions",
-     "text": "후기 11건(작성자 10명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 10건(작성자 10명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -173573,9 +176186,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 11,
+     "mentions": 10,
      "authors": 10,
-     "share": 0.31
+     "share": 0.29
     }
    ],
    "heldCourseSignals": [],
@@ -173605,7 +176218,7 @@
    "reviewSignals": {
     "middle": 18,
     "elem_low": 3,
-    "high": 11,
+    "high": 10,
     "elem_high": 3
    },
    "reviewSignalsBySubject": {
@@ -173619,7 +176232,7 @@
       "authors": 3
      },
      "high": {
-      "mentions": 11,
+      "mentions": 10,
       "authors": 10
      },
      "elem_high": {
@@ -174227,12 +176840,12 @@
      "basis": "reviews",
      "mentions": 10,
      "authors": 10,
-     "share": 0.3
+     "share": 0.29
     },
     {
      "registrationId": "3000017660",
      "field": "review_mentions",
-     "text": "후기 21건(작성자 20명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 22건(작성자 21명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
      ],
@@ -174240,9 +176853,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 21,
-     "authors": 20,
-     "share": 0.64
+     "mentions": 22,
+     "authors": 21,
+     "share": 0.65
     }
    ],
    "heldCourseSignals": [],
@@ -174270,7 +176883,7 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "middle": 10,
-    "high": 21,
+    "high": 22,
     "elem_high": 2
    },
    "reviewSignalsBySubject": {
@@ -174280,8 +176893,8 @@
       "authors": 10
      },
      "high": {
-      "mentions": 21,
-      "authors": 20
+      "mentions": 22,
+      "authors": 21
      },
      "elem_high": {
       "mentions": 2,
@@ -174299,6 +176912,21 @@
     {
      "registrationId": "1000036581",
      "field": "review_mentions",
+     "text": "후기 3건(작성자 3명)이 이름 곁에서 이 구간을 말함",
+     "bands": [
+      "middle"
+     ],
+     "subjects": [
+      "math"
+     ],
+     "basis": "reviews",
+     "mentions": 3,
+     "authors": 3,
+     "share": 0.3
+    },
+    {
+     "registrationId": "1000036581",
+     "field": "review_mentions",
      "text": "후기 7건(작성자 7명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "high"
@@ -174309,7 +176937,7 @@
      "basis": "reviews",
      "mentions": 7,
      "authors": 7,
-     "share": 0.78
+     "share": 0.7
     }
    ],
    "heldCourseSignals": [],
@@ -174319,22 +176947,25 @@
    "status": "review_mentions",
    "basis": "후기 반복 언급",
    "bands": [
+    "middle",
     "high"
    ],
    "bySubject": {
     "math": [
+     "middle",
      "high"
     ]
    },
    "bandBasis": {
     "math": {
+     "middle": "reviews",
      "high": "reviews"
     }
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "high": 7,
-    "middle": 2
+    "middle": 3
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -174343,8 +176974,8 @@
       "authors": 7
      },
      "middle": {
-      "mentions": 2,
-      "authors": 2
+      "mentions": 3,
+      "authors": 3
      }
     }
    }
@@ -174642,7 +177273,7 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_high": 12,
-    "elem_low": 174,
+    "elem_low": 176,
     "high": 31,
     "middle": 9
    },
@@ -174653,8 +177284,8 @@
       "authors": 12
      },
      "elem_low": {
-      "mentions": 174,
-      "authors": 166
+      "mentions": 176,
+      "authors": 168
      },
      "high": {
       "mentions": 31,
@@ -175178,7 +177809,7 @@
     {
      "registrationId": "3000024872",
      "field": "review_mentions",
-     "text": "후기 18건(작성자 16명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 18건(작성자 17명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -175187,8 +177818,8 @@
      ],
      "basis": "reviews",
      "mentions": 18,
-     "authors": 16,
-     "share": 0.53
+     "authors": 17,
+     "share": 0.51
     },
     {
      "registrationId": "3000024872",
@@ -175232,21 +177863,21 @@
    "reviewSignals": {
     "middle": 18,
     "high": 10,
-    "elem_high": 6
+    "elem_high": 7
    },
    "reviewSignalsBySubject": {
     "math": {
      "middle": {
       "mentions": 18,
-      "authors": 16
+      "authors": 17
      },
      "high": {
       "mentions": 10,
       "authors": 9
      },
      "elem_high": {
-      "mentions": 6,
-      "authors": 5
+      "mentions": 7,
+      "authors": 6
      }
     }
    }
@@ -176044,7 +178675,7 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_high": 7,
-    "elem_low": 121,
+    "elem_low": 122,
     "high": 19,
     "middle": 2
    },
@@ -176055,7 +178686,7 @@
       "authors": 7
      },
      "elem_low": {
-      "mentions": 121,
+      "mentions": 122,
       "authors": 114
      },
      "high": {
@@ -176173,7 +178804,7 @@
     {
      "registrationId": "20218",
      "field": "review_mentions",
-     "text": "후기 82건(작성자 80명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 85건(작성자 83명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "elem_low"
      ],
@@ -176181,8 +178812,8 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 82,
-     "authors": 80,
+     "mentions": 85,
+     "authors": 83,
      "share": 0.27
     }
    ],
@@ -176214,9 +178845,9 @@
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
     "elem_high": 70,
-    "elem_low": 82,
+    "elem_low": 85,
     "high": 66,
-    "middle": 90
+    "middle": 91
    },
    "reviewSignalsBySubject": {
     "math": {
@@ -176225,16 +178856,16 @@
       "authors": 70
      },
      "elem_low": {
-      "mentions": 82,
-      "authors": 80
+      "mentions": 85,
+      "authors": 83
      },
      "high": {
       "mentions": 66,
       "authors": 64
      },
      "middle": {
-      "mentions": 90,
-      "authors": 87
+      "mentions": 91,
+      "authors": 88
      }
     }
    }
@@ -176664,28 +179295,28 @@
    },
    "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
    "reviewSignals": {
-    "high": 19,
-    "middle": 28,
+    "high": 18,
+    "middle": 27,
     "elem_high": 18,
-    "elem_low": 14
+    "elem_low": 15
    },
    "reviewSignalsBySubject": {
     "math": {
      "high": {
-      "mentions": 19,
-      "authors": 19
+      "mentions": 18,
+      "authors": 18
      },
      "middle": {
-      "mentions": 28,
-      "authors": 28
+      "mentions": 27,
+      "authors": 27
      },
      "elem_high": {
       "mentions": 18,
       "authors": 17
      },
      "elem_low": {
-      "mentions": 14,
-      "authors": 13
+      "mentions": 15,
+      "authors": 14
      }
     }
    }
@@ -177732,7 +180363,7 @@
      "basis": "reviews",
      "mentions": 57,
      "authors": 57,
-     "share": 0.42
+     "share": 0.43
     }
    ],
    "heldCourseSignals": [],
@@ -177762,7 +180393,7 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 40,
+    "middle": 39,
     "high": 17,
     "elem_low": 57,
     "elem_high": 21
@@ -177770,8 +180401,8 @@
    "reviewSignalsBySubject": {
     "math": {
      "middle": {
-      "mentions": 40,
-      "authors": 36
+      "mentions": 39,
+      "authors": 35
      },
      "high": {
       "mentions": 17,
@@ -177949,11 +180580,16 @@
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {
-    "high": 1
+    "high": 1,
+    "middle": 1
    },
    "reviewSignalsBySubject": {
     "science": {
      "high": {
+      "mentions": 1,
+      "authors": 1
+     },
+     "middle": {
       "mentions": 1,
       "authors": 1
      }
@@ -178042,7 +180678,7 @@
     {
      "registrationId": "3000027772",
      "field": "review_mentions",
-     "text": "후기 8건(작성자 8명)이 이름 곁에서 이 구간을 말함",
+     "text": "후기 9건(작성자 8명)이 이름 곁에서 이 구간을 말함",
      "bands": [
       "middle"
      ],
@@ -178050,9 +180686,9 @@
       "math"
      ],
      "basis": "reviews",
-     "mentions": 8,
+     "mentions": 9,
      "authors": 8,
-     "share": 0.4
+     "share": 0.43
     }
    ],
    "heldCourseSignals": [],
@@ -178076,7 +180712,7 @@
    },
    "caveat": "공시에 없는 학년은 브랜드 단계·후기 반복 언급으로 정했습니다. 현재 개설 반은 학원에 확인해 주세요.",
    "reviewSignals": {
-    "middle": 8,
+    "middle": 9,
     "high": 2,
     "elem_high": 4,
     "elem_low": 6
@@ -178084,7 +180720,7 @@
    "reviewSignalsBySubject": {
     "math": {
      "middle": {
-      "mentions": 8,
+      "mentions": 9,
       "authors": 8
      },
      "high": {
@@ -179599,50 +182235,8 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038616",
-   "name": "와이피아노스튜디오음악교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 역삼로 306",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000043576",
    "name": "톰테(Tomte)아트미술교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 역삼로 306",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038832",
-   "name": "연세음악학원",
    "regionId": "daechi",
    "address": "서울특별시 강남구 역삼로 306",
    "evidence": [],
@@ -181076,27 +183670,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038874",
-   "name": "벤매쓰수학교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 역삼로 512",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000053718",
    "name": "국탑수학교습소",
    "regionId": "daechi",
@@ -181196,27 +183769,6 @@
    "bands": [],
    "bySubject": {
     "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038810",
-   "name": "안보라국어학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 도곡로 405",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -181760,27 +184312,6 @@
    "bands": [],
    "bySubject": {
     "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000039058",
-   "name": "내공수학교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 논현로51길 25",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -182334,27 +184865,6 @@
    "bands": [],
    "bySubject": {
     "science": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000039108",
-   "name": "대치스마트해법수학교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 개포로109길 9",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -183022,67 +185532,6 @@
     "general": []
    },
    "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038877",
-   "name": "더브리에수학교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 삼성로67길 13",
-   "evidence": [
-    {
-     "registrationId": "3000038877",
-     "field": "le_crse_list_nm",
-     "text": "중고등수학",
-     "bands": [
-      "middle",
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000038877",
-     "field": "course_names",
-     "text": "중고등수학",
-     "bands": [
-      "middle",
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "math": [
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "middle": "registered",
-     "high": "registered"
-    }
-   },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -185267,27 +187716,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038692",
-   "name": "한솔플라톤아카데미학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 삼성로 155",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000054696",
    "name": "문풀수학교습소",
    "regionId": "daechi",
@@ -186867,27 +189295,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038735",
-   "name": "아틀리에도곡(ART.ELIER DOGOK)미술교습소",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 남부순환로 2737",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000054420",
    "name": "어헤드잉글리시영어교습소",
    "regionId": "daechi",
@@ -188263,49 +190670,6 @@
     "general": []
    },
    "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038819",
-   "name": "케이엔에스초중등3관영어학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 도곡로 516",
-   "evidence": [
-    {
-     "registrationId": "3000038819",
-     "field": "name",
-     "text": "케이엔에스초중등3관영어학원",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "middle"
-   ],
-   "bySubject": {
-    "english": [
-     "middle"
-    ]
-   },
-   "bandBasis": {
-    "english": {
-     "middle": "registered"
-    }
-   },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -190788,27 +193152,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038824",
-   "name": "포도밭학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 역삼로 460",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000052110",
    "name": "대치개선교육",
    "regionId": "daechi",
@@ -191698,27 +194041,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038770",
-   "name": "스무살의이야기학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 선릉로82길 12",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000051546",
    "name": "띵크앤리드더대치영어학원",
    "regionId": "daechi",
@@ -191775,27 +194097,6 @@
    "bands": [],
    "bySubject": {
     "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000039038",
-   "name": "스터디원수학학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 남부순환로 2909",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -191990,27 +194291,6 @@
    "name": "대치이강프리미엄",
    "regionId": "daechi",
    "address": "서울특별시 강남구 삼성로 352",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038825",
-   "name": "대치인스카이에듀학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 선릉로64길 10-1",
    "evidence": [],
    "heldCourseSignals": [],
    "unverifiedPreviousBands": [],
@@ -192274,27 +194554,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000038740",
-   "name": "대치혜성학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 삼성로67길 18",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000039679",
    "name": "정향국어학원",
    "regionId": "daechi",
@@ -192309,27 +194568,6 @@
    "bands": [],
    "bySubject": {
     "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038737",
-   "name": "혜성코멧학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 삼성로67길 18",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -193809,27 +196047,6 @@
    "bands": [],
    "bySubject": {
     "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000039024",
-   "name": "박샘조형예술학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 선릉로82길 10",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -195543,42 +197760,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000039094",
-   "name": "에듀아고라",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 강남대로84길 8",
-   "evidence": [],
-   "heldCourseSignals": [
-    {
-     "registrationId": "3000039094",
-     "field": "le_crse_list_nm",
-     "text": "진학상담지도,실용외국어(유아/초·중·고),",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    },
-    {
-     "registrationId": "3000042639",
-     "field": "le_crse_list_nm",
-     "text": "실용외국어(유아/초·중·고),",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    }
-   ],
-   "unverifiedPreviousBands": [
-    "elem_low"
-   ],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000052718",
    "name": "에스알피(SRP)에듀학원",
    "regionId": "daechi",
@@ -195666,27 +197847,6 @@
      "high": "registered"
     }
    },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038842",
-   "name": "에스엔티(SNT)단대관학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 도곡로87길 7",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -197093,27 +199253,6 @@
    "bands": [],
    "bySubject": {
     "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000038665",
-   "name": "최혜진무용학원",
-   "regionId": "daechi",
-   "address": "서울특별시 강남구 언주로 321",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -202890,27 +205029,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042238",
-   "name": "올바른수학학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동서로 67",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000052676",
    "name": "니드수학교습소",
    "regionId": "mokdong",
@@ -205757,27 +207875,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042717",
-   "name": "칸스음악학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 중앙로32길 55",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000051704",
    "name": "뮤엠영어양화초점영어교습소",
    "regionId": "mokdong",
@@ -206648,27 +208745,6 @@
    "bands": [],
    "bySubject": {
     "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042817",
-   "name": "올바른미술학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동서로 213",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -208348,379 +210424,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042327",
-   "name": "미라클수학교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로8길 29",
-   "evidence": [
-    {
-     "registrationId": "3000042327",
-     "field": "le_crse_list_nm",
-     "text": " 수학초등I",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등I",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등I",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등I",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등A",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등A",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등B",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등B",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등B",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등C",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등C",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등C",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등D",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등D",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등D",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등E",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등E",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등F",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등F",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등F",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학초등G",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학중등G",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042327",
-     "field": "course_names",
-     "text": "수학고등G",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high",
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered",
-     "high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000048307",
    "name": "한우리독서토론양천신목논술교습소",
    "regionId": "mokdong",
@@ -209190,123 +210893,6 @@
      "elem_high": "registered",
      "middle": "registered",
      "high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042122",
-   "name": "생각의뜰독서논술교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로 385",
-   "evidence": [
-    {
-     "registrationId": "3000042122",
-     "field": "le_crse_list_nm",
-     "text": "초등논술A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술B",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술C",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술D",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042122",
-     "field": "course_names",
-     "text": "초등논술F",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high"
-   ],
-   "bySubject": {
-    "korean": [
-     "elem_low",
-     "elem_high"
-    ]
-   },
-   "bandBasis": {
-    "korean": {
-     "elem_low": "registered",
-     "elem_high": "registered"
     }
    },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -210303,27 +211889,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042981",
-   "name": "기출이답이다학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로 63",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000050731",
    "name": "이앤모어영어학원",
    "regionId": "mokdong",
@@ -210723,488 +212288,6 @@
    },
    "bandBasis": {
     "korean": {
-     "elem_low": "registered",
-     "elem_high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042805",
-   "name": "수학의시작수학교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동중앙남로 100",
-   "evidence": [
-    {
-     "registrationId": "3000042805",
-     "field": "le_crse_list_nm",
-     "text": "수학초등A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등B",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등C",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등D",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등F",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등G",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등H",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등A",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등B",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등C",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등D",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등E",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등F",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등G",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학중등H",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학고등A",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학고등B",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042805",
-     "field": "course_names",
-     "text": "수학초등I",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high",
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered",
-     "high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042666",
-   "name": "창조국어교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동중앙남로 100",
-   "evidence": [
-    {
-     "registrationId": "3000042666",
-     "field": "le_crse_list_nm",
-     "text": "중등국어다",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "중등국어다",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "중등국어라",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "고등국어가",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "초등국어가",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "초등국어나",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "초등국어다",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "초등국어라",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "중등국어가",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042666",
-     "field": "course_names",
-     "text": "중등국어나",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "korean"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "korean": [
-     "elem_low",
-     "elem_high",
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "korean": {
-     "middle": "registered",
-     "high": "registered",
      "elem_low": "registered",
      "elem_high": "registered"
     }
@@ -212877,123 +213960,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042803",
-   "name": "명랑아트미술교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동중앙본로30길 10",
-   "evidence": [
-    {
-     "registrationId": "3000042803",
-     "field": "le_crse_list_nm",
-     "text": "초등미술E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042803",
-     "field": "course_names",
-     "text": "초등미술E",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042803",
-     "field": "course_names",
-     "text": "초등미술A",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042803",
-     "field": "course_names",
-     "text": "초등미술B",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042803",
-     "field": "course_names",
-     "text": "초등미술C",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042803",
-     "field": "course_names",
-     "text": "초등미술D",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "arts"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high"
-   ],
-   "bySubject": {
-    "arts": [
-     "elem_low",
-     "elem_high"
-    ]
-   },
-   "bandBasis": {
-    "arts": {
-     "elem_low": "registered",
-     "elem_high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000048631",
    "name": "목2동스마트해법수학교습소",
    "regionId": "mokdong",
@@ -213812,27 +214778,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042332",
-   "name": "김현구국어",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로 379",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000052514",
    "name": "재야의고수수학전문학원",
    "regionId": "mokdong",
@@ -214223,27 +215168,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042549",
-   "name": "신정딥매쓰수학교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 신정로7길 60-14",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000052248",
    "name": "민쌤국어교습소",
    "regionId": "mokdong",
@@ -214342,27 +215266,6 @@
    "bands": [],
    "bySubject": {
     "korean": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042307",
-   "name": "발레아트무용학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 오목로 280",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
    },
    "bandBasis": {},
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
@@ -214627,207 +215530,6 @@
     "arts": []
    },
    "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042547",
-   "name": "생각수학교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동로21길 13",
-   "evidence": [
-    {
-     "registrationId": "3000042547",
-     "field": "le_crse_list_nm",
-     "text": "초등수학1",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "초등수학1",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "초등수학2",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "초등수학3",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "초등수학4",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "초등수학5",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "중등수학1",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "중등수학2",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "중등수학3",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "고등수학1",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "고등수학2",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042547",
-     "field": "course_names",
-     "text": "고등수학3",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high",
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered",
-     "high": "registered"
-    }
-   },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -215281,91 +215983,6 @@
     "arts": []
    },
    "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042769",
-   "name": "솔루션영어교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 오목로54길 9",
-   "evidence": [
-    {
-     "registrationId": "3000042769",
-     "field": "le_crse_list_nm",
-     "text": "영어A고등",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042769",
-     "field": "course_names",
-     "text": "영어A고등",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042769",
-     "field": "course_names",
-     "text": "영어B고등",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042769",
-     "field": "course_names",
-     "text": "영어C중등",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "english"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "english": [
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "english": {
-     "high": "registered",
-     "middle": "registered"
-    }
-   },
    "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
    "reviewSignals": {},
    "reviewSignalsBySubject": {}
@@ -217332,112 +217949,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042384",
-   "name": "페트라수학교습소",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로10길 11",
-   "evidence": [
-    {
-     "registrationId": "3000042384",
-     "field": "le_crse_list_nm",
-     "text": " 초등수학",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042384",
-     "field": "course_names",
-     "text": "초등수학",
-     "bands": [
-      "elem_low",
-      "elem_high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042384",
-     "field": "course_names",
-     "text": "중등수학",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042384",
-     "field": "course_names",
-     "text": "중등수학2",
-     "bands": [
-      "middle"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    },
-    {
-     "registrationId": "3000042384",
-     "field": "course_names",
-     "text": "고등수학",
-     "bands": [
-      "high"
-     ],
-     "subjects": [
-      "math"
-     ],
-     "url": "https://open.neis.go.kr/hub/acaInsTiInfo",
-     "basis": "registered"
-    }
-   ],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "registered_courses",
-   "basis": "교육청 등록명·교습과정",
-   "bands": [
-    "elem_low",
-    "elem_high",
-    "middle",
-    "high"
-   ],
-   "bySubject": {
-    "math": [
-     "elem_low",
-     "elem_high",
-     "middle",
-     "high"
-    ]
-   },
-   "bandBasis": {
-    "math": {
-     "elem_low": "registered",
-     "elem_high": "registered",
-     "middle": "registered",
-     "high": "registered"
-    }
-   },
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000051523",
    "name": "포엠피아노교습소",
    "regionId": "mokdong",
@@ -217823,27 +218334,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042592",
-   "name": "엠투학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로 387",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "general": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000053448",
    "name": "강단국어학원",
    "regionId": "mokdong",
@@ -218178,42 +218668,6 @@
    "evidence": [],
    "heldCourseSignals": [],
    "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "english": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042163",
-   "name": "임팩트세븐10단지관학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동서로 383",
-   "evidence": [],
-   "heldCourseSignals": [
-    {
-     "registrationId": "3000042163",
-     "field": "le_crse_list_nm",
-     "text": "실용외국어(유아/초·중·고)",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    },
-    {
-     "registrationId": "3000042163",
-     "field": "le_crse_nm",
-     "text": "실용외국어(유아/초·중·고)",
-     "reason": "교습과정 분류명이며 실제 모집 학년 아님"
-    }
-   ],
-   "unverifiedPreviousBands": [
-    "elem_low"
-   ],
    "auditedAt": "2026-12-16",
    "version": "2026-09-20.3",
    "status": "unknown",
@@ -219345,27 +219799,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042313",
-   "name": "목동최상위수학학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동동로12길 43",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "math": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "30406",
    "name": "목동태학관아카데미학원",
    "regionId": "mokdong",
@@ -219757,27 +220190,6 @@
    "reviewSignalsBySubject": {}
   },
   {
-   "academyId": "3000042274",
-   "name": "오늘도발레학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 목동중앙남로 3",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
    "academyId": "3000053870",
    "name": "큐브플러스에듀학원",
    "regionId": "mokdong",
@@ -219992,27 +220404,6 @@
    "name": "오늘도발레학원등촌역점학원",
    "regionId": "mokdong",
    "address": "서울특별시 양천구 등촌로 228",
-   "evidence": [],
-   "heldCourseSignals": [],
-   "unverifiedPreviousBands": [],
-   "auditedAt": "2026-12-16",
-   "version": "2026-09-20.3",
-   "status": "unknown",
-   "basis": "대상 학년 미확인",
-   "bands": [],
-   "bySubject": {
-    "arts": []
-   },
-   "bandBasis": {},
-   "caveat": "공시 과정 기준이며 현재 모집 학년은 학원에 확인이 필요합니다.",
-   "reviewSignals": {},
-   "reviewSignalsBySubject": {}
-  },
-  {
-   "academyId": "3000042861",
-   "name": "온앤온무용아카데미학원",
-   "regionId": "mokdong",
-   "address": "서울특별시 양천구 공항대로 596",
    "evidence": [],
    "heldCourseSignals": [],
    "unverifiedPreviousBands": [],

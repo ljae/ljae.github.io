@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-16T08:04:45.457274+00:00",
+ "generatedAt": "2026-12-16T23:13:07.467765+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -370,6 +370,21 @@
    ]
   },
   {
+   "title": "공통수학2 개강 #목동수학학원",
+   "url": "https://blog.naver.com/highmath_viewscience/224519245606",
+   "postedAt": "2026-12-16",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "공통 개강",
+   "source": "blog",
+   "dates": [
+    "2026-12-22"
+   ],
+   "bands": []
+  },
+  {
    "title": "송파메가스터디학원 · 2027 정시 지원전략 설명회",
    "url": "https://russelsp.megastudy.net/",
    "key": "https://russelsp.megastudy.net/#2027 정시 지원전략 설명회",
@@ -708,7 +723,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재수 개강",
+   "label": "재원 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -729,6 +744,39 @@
    "source": "blog",
    "dates": [
     "2027-01-01"
+   ],
+   "bands": []
+  },
+  {
+   "title": "겨울방학 고등수학특강, 1월 1일 개강 대치동 주연학원 1관 개별진도",
+   "url": "https://blog.naver.com/munhwa82/224519503934",
+   "postedAt": "2026-12-16",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "주연 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-01"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
+   "url": "https://blog.naver.com/suneung-solution/224519392228",
+   "postedAt": "2026-12-16",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "수리 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-02",
+    "2027-01-05"
    ],
    "bands": []
   },
@@ -1032,6 +1080,24 @@
     "2027-01-09"
    ],
    "bands": []
+  },
+  {
+   "title": "[반포리브영어] 2027 예비고1 영어 기초반 개강 | 1월 9일(토) 확정",
+   "url": "https://blog.naver.com/banpo_riv_english/224519160613",
+   "postedAt": "2026-12-16",
+   "kind": "open",
+   "regions": [
+    "banpo"
+   ],
+   "label": "리브 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-09"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "목동씨사이트학원, 2028학년도 약술형 논술 개념반 1월 개강",

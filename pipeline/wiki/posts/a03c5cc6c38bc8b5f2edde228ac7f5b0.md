@@ -19,9 +19,9 @@ stale_after:
 
 ## 요약
 <!-- auto:digest -->
-- 감성 +0.73 (긍정) · 신뢰도 0.02 · 스팸 0.40
+- 감성 +0.73 (긍정) · 신뢰도 0.04 · 스팸 0.40
 - 붙은 학원 1곳 · 과목 english
-- 등급반 언급: top
+- 등급반 언급: basic·top
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
