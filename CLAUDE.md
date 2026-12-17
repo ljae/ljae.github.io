@@ -2809,3 +2809,26 @@ NEIS 교습과정은 대부분 '보습·논술'·'실용외국어(유아/초·�
 `reviews` 면 문턱·이음 규칙을, `curated` 면 시드 단계를, `registered` 면
 공시 원문을 본다. 비어 있으면 세 곳 어디에서도 못 읽은 것이고, 그건 낮은
 점수가 아니라 아직 모르는 것이다.
+
+---
+
+## 고정 높이 카드 격자 금지 + 배포 지연 자동 감시 (2026-12-17)
+
+코드 변경 없이 야간 데이터만 498 → 507개로 늘었는데, `Deploy to GitHub Pages` 가
+이틀 연속 실패해 사이트가 12-15 스냅샷에 멈췄다. 원인은 둘이었다.
+
+1. **데이터가 늘면 높이가 커지는 카드를 고정 `mainAxisExtent` `SliverGrid` 에 넣었다.**
+   `RankingPage` 카드에 과목·학년 배지가 늘어나면서 320/375px 에서 하단 `10.0px`
+   RenderFlex 오버플로가 났고, `redesign_test.dart` 가 깨져 배포가 막혔다.
+   → 동적 데이터 카드는 `SliverGrid(mainAxisExtent: ...)` 를 쓰지 않고 행 단위
+     `SliverList` 로 자연 높이를 따르게 둔다. `RankCard` 타일과 모바일 하단 바도
+     큰 글씨(`textScaler: 1.5`)에서 넘치지 않게 `Flexible` / `minHeight` 로 풀었다.
+   → `app/test/layout_resilience_test.dart` 가 (a) 320px + 1.5x 글씨 크기 최악 합성
+     데이터, (b) 실데이터 4개 학군 × 6개 과목 전수 스윕, (c) `lib/features/` 의
+     고정 `mainAxisExtent` `SliverGrid` 재도입 금지를 매 빌드마다 검사한다.
+
+2. **배포가 막혀도 `parent-service-health.yml` 이 3일간 초록불이었다.**
+   `parent_service_audit.py` 가 공개 데이터 나이(`max_age_days=3`)만 봤기 때문이다.
+   → `--repo-meta app/assets/data/meta.json` 옵션을 추가해 `main` 최신 데이터와
+     라이브 `meta.json` 의 시각을 대조한다. `main` 갱신 후 1시간(유예)이 지나도
+     라이브가 뒤처져 있으면 `deploy_behind_main` 으로 즉시 실패한다.

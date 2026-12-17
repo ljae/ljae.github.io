@@ -88,3 +88,23 @@ def test_unknown_publication_baseline_cannot_silently_pass(count):
     old = metadata(); old['rankingQuality']['validMentions'] = count
     new = metadata(); new['rankingQuality']['validMentions'] = 20000
     assert publication_comparison(new, old)['problems'] == ['publication_baseline_unknown']
+
+
+def test_deploy_behind_main_flags_stuck_deployment_after_grace_window():
+    live = metadata('2026-11-08T00:00:00Z')
+    repo_old = metadata('2026-11-08T22:00:00Z')  # 2h before NOW (> 1h grace)
+    stuck = audit(live, [], now=NOW, repo_meta=repo_old)
+    assert not stuck['healthy']
+    assert 'deploy_behind_main' in stuck['problems']
+    assert stuck['deployLagHours'] == 22.0
+
+    # Within the 1h grace window while deploy may still be running: no false alarm.
+    repo_fresh = metadata('2026-11-08T23:30:00Z')  # 30m before NOW
+    in_flight = audit(live, [], now=NOW, repo_meta=repo_fresh)
+    assert in_flight['healthy']
+    assert in_flight['deployLagHours'] == 23.5
+
+    # Live matches main: healthy with 0 lag.
+    synced = audit(repo_old, [], now=NOW, repo_meta=repo_old)
+    assert synced['healthy']
+    assert synced['deployLagHours'] == 0.0

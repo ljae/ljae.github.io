@@ -32,12 +32,14 @@ def read_public(name):
 
 
 def audit(meta, academies, *, now=None, region='mokdong', subject='math',
-          grade='elementary', limit=20, max_age_days=3):
+          grade='elementary', limit=20, max_age_days=3, repo_meta=None,
+          max_deploy_lag_hours=1.0):
     if not 1 <= limit <= 20:
         raise ValueError('research limit must be 1..20')
     now = now or datetime.now(timezone.utc)
     problems = []
     age = None
+    generated = None
     try:
         generated = datetime.fromisoformat(meta['generatedAt'].replace('Z', '+00:00'))
         if generated.tzinfo is None:
@@ -48,7 +50,25 @@ def audit(meta, academies, *, now=None, region='mokdong', subject='math',
         elif age > max_age_days:
             problems.append('stale_public_data')
     except (KeyError, TypeError, ValueError):
+        generated = None
         problems.append('unknown_generation_time')
+    deploy_lag_hours = None
+    if repo_meta is not None:
+        try:
+            repo_generated = datetime.fromisoformat(
+                repo_meta['generatedAt'].replace('Z', '+00:00')
+            )
+            if repo_generated.tzinfo is None:
+                raise ValueError('missing timezone')
+            if generated is not None:
+                deploy_lag_hours = round(
+                    (repo_generated - generated).total_seconds() / 3600, 2
+                )
+                repo_age_hours = (now - repo_generated).total_seconds() / 3600
+                if repo_generated > generated and repo_age_hours > max_deploy_lag_hours:
+                    problems.append('deploy_behind_main')
+        except (KeyError, TypeError, ValueError):
+            problems.append('unknown_repo_generation_time')
     if meta.get('mode') != 'live':
         problems.append('not_live_data')
     source_ages = {}
@@ -122,6 +142,7 @@ def audit(meta, academies, *, now=None, region='mokdong', subject='math',
     quality = meta.get('rankingQuality', {})
     return {'checkedAt': now.isoformat(), 'generatedAt': meta.get('generatedAt'),
             'ageDays': round(age, 2) if age is not None else None,
+            'deployLagHours': deploy_lag_hours,
             'healthy': not problems, 'problems': problems,
             'sourceAgeDays': source_ages,
             'pilot': {'region': region, 'subject': subject, 'grade': grade,
@@ -159,12 +180,15 @@ def main(argv=None):
     p.add_argument('--live', action='store_true')
     p.add_argument('--compare-live', action='store_true',
                    help='Hold large coverage drops against the deployed snapshot')
+    p.add_argument('--repo-meta', type=Path, default=None,
+                   help='Repository meta.json to detect when live deploy lags main')
     p.add_argument('--asset-dir', type=Path, default=Path('app/assets/data'))
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--fail-unhealthy', action='store_true')
     args = p.parse_args(argv)
     load = read_public if args.live else lambda n: json.loads((args.asset_dir / n).read_text())
-    report = audit(load('meta.json'), load('academies.json'))
+    repo_meta = json.loads(args.repo_meta.read_text()) if args.repo_meta else None
+    report = audit(load('meta.json'), load('academies.json'), repo_meta=repo_meta)
     if args.compare_live:
         comparison = publication_comparison(load('meta.json'), read_public('meta.json'))
         report['publicationComparison'] = comparison
@@ -172,7 +196,7 @@ def main(argv=None):
         report['healthy'] = not report['problems']
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    print(json.dumps({k: report[k] for k in ['healthy', 'ageDays', 'problems', 'pilot', 'modelCalls']}))
+    print(json.dumps({k: report[k] for k in ['healthy', 'ageDays', 'deployLagHours', 'problems', 'pilot', 'modelCalls']}))
     return 1 if args.fail_unhealthy and not report['healthy'] else 0
 
 

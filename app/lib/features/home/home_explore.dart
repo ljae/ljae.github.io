@@ -677,42 +677,45 @@ class RankCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              FittedBox(
-                                fit: BoxFit.scaleDown,
-                                alignment: Alignment.centerLeft,
-                                child: Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(
-                                        text: rank != null ? '$rank' : '',
-                                        style: TextStyle(
-                                          fontSize: narrowCard || small
-                                              ? 36
-                                              : 50,
-                                          height: 1,
-                                          fontWeight: FontWeight.w900,
-                                          letterSpacing: -2.5,
-                                          color: rank != null
-                                              ? Colors.white
-                                              : Colors.white54,
-                                          fontFeatures: const [
-                                            FontFeature.tabularFigures(),
-                                          ],
-                                        ),
-                                      ),
-                                      if (rank != null)
-                                        const TextSpan(
-                                          text: ' 위',
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.centerLeft,
+                                  child: Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(
+                                          text: rank != null ? '$rank' : '',
                                           style: TextStyle(
-                                            fontSize: 17,
-                                            fontWeight: FontWeight.w800,
-                                            color: Colors.white,
+                                            fontSize: narrowCard || small
+                                                ? 36
+                                                : 50,
+                                            height: 1,
+                                            fontWeight: FontWeight.w900,
+                                            letterSpacing: -2.5,
+                                            color: rank != null
+                                                ? Colors.white
+                                                : Colors.white54,
+                                            fontFeatures: const [
+                                              FontFeature.tabularFigures(),
+                                            ],
                                           ),
                                         ),
-                                    ],
+                                        if (rank != null)
+                                          const TextSpan(
+                                            text: ' 위',
+                                            style: TextStyle(
+                                              fontSize: 17,
+                                              fontWeight: FontWeight.w800,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
+                              const SizedBox(height: 4),
                               Text(
                                 rank != null
                                     ? '$regionLabel · ${subjectNames[subject] ?? ''}'

@@ -481,7 +481,7 @@ class _BottomBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Container(
-        height: 62,
+        constraints: const BoxConstraints(minHeight: 62),
         decoration: BoxDecoration(
           color: darkExplorePath(location)
               ? Colors.black
@@ -495,55 +495,68 @@ class _BottomBar extends StatelessWidget {
             ),
           ),
         ),
-        child: Row(
-          children: [
-            for (var i = 0; i < navItems.length; i++)
-              Expanded(
-                child: InkWell(
-                  onTap: () => context.go(navItems[i].$1),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: i == index
-                          ? accent.withValues(alpha: dark ? 0.12 : 0.06)
-                          : Colors.transparent,
-                      border: Border(
-                        top: BorderSide(
-                          color: i == index ? accent : Colors.transparent,
-                          width: AppRule.bold,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 0; i < navItems.length; i++)
+                Expanded(
+                  child: InkWell(
+                    onTap: () => context.go(navItems[i].$1),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: i == index
+                            ? accent.withValues(alpha: dark ? 0.12 : 0.06)
+                            : Colors.transparent,
+                        border: Border(
+                          top: BorderSide(
+                            color: i == index ? accent : Colors.transparent,
+                            width: AppRule.bold,
+                          ),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 2,
+                          vertical: 6,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              navItems[i].$3,
+                              size: 20,
+                              color: i == index
+                                  ? AppColors.inkOn(dark)
+                                  : AppColors.mutedOn(dark),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              navItems[i].$2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Paperlogy',
+                                fontSize: 11,
+                                fontWeight: i == index
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                letterSpacing: -0.3,
+                                color: i == index
+                                    ? AppColors.inkOn(dark)
+                                    : AppColors.mutedOn(dark),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          navItems[i].$3,
-                          size: 20,
-                          color: i == index
-                              ? AppColors.inkOn(dark)
-                              : AppColors.mutedOn(dark),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          navItems[i].$2,
-                          style: TextStyle(
-                            fontFamily: 'Paperlogy',
-                            fontSize: 11,
-                            fontWeight: i == index
-                                ? FontWeight.w800
-                                : FontWeight.w500,
-                            letterSpacing: -0.3,
-                            color: i == index
-                                ? AppColors.inkOn(dark)
-                                : AppColors.mutedOn(dark),
-                          ),
-                        ),
-                      ],
-                    ),
                   ),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );

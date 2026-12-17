@@ -27,6 +27,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /app/assets/data/meta.json
             /pipeline/edutree/
             /pipeline/tests/test_parent_service_audit.py
       - uses: actions/setup-python@v5
@@ -35,7 +36,7 @@ jobs:
       - run: python -m pip install pytest
       - run: python -m pytest pipeline/tests/test_parent_service_audit.py -q
       - name: Audit deployed data and prepare 20 research tasks
-        run: python -m pipeline.edutree.parent_service_audit --live --output parent-service-health.json --fail-unhealthy
+        run: python -m pipeline.edutree.parent_service_audit --live --repo-meta app/assets/data/meta.json --output parent-service-health.json --fail-unhealthy
       - name: Retain audit even when stale
         if: always()
         uses: actions/upload-artifact@v4
@@ -56,7 +57,7 @@ jobs:
                   out.write('Audit did not complete; health is unknown.\n')
               else:
                   d = json.loads(path.read_text())
-                  out.write(f"Public data age: {d['ageDays']} days. Issues: {d['problems']}.\n")
+                  out.write(f"Public data age: {d['ageDays']} days. Deploy lag vs main: {d.get('deployLagHours')}h. Issues: {d['problems']}.\n")
                   out.write(f"Research tasks: {len(d['researchQueue'])}; model calls: 0.\n")
                   out.write('Research queue only; no suitability verdicts or ranking changes.\n')
           PY
