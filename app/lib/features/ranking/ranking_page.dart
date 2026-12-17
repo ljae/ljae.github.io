@@ -176,11 +176,10 @@ class _RankingPageState extends ConsumerState<RankingPage> {
           (_Sort.positive, '긍정률순'),
           (_Sort.sample, '근거 많은 순'),
         ];
-        final hasNotes = ranked.any(
-          (a) => !a.scoreFor(subject).isRanked && demandNotes[a.id] != null,
-        );
-
-        // 랭킹은 100곳이 넘는다. 보이는 카드만 만든다(SliverGrid).
+        // 랭킹은 100곳이 넘는다. 보이는 행만 만든다(SliverList of lazy rows).
+        // 고정 mainAxisExtent(SliverGrid)는 320/375px에서 학원명 2줄 + 학년 칩 2~3줄이
+        // 겹칠 때 하단 RenderFlex 오버플로를 낸다. 행 단위 SliverList로 각 카드가
+        // 자기 내용 높이를 자연스럽게 쓰도록 둔다.
         final scroll = CustomScrollView(
           slivers: [
             SliverToBoxAdapter(
@@ -307,28 +306,43 @@ class _RankingPageState extends ConsumerState<RankingPage> {
                         ? 3
                         : 2;
                     final gap = w < 500 ? 12.0 : 22.0;
-                    final cardW = (w - (columns - 1) * gap) / columns;
-                    final tileH = cardW / (cardW < 200 ? 1.15 : 1.6);
-                    return SliverGrid(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        crossAxisSpacing: gap,
-                        mainAxisSpacing: 26,
-                        mainAxisExtent: tileH + 150 + (hasNotes ? 52 : 0),
-                      ),
+                    final rowCount = (ranked.length + columns - 1) ~/ columns;
+                    return SliverList(
                       delegate: SliverChildBuilderDelegate(
-                        childCount: ranked.length,
-                        (context, i) {
-                          final academy = ranked[i];
-                          return RankCard(
-                            key: ValueKey(academy.id),
-                            academy: academy,
-                            subject: subject,
-                            rank: rankOf[academy.id],
-                            regionLabel: regionLabel,
-                            note: academy.scoreFor(subject).isRanked
-                                ? null
-                                : demandNotes[academy.id],
+                        childCount: rowCount,
+                        (context, rowIndex) {
+                          final start = rowIndex * columns;
+                          return Padding(
+                            padding: EdgeInsets.only(
+                              bottom: rowIndex == rowCount - 1 ? 0 : 26,
+                            ),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (var col = 0; col < columns; col++) ...[
+                                  if (col > 0) SizedBox(width: gap),
+                                  Expanded(
+                                    child: start + col < ranked.length
+                                        ? () {
+                                            final academy = ranked[start + col];
+                                            return RankCard(
+                                              key: ValueKey(academy.id),
+                                              academy: academy,
+                                              subject: subject,
+                                              rank: rankOf[academy.id],
+                                              regionLabel: regionLabel,
+                                              note: academy
+                                                      .scoreFor(subject)
+                                                      .isRanked
+                                                  ? null
+                                                  : demandNotes[academy.id],
+                                            );
+                                          }()
+                                        : const SizedBox.shrink(),
+                                  ),
+                                ],
+                              ],
+                            ),
                           );
                         },
                       ),

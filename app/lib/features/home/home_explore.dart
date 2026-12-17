@@ -749,7 +749,12 @@ class RankCard extends StatelessWidget {
                     ),
                   ),
                   if (subjects.isNotEmpty)
-                    Text(subjects, style: text.bodySmall),
+                    Text(
+                      subjects,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodySmall,
+                    ),
                   Text(
                     score.sampleSize > 0
                         ? '후기 근거 ${score.sampleSize}건'

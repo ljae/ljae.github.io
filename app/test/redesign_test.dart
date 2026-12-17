@@ -93,4 +93,74 @@ void main() {
       );
     }
   }
+
+  testWidgets(
+    'ranking cards with long names, multiple subjects, and all four grade bands never overflow at 320px',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final dense = Academy.fromJson({
+        'id': 'dense-1',
+        'name': '대치아주긴이름의종합영어수학과학국어논술전문어학원본관',
+        'displayName': '대치아주긴이름의종합영어수학과학국어논술전문어학원본관',
+        'regionId': 'daechi',
+        'subjects': ['english', 'math', 'korean', 'science'],
+        'gradeBands': ['elem_low', 'elem_high', 'middle', 'high'],
+        'gradeBandsBySubject': {
+          'english': ['elem_low', 'elem_high', 'middle', 'high'],
+        },
+        'score': {
+          'total': 75.0,
+          'reputation': 60.0,
+          'momentum': 60.0,
+          'transparency': 90.0,
+          'selectivity': 70.0,
+          'sampleSize': 42,
+          'isRanked': true,
+          'confidence': 'high',
+        },
+        'subjectScores': {
+          'english': {
+            'total': 75.0,
+            'reputation': 60.0,
+            'momentum': 60.0,
+            'transparency': 90.0,
+            'selectivity': 70.0,
+            'sampleSize': 42,
+            'isRanked': true,
+            'confidence': 'high',
+          },
+        },
+      });
+      final synthetic = EduTreeData(
+        meta: data.meta,
+        regions: data.regions,
+        tracks: const [],
+        academies: [dense],
+      );
+      final container = ProviderContainer(
+        overrides: [
+          dataProvider.overrideWith((ref) async => synthetic),
+          registryProvider.overrideWith((ref) async => []),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(selectionProvider.notifier).setRegion('daechi');
+      container.read(selectionProvider.notifier).setSubject('english');
+      container.read(selectionProvider.notifier).setGradeBand('elem_high');
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: buildTheme(dark: true),
+            home: const Scaffold(body: RankingPage()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(RankCard), findsOneWidget);
+    },
+  );
 }
