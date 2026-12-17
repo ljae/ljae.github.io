@@ -5,60 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-16T23:13:07.467765+00:00",
+ "generatedAt": "2026-12-17T19:38:25.460090+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
-   "url": "https://blog.naver.com/iwillbee/224515017268",
-   "postedAt": "2026-12-14",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "knsx파인만 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-16"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
-   "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
-   "postedAt": "2026-12-02",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "씨사이트 설명회",
-   "source": "news",
-   "dates": [
-    "2026-12-16",
-    "2026-12-19",
-    "2026-12-23",
-    "2027-01-09"
-   ],
-   "bands": []
-  },
-  {
-   "title": "산김영준국어논술전문학원 · 12/16(개강)~2/21",
-   "url": "http://sanedu.com",
-   "key": "http://sanedu.com#12/16(개강)~2/21",
-   "postedAt": "2026-12-09",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-16"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "산김영준 개강",
-   "bands": []
-  },
   {
    "title": "2026 반포·서초 입시 전략 설명회",
    "url": "https://blog.naver.com/victorious2021/224513559005",
@@ -233,6 +182,23 @@
    "bands": []
   },
   {
+   "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
+   "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "씨사이트 설명회",
+   "source": "news",
+   "dates": [
+    "2026-12-19",
+    "2026-12-23",
+    "2027-01-09"
+   ],
+   "bands": []
+  },
+  {
    "title": "산김영준국어논술전문학원 · 개강 안내 바로가기",
    "url": "http://sanedu.com",
    "key": "http://sanedu.com#개강 안내 바로가기",
@@ -317,6 +283,23 @@
    ],
    "bands": [
     "middle",
+    "high"
+   ]
+  },
+  {
+   "title": "[입시_설명회]반포센티움학원:세화여고합격자설명회2차, 이투스2028....",
+   "url": "https://blog.naver.com/iwillbee/224520872237",
+   "postedAt": "2026-12-17",
+   "kind": "session",
+   "regions": [
+    "banpo"
+   ],
+   "label": "센티움 설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-20"
+   ],
+   "bands": [
     "high"
    ]
   },
@@ -406,7 +389,7 @@
    "title": "해커스어학원 · 12/22★유학설명회",
    "url": "http://www.hackers.ac/",
    "key": "http://www.hackers.ac/#12/22★유학설명회",
-   "postedAt": "2026-12-14",
+   "postedAt": "2026-12-17",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -1180,7 +1163,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-14",
+   "postedAt": "2026-12-17",
    "kind": "session",
    "source": "homepage",
    "dates": [

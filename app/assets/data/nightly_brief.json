@@ -1,36 +1,36 @@
 {
- "day": "2026-12-16",
- "previousDay": "2026-12-15",
- "generatedAt": "2026-12-16T23:13:07.467765+00:00",
+ "day": "2026-12-17",
+ "previousDay": "2026-12-16",
+ "generatedAt": "2026-12-17T19:38:25.460090+00:00",
  "ranked": 507,
- "rankedBefore": 498,
- "entered": 11,
+ "rankedBefore": 507,
+ "entered": 2,
  "left": 2,
- "moved": 225,
+ "moved": 121,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
   {
-   "name": "콴다일로",
+   "name": "하이든음악학원",
    "region": "대치",
-   "subject": "수학",
-   "from": 38,
-   "to": 10
+   "subject": "예체능",
+   "from": 25,
+   "to": 7
   },
   {
-   "name": "더프라임수학학원",
-   "region": "대치",
-   "subject": "수학",
-   "from": 36,
-   "to": 18
+   "name": "이경민체케티발레아카데미학원",
+   "region": "목동",
+   "subject": "예체능",
+   "from": 17,
+   "to": 4
   },
   {
-   "name": "대치세이노학원",
+   "name": "멘토스학원",
    "region": "대치",
    "subject": "수학",
-   "from": 41,
-   "to": 24
+   "from": 17,
+   "to": 9
   }
  ],
  "daechi": {
@@ -38,8 +38,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 70,
-  "homepageEvents": 17,
+  "calendarCount": 69,
+  "homepageEvents": 15,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -62,60 +62,33 @@
        "2026-12-19"
       ],
       "bands": []
+     },
+     {
+      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
+      "url": "https://blog.naver.com/tm_math/224496756617",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
-      "url": "https://blog.naver.com/stella_academy/224519538839",
-      "postedAt": "2026-12-16",
+      "title": "대치 시리우스 28학년 영재학교 대비 설명회 요약",
+      "url": "https://blog.naver.com/wdgucsvoxsjcnk/224520797877",
+      "postedAt": "2026-12-17",
       "kind": "session",
       "regions": [
        "daechi"
       ],
       "label": "설명회",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
-      "url": "https://blog.naver.com/hnc_jenny/224519118108",
-      "postedAt": "2026-12-16",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "공통 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
-      "url": "https://blog.naver.com/suneung-solution/224519392228",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-02",
-       "2027-01-05"
-      ],
-      "bands": []
-     },
-     {
-      "title": "시대인대 수리논술 설명회 후기｜대치 시대인재 김기원 김종두",
-      "url": "https://blog.naver.com/happyjudy_/224519329225",
-      "postedAt": "2026-12-16",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 설명회",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -145,13 +118,28 @@
        "2026-12-19"
       ],
       "bands": []
+     },
+     {
+      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
+      "url": "https://blog.naver.com/tm_math/224496756617",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
-      "url": "https://blog.naver.com/stella_academy/224519538839",
-      "postedAt": "2026-12-16",
+      "title": "대치 시리우스 28학년 영재학교 대비 설명회 요약",
+      "url": "https://blog.naver.com/wdgucsvoxsjcnk/224520797877",
+      "postedAt": "2026-12-17",
       "kind": "session",
       "regions": [
        "daechi"
@@ -159,51 +147,6 @@
       "label": "설명회",
       "source": "blog",
       "dates": [],
-      "bands": []
-     },
-     {
-      "title": "예비중1 영어 1월 정규반 개강 | 대치동 KNS BOOKS 교재 및 플랫폼 활용 ....",
-      "url": "https://blog.naver.com/ksh_english/224519268727",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high",
-       "middle"
-      ]
-     },
-     {
-      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
-      "url": "https://blog.naver.com/hnc_jenny/224519118108",
-      "postedAt": "2026-12-16",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "공통 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
-      "url": "https://blog.naver.com/suneung-solution/224519392228",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-02",
-       "2027-01-05"
-      ],
       "bands": []
      }
     ],
@@ -213,21 +156,15 @@
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [],
-     "rises": [
+     "newFirsts": [
       {
-       "name": "콴다일로",
-       "subject": "수학",
-       "from": 21,
-       "to": 5
-      },
-      {
-       "name": "더프라임수학학원",
-       "subject": "수학",
-       "from": 19,
-       "to": 9
+       "name": "강남대성학원",
+       "subject": "과학",
+       "from": null,
+       "to": 1
       }
-     ]
+     ],
+     "rises": []
     },
     "thisWeek": [
      {
@@ -281,13 +218,28 @@
        "middle",
        "high"
       ]
+     },
+     {
+      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
+      "url": "https://blog.naver.com/tm_math/224496756617",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
-      "url": "https://blog.naver.com/stella_academy/224519538839",
-      "postedAt": "2026-12-16",
+      "title": "대치 시리우스 28학년 영재학교 대비 설명회 요약",
+      "url": "https://blog.naver.com/wdgucsvoxsjcnk/224520797877",
+      "postedAt": "2026-12-17",
       "kind": "session",
       "regions": [
        "daechi"
@@ -295,51 +247,6 @@
       "label": "설명회",
       "source": "blog",
       "dates": [],
-      "bands": []
-     },
-     {
-      "title": "예비중1 영어 1월 정규반 개강 | 대치동 KNS BOOKS 교재 및 플랫폼 활용 ....",
-      "url": "https://blog.naver.com/ksh_english/224519268727",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high",
-       "middle"
-      ]
-     },
-     {
-      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
-      "url": "https://blog.naver.com/hnc_jenny/224519118108",
-      "postedAt": "2026-12-16",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "공통 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
-      "url": "https://blog.naver.com/suneung-solution/224519392228",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-02",
-       "2027-01-05"
-      ],
       "bands": []
      }
     ],
@@ -352,31 +259,14 @@
      "newFirsts": [],
      "rises": [
       {
-       "name": "콴다일로",
+       "name": "멘토스학원",
        "subject": "수학",
-       "from": 28,
+       "from": 12,
        "to": 7
       }
      ]
     },
     "thisWeek": [
-     {
-      "title": "[입시_설명회]KNSx파인만 외대부고설명회, 유웨이 진로진학센터대치....",
-      "url": "https://blog.naver.com/iwillbee/224515017268",
-      "postedAt": "2026-12-14",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "knsx파인만 설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-16"
-      ],
-      "bands": [
-       "high"
-      ]
-     },
      {
       "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
       "url": "https://blog.naver.com/daechidong-math/224510313471",
@@ -445,13 +335,28 @@
       "bands": [
        "high"
       ]
+     },
+     {
+      "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
+      "url": "https://blog.naver.com/tm_math/224496756617",
+      "postedAt": "2026-11-29",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
     "news": [
      {
-      "title": "따끈따끈한 설명회 영상! 26.12.14 대치 스텔라 극상위 영어 & 천권의 ....",
-      "url": "https://blog.naver.com/stella_academy/224519538839",
-      "postedAt": "2026-12-16",
+      "title": "대치 시리우스 28학년 영재학교 대비 설명회 요약",
+      "url": "https://blog.naver.com/wdgucsvoxsjcnk/224520797877",
+      "postedAt": "2026-12-17",
       "kind": "session",
       "regions": [
        "daechi"
@@ -462,50 +367,21 @@
       "bands": []
      },
      {
-      "title": "대치동 수학학원 공통수학1 입학테스트, 원수학·이든·돌파·생수 ....",
-      "url": "https://blog.naver.com/hnc_jenny/224519118108",
-      "postedAt": "2026-12-16",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "공통 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "겨울방학 고등수학특강, 1월 1일 개강 대치동 주연학원 1관 개별진도",
-      "url": "https://blog.naver.com/munhwa82/224519503934",
+      "title": "대치동 재수학원 멘토스, 31일 소수정예 선행반 개강…2028학년도 수능 ...",
+      "url": "https://www.gosiweek.com/article/1065587102366926",
       "postedAt": "2026-12-16",
       "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "주연 개강",
-      "source": "blog",
+      "label": "재원 개강",
+      "source": "news",
       "dates": [
-       "2027-01-01"
+       "2026-12-31"
       ],
       "bands": [
        "high"
       ]
-     },
-     {
-      "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
-      "url": "https://blog.naver.com/suneung-solution/224519392228",
-      "postedAt": "2026-12-16",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수리 개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-02",
-       "2027-01-05"
-      ],
-      "bands": []
      }
     ],
     "newAcademies": [],
