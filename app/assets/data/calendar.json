@@ -5,98 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-17T19:38:25.460090+00:00",
+ "generatedAt": "2026-12-18T19:38:59.174160+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "2026 반포·서초 입시 전략 설명회",
-   "url": "https://blog.naver.com/victorious2021/224513559005",
-   "postedAt": "2026-12-12",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-17"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "[목동 정이조 본원_중등영어]중1,중2 기말고사 후 정규반 재개강 안....",
-   "url": "https://blog.naver.com/cyjenglish20/224512881464",
-   "postedAt": "2026-12-11",
-   "kind": "open",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "정이조본원 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-17"
-   ],
-   "bands": [
-    "middle"
-   ]
-  },
-  {
-   "title": "[목동아고라수학] 12/17(목) 예비고3 입시설명회-\"예약신청\"/고등학생 ....",
-   "url": "https://blog.naver.com/agora_math/224505406116",
-   "postedAt": "2026-12-05",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "아고라 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-17"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "[중등본관] 12/17(목) 저녁 7:30 예비중1 VIP 설명회 - 목동 수학학원",
-   "url": "https://blog.naver.com/adfontes_math/224503111013",
-   "postedAt": "2026-12-03",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-17"
-   ],
-   "bands": [
-    "elem_high",
-    "middle"
-   ]
-  },
-  {
-   "title": "목동 THE플랜 예비중2.3 과학학습 설명회)+ 12/17(목) 7pm",
-   "url": "https://blog.naver.com/dalbong13/224503309934",
-   "postedAt": "2026-12-03",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-17",
-    "2027-02-03"
-   ],
-   "bands": [
-    "elem_high",
-    "middle"
-   ]
-  },
   {
    "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
    "url": "https://blog.naver.com/iwillbee/224507965660",
@@ -353,6 +264,25 @@
    ]
   },
   {
+   "title": "잠실 수학학원 초등 입학테스트 | 필즈 12/21~12/25·구주이배 1/8까지·....",
+   "url": "https://blog.naver.com/studiousweet/224521929878",
+   "postedAt": "2026-12-18",
+   "kind": "test",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "테스트",
+   "source": "blog",
+   "dates": [
+    "2026-12-21",
+    "2026-12-25",
+    "2027-01-08",
+    "2027-01-30",
+    "2027-02-13"
+   ],
+   "bands": []
+  },
+  {
    "title": "공통수학2 개강 #목동수학학원",
    "url": "https://blog.naver.com/highmath_viewscience/224519245606",
    "postedAt": "2026-12-16",
@@ -545,7 +475,7 @@
    "title": "반포세정 · 다가오는 설명회",
    "url": "https://banpo.sejungedu.com/",
    "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-15",
+   "postedAt": "2026-12-18",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -706,7 +636,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -744,6 +674,24 @@
     "2027-01-01"
    ],
    "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "[잠실 하이니티 영어학원] 2027년 1-2월 예비고1(현 중3) 정규반 개강 ....",
+   "url": "https://blog.naver.com/highnity/224521852843",
+   "postedAt": "2026-12-18",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "하이니티영 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-02"
+   ],
+   "bands": [
+    "middle",
     "high"
    ]
   },
@@ -1156,6 +1104,24 @@
     "2027-01-28"
    ],
    "bands": [
+    "middle"
+   ]
+  },
+  {
+   "title": "목동 THE플랜 예비중2.3 과학학습 설명회)+ 12/17(목) 7pm",
+   "url": "https://blog.naver.com/dalbong13/224503309934",
+   "postedAt": "2026-12-03",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2027-02-03"
+   ],
+   "bands": [
+    "elem_high",
     "middle"
    ]
   },
