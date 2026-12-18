@@ -271,11 +271,8 @@ void main() {
       expect(find.textContaining('자료가 아직 부족해요'), findsNothing);
       expect(find.text('세부 과정 확인 중'), findsNothing);
       expect(find.text('학원에 직접 문의'), findsNothing);
-      expect(find.text('비교 담기'), findsOneWidget);
-      await tester.tap(find.text('비교 담기'));
-      await tester.pump();
-      expect(c.read(compareProvider), contains('1'));
-      expect(find.text('비교에서 빼기'), findsOneWidget);
+      expect(find.text('비교 담기'), findsNothing);
+      expect(find.text('비교에서 빼기'), findsNothing);
       expect(find.text('라이딩·셔틀과 하원'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },

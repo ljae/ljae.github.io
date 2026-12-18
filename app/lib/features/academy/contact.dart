@@ -195,8 +195,6 @@ List<ChecklistItem> buildChecklist(Academy a) {
     ),
   );
 
-  items.add(const ChecklistItem('교습비 외 교재비·추가 비용'));
-
   final care = aspect('관리');
   final teacher = aspect('강사');
   items.add(

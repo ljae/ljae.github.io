@@ -1,7 +1,6 @@
 import '../../core/env.dart';
 import '../../data/academy_detail.dart';
 import '../../data/contact_view_model.dart';
-import '../compare/compare_page.dart';
 import '../feedback/parent_voice_page.dart';
 import '../../widgets/content_loading.dart';
 import '../../widgets/parent_journey.dart';
@@ -128,7 +127,6 @@ class _RegistryBody extends StatelessWidget {
                 onBack: () => context.go('/rank?region=${entry.regionId}'),
               ),
               const SizedBox(height: AppSpace.md),
-              CompareButton(academyId: entry.id),
               AcademyDecisionSection(detail: AcademyDetail.listed(entry)),
               const SizedBox(height: AppSpace.lg),
               Card(
@@ -137,7 +135,7 @@ class _RegistryBody extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('상담 전에 알아둘 정보', style: text.titleLarge),
+                      Text('핵심 확인 정보', style: text.titleLarge),
                       const SizedBox(height: AppSpace.md),
                       Text(
                         '대상 학년: ${grades.isEmpty ? '미확인' : grades.join(' · ')}',
@@ -150,7 +148,7 @@ class _RegistryBody extends StatelessWidget {
                         '공시 정원: ${entry.capacity == null ? '미확인' : '${entry.capacity}명'}',
                       ),
                       const SizedBox(height: AppSpace.md),
-                      const Text('비용과 수업 시간, 현재 모집 학년은 학원에 확인이 필요합니다.'),
+                      const Text('수업 시간표와 현재 모집 학년은 학원에 직접 확인이 필요합니다.'),
                     ],
                   ),
                 ),
@@ -253,7 +251,6 @@ class _Body extends StatelessWidget {
                 onBack: () => context.go('/rank'),
               ),
               const SizedBox(height: AppSpace.md),
-              CompareButton(academyId: academy.id),
 
               // ── 전화 · 학원 홈페이지 ────────────────────────
               // 학부모가 다음에 하는 일은 둘이다. 전화번호를 글자로만
@@ -261,12 +258,21 @@ class _Body extends StatelessWidget {
               AcademyDecisionSection(detail: AcademyDetail.evaluated(academy)),
               AcademyPositioning(academy: academy),
               const SizedBox(height: AppSpace.lg),
-              ParentEssentials(academy: academy),
+              ParentEssentials(
+                academy: academy,
+                generatedAt: data.meta.generatedAt,
+              ),
               const SizedBox(height: AppSpace.lg),
               ContactCard(academy: academy),
               const SizedBox(height: AppSpace.xl),
 
               // ── 공식 정보 ──────────────────────────────────
+              const _LayerLabel(
+                step: 'LAYER 1 · 공식 공시',
+                title: 'NEIS 교육청 등록 사실',
+                verified: true,
+              ),
+              const SizedBox(height: AppSpace.sm),
               SectionHeader(
                 '공식 등록 정보',
                 subtitle: academy.isVerified
@@ -302,6 +308,12 @@ class _Body extends StatelessWidget {
               // ── 기둥별 점수 ─────────────────────────────────
               // 근거가 한 건도 없으면 점수를 내지 않는다. 코호트 평균으로
               // 채운 50점이 '평가 결과' 처럼 읽히면 그게 곧 거짓이다.
+              const _LayerLabel(
+                step: 'LAYER 2 · 커뮤니티 신호',
+                title: '원문 확인 후기 분석 (공시와 분리)',
+                verified: false,
+              ),
+              const SizedBox(height: AppSpace.sm),
               if (!score.hasTotal)
                 Card(
                   color: AppColors.estimated.withValues(alpha: 0.07),
@@ -1847,4 +1859,51 @@ class _Row extends StatelessWidget {
       ],
     ),
   );
+}
+
+class _LayerLabel extends StatelessWidget {
+  final String step;
+  final String title;
+  final bool verified;
+  const _LayerLabel({
+    required this.step,
+    required this.title,
+    required this.verified,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final color = verified ? AppColors.accentOn(dark) : AppColors.estimated;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: dark ? 0.14 : 0.10),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color.withValues(alpha: 0.35)),
+      ),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 2,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(
+            step,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.3,
+              color: color,
+            ),
+          ),
+          Text(
+            title,
+            style: Theme.of(
+              context,
+            ).textTheme.labelSmall?.copyWith(color: AppColors.inkOn(dark)),
+          ),
+        ],
+      ),
+    );
+  }
 }

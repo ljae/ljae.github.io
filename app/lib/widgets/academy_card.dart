@@ -1,4 +1,3 @@
-import '../features/compare/compare_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -151,9 +150,7 @@ class AcademyCard extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(parentClassSummary(academy), style: text.bodySmall),
                 ],
-                const SizedBox(height: 12),
-                CompareButton(academyId: academy.id),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 Wrap(
                   spacing: 16,
                   runSpacing: 6,

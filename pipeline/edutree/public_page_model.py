@@ -61,7 +61,6 @@ def academy_model(a: dict, *, evaluated: bool, generated_at: str = "") -> dict:
         "subjects": [{"id": s, "label": SUBJECTS.get(s, "과목 미확인")} for s in a.get("subjects", [])],
         "grades": grades, "gradeNote": target.get("caveat"),
         "contact": {"phone": safe_phone(a.get("tel")), "officialUrl": safe_url(a.get("homepage"))},
-        "tuition": {"status": "unknown", "amount": None},
         "evidenceStatus": ("available" if score.get("sampleSize") else "no_evidence") if evaluated else "not_collected",
         "dataGeneratedAt": generated_at, "sourceCheckedAt": None,
     }

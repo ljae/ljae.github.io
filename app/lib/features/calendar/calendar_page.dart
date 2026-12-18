@@ -10,6 +10,7 @@ import '../../widgets/annals_controls.dart';
 import '../../widgets/common.dart';
 import '../../widgets/contact.dart';
 import '../../widgets/content_loading.dart';
+import '../../widgets/freshness_badge.dart';
 import 'month_grid.dart';
 
 /// 학군별 학원 일정 — 이번 달·다음 달의 설명회·테스트·개강.
@@ -117,7 +118,19 @@ class _BodyState extends ConsumerState<_Body> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('설명회 · 테스트 · 개강', style: text.labelMedium),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text('설명회 · 테스트 · 개강', style: text.labelMedium),
+                    if (cal != null)
+                      FreshnessPill(
+                        generatedAt: cal.generatedAt,
+                        suffix: '매일 자동 수집',
+                      ),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Text(
                   CalendarPage.titleFor(regionId, regionNames),

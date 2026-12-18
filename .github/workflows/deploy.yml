@@ -93,7 +93,7 @@ jobs:
         run: |
           flutter analyze
           flutter test --dart-define=PARENT_OPENING_ENABLED=true \
-            --dart-define=PARENT_COMPARE_ENABLED=true --dart-define=PARENT_VOICE_ENABLED=true
+            --dart-define=PARENT_VOICE_ENABLED=true
 
       - name: 웹 빌드
         # --pwa-strategy=none : 서비스워커를 만들지 않는다.
@@ -115,7 +115,6 @@ jobs:
           fi
           flutter build web --release --base-href / --pwa-strategy=none --no-wasm-dry-run \
             --dart-define=PARENT_OPENING_ENABLED=true \
-            --dart-define=PARENT_COMPARE_ENABLED=true \
             --dart-define=PARENT_VOICE_ENABLED=true \
             --dart-define=NAVER_MAP_KEY_ID="$NAVER_MAP_KEY_ID" \
             --dart-define=SUPABASE_URL="$SUPABASE_URL" \

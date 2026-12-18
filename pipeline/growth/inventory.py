@@ -32,8 +32,10 @@ class PageParser(HTMLParser):
 
 
 def semantic_hash(document: str) -> str:
-    # Export freshness is useful to a reader but is not a substantive fact change.
+    # Export freshness is useful to a reader/crawler but is not a substantive fact change.
     document = re.sub(r'<p[^>]*data-generated-at="true"[^>]*>.*?</p>', '', document, flags=re.S)
+    document = re.sub(r'\s*<!-- freshness:start -->.*?<!-- freshness:end -->', '', document, flags=re.S)
+    document = re.sub(r',?\s*"dateModified"\s*:\s*"[^"]*"', '', document)
     # Instrumentation is not a new academy fact. Keep legacy article hashes stable.
     document = re.sub(r'\s*<!-- analytics:non-content:start -->.*?<!-- analytics:non-content:end -->', '', document, flags=re.S)
     # Site navigation and search are the same on every page; they are not page facts.

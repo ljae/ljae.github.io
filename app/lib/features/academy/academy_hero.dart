@@ -5,6 +5,7 @@ import '../../core/theme.dart';
 import '../../data/models.dart';
 import '../../data/repository.dart';
 import '../../widgets/academy_mark.dart';
+import '../../widgets/freshness_badge.dart';
 
 /// 학원 상세 머리 — 탐색판(첫 화면·학원 탐색)과 같은 얼굴.
 ///
@@ -67,6 +68,7 @@ class AcademyHero extends ConsumerWidget {
     final width = MediaQuery.sizeOf(context).width;
     final narrow = width < 640;
     final subjectLabel = subject == null ? '' : (subjectNames[subject] ?? '');
+    final freshness = FreshnessInfo.from(data?.meta.generatedAt);
 
     Widget pill(String label, {Color? dot}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
@@ -85,12 +87,16 @@ class AcademyHero extends ConsumerWidget {
             ),
             const SizedBox(width: 6),
           ],
-          Text(
-            label,
-            style: const TextStyle(
-              fontSize: 12.5,
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
             ),
           ),
         ],
@@ -187,6 +193,13 @@ class AcademyHero extends ConsumerWidget {
                   pill('등록부 · 미수집')
                 else if (sample != null)
                   pill(sample > 0 ? '후기 근거 $sample건' : '근거 없음'),
+                if (freshness.valid)
+                  pill(
+                    '${freshness.ymd} 업데이트',
+                    dot: freshness.stale
+                        ? AppColors.estimated
+                        : AppColors.accentOn(true),
+                  ),
               ],
             ),
           ],

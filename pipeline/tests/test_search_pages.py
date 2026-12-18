@@ -23,12 +23,12 @@ def test_registry_detail_keeps_unknown_facts_and_matches_metadata(tmp_path):
     a = academy()
     model = academy_model(a, evaluated=False)
     assert model['grades'] == []  # gradeBands with no evidence is insufficient.
-    assert model['tuition']['amount'] is None
+    assert 'tuition' not in model
     assert model['contact']['phone'] is None
     urls = seo.academy_pages(tmp_path, [], [a], [{'id': 'banpo', 'name_ko': '반포'}])
     html = (tmp_path/'a/100.html').read_text()
     assert '대상 학년 미확인' in html
-    assert '교습비, 정원' not in html
+    assert '교습비, 정원' not in html and '비용 · 수업 시간' not in html
     assert 'tel:' not in html and 'aggregateRating' not in html
     assert '/#/academy/100?region=banpo' in html
     assert '트리스코어 0' not in html
@@ -551,15 +551,31 @@ def test_academy_detail_and_json_expose_evidence_dates_pillars_profile_and_schem
     html = (tmp_path/'a/200.html').read_text()
     assert '(2026-10-03)' in html and '긍정률 82.5%' in html and '후기 기반 학원 프로필' in html
     assert '"alternateName"' in html and '"foundingDate": "2015-03-02"' in html and '"GeoCoordinates"' in html
+    assert '"@type": "WebPage"' in html and '"dateModified": "2026-12-15"' in html and '"SpeakableSpecification"' in html
+    assert '"@type": "FAQPage"' in html
+    assert 'article:modified_time' in html and '최종 업데이트' in html
+    assert 'class="tldr"' in html and 'LAYER 1 · NEIS 공식 공시' in html and 'LAYER 2 · 검증 후기 분석' in html
+    assert 'href="/a/200.md"' in html
     assert 'aggregateRating' not in html
     rec = json.loads((tmp_path/'a/200.json').read_text())
     assert rec['evidence'][0]['postedAt'] == '2026-10-03' and rec['evidence'][0]['source'] == 'naver_blog'
     assert rec['score']['reputation'] == 55.4 and rec['score']['positiveRate'] == 82.5
     assert rec['dong'] == '대치동' and rec['establishedOn'] == '2015-03-02'
     assert rec['profile']['homework']['load'] == '중상' and rec['aspects']['커리큘럼']['n'] == 12
+    assert rec['markdownUrl'].endswith('/a/200.md') and rec['freshness']['updatedAt'] == '2026-12-15'
+    assert rec['nextLinks']['calendar'].endswith('/calendar/')
+    md = (tmp_path/'a/200.md').read_text()
+    assert '최종 업데이트: 2026-12-15' in md and 'LAYER 1 · NEIS 공식 등록 사실' in md and '(2026-10-03)' in md
+    assert not (tmp_path/'a/100.md').exists()
     # Registry-only academy still exposes no invented score or evidence.
     bare = json.loads((tmp_path/'a/100.json').read_text())
     assert bare['score'] is None and bare['evidence'] == [] and 'profile' not in bare
+    # Freshness-only date bumps must not move semantic_hash.
+    from pipeline.growth.inventory import semantic_hash
+    h1 = semantic_hash(html)
+    seo.academy_pages(tmp_path, [a], [academy('100')], regions, {'generatedAt': '2026-12-16T00:00:00'})
+    h2 = semantic_hash((tmp_path/'a/200.html').read_text())
+    assert h1 == h2
 
 
 def test_school_techtree_calendar_and_well_known_agent_feeds(tmp_path):
@@ -601,7 +617,7 @@ def test_school_techtree_calendar_and_well_known_agent_feeds(tmp_path):
     spec = json.loads((tmp_path/'openapi.json').read_text())
     for path in ('/ranking/index.json', '/g/{region}.json', '/g/{region}/{subject}.json',
                  '/g/{region}/schools.json', '/t/index.json', '/t/{track}.json',
-                 '/calendar/index.json', '/a/{id}.json', '/search-index.json', '/llms.txt'):
+                 '/calendar/index.json', '/a/{id}.json', '/a/{id}.md', '/search-index.json', '/llms.txt'):
         assert path in spec['paths'], path
     assert 'AcademyDetail' in spec['components']['schemas']
     card = json.loads((tmp_path/'.well-known/agent-card.json').read_text())

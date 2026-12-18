@@ -143,10 +143,22 @@ def site_chrome(json_alternate: str | None = None, md_alternate: str | None = No
     return head, nav
 
 
+def freshness_pill(asof: str | None, extra: str = "") -> str:
+    if not asof:
+        return ""
+    day = asof[:10]
+    return (
+        f'<p class="freshness-pill" data-generated-at="true">'
+        f'<span class="dot" aria-hidden="true"></span>'
+        f'<strong>최종 업데이트 <time datetime="{esc(day)}">{esc(day)}</time></strong>'
+        f' · 매일 자동 갱신{esc(extra)}</p>'
+    )
+
+
 def page(title: str, desc: str, canonical: str, body: str,
          jsonld: dict | list | None = None, breadcrumb: list | None = None,
          *, og_type: str = "website", json_alternate: str | None = None,
-         md_alternate: str | None = None) -> str:
+         md_alternate: str | None = None, modified_time: str | None = None) -> str:
     # Internal navigation works in preview and production; canonical metadata stays absolute.
     body = body.replace(f'href="{SITE}/', 'href="/')
     blocks = []
@@ -162,6 +174,15 @@ def page(title: str, desc: str, canonical: str, body: str,
     scripts = "\n".join(
         f'<script type="application/ld+json">{b.replace(chr(60), chr(92) + "u003c")}</script>' for b in blocks)
     chrome_head, chrome_nav = site_chrome(json_alternate, md_alternate)
+    freshness_head = ""
+    if modified_time:
+        mod_day = modified_time[:10]
+        freshness_head = (
+            f'\n<!-- freshness:start -->'
+            f'<meta property="article:modified_time" content="{esc(modified_time)}">'
+            f'<meta name="last-modified" content="{esc(mod_day)}">'
+            f'<!-- freshness:end -->'
+        )
 
     return f"""<!DOCTYPE html>
 <html lang="ko">
@@ -181,7 +202,7 @@ def page(title: str, desc: str, canonical: str, body: str,
 <meta property="og:image" content="{SITE}/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="학원실록 — 대치·목동·반포·잠실 학원 안내">
+<meta property="og:image:alt" content="학원실록 — 대치·목동·반포·잠실 학원 안내">{freshness_head}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -395,14 +416,64 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         reg = region_name.get(rid, "")
         subs = " · ".join(x["label"] for x in model["subjects"])
         title, desc = search_metadata(a, model, reg, treatment_ids, control_ids)
+        asof = (model["dataGeneratedAt"] or "")[:10]
+        score = a.get("score") or {}
+        sample = score.get("sampleSize") or 0
+        ranked_map = ranked_scores(a)
+        grade_labels = []
+        for g in model["grades"]:
+            if g["label"] not in grade_labels:
+                grade_labels.append(g["label"])
+        tldr_parts = [
+            f"{name}은(는) {reg} 학군 {subs or '학원'} "
+            f"(NEIS 공식 등록 {a.get('registrationStatus') or '확인'}"
+            + (f", {a['dong']}" if a.get("dong") else "")
+            + ")입니다."
+        ]
+        if grade_labels:
+            tldr_parts.append(f"확인된 대상 학년은 {', '.join(grade_labels[:4])}입니다.")
+        if sample:
+            rk_bits = [
+                f"{reg} {SUBJECTS.get(sk, sk)} {sv['rankInRegion']}위"
+                for sk, sv in ranked_map.items()
+            ]
+            tldr_parts.append(
+                f"공개 후기 {sample}건 기준 트리스코어 {(score.get('total') or 0):.0f}점"
+                + (f" ({', '.join(rk_bits[:2])})" if rk_bits else "")
+                + "이며, 광고·별점 없이 원문 링크와 함께 제공합니다."
+            )
+        elif model["evidenceStatus"] == "not_collected":
+            tldr_parts.append("커뮤니티 후기는 미수집 상태이며 NEIS 공식 등록 사실만 표시합니다.")
+        else:
+            tldr_parts.append("유효 후기 근거가 아직 없어 점수를 매기지 않고 공식 등록 정보만 제공합니다.")
+        tldr_text = " ".join(tldr_parts)
+
         body = [f'<h1>{esc(name)}</h1>', f'<p class="sub">{esc(reg)} · {esc(subs)}</p>']
+        if asof:
+            body.append(freshness_pill(asof, " · NEIS 공시 + 후기 분리 검증"))
+        body.append(
+            f'<section class="tldr" aria-label="핵심 요약">'
+            f'<span class="tldr-label">한눈에 요약</span>'
+            f'<p>{esc(tldr_text)}</p></section>'
+        )
         grade_text = "<br>".join(f'{esc(g["label"])} <small>({esc(g["basisLabel"])})</small>'
                                   for g in model["grades"]) or "대상 학년 미확인"
-        body.append('<section class="panel"><h2>상담 전에 알아둘 정보</h2><dl class="quickfacts">'
+        extra_fact_dt, extra_fact_dd = None, None
+        meta_bits = []
+        if _iso_date(a.get("establishedOn")):
+            meta_bits.append(f"개설 {_iso_date(a.get('establishedOn'))}")
+        if a.get("capacity"):
+            meta_bits.append(f"정원 {a['capacity']}명")
+        if meta_bits:
+            extra_fact_dt, extra_fact_dd = "공시 연혁 · 정원", " · ".join(meta_bits)
+        elif sample:
+            extra_fact_dt, extra_fact_dd = "검증 후기 근거", f"유효 표본 {sample}건"
+        body.append('<section class="panel"><h2>핵심 확인 정보</h2><dl class="quickfacts">'
                     f'<div><dt>수업 과목</dt><dd>{esc(subs) or "과목 미확인"}</dd></div>'
                     f'<div><dt>등록 상태</dt><dd>{esc(a.get("registrationStatus")) or "미확인"}</dd></div>'
                     f'<div><dt>대상 학년</dt><dd>{grade_text}</dd></div>'
-                    '<div><dt>비용 · 수업 시간</dt><dd>확인된 비교 자료가 없습니다</dd></div></dl>')
+                    + (f'<div><dt>{esc(extra_fact_dt)}</dt><dd>{esc(extra_fact_dd)}</dd></div>' if extra_fact_dt else '')
+                    + '</dl>')
         if model["gradeNote"]:
             body.append(f'<p class="note">{esc(model["gradeNote"])}</p>')
         body.append('<div class="actions">')
@@ -422,7 +493,7 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         if subject_links:
             body.append('<p class="note">' + ' · '.join(subject_links) + '</p>')
         if phone or homepage:
-            body.append('<p class="note">수집 자료의 연락처 · 지점별 원출처 대조일과 최근 연결 여부 미확인. 현재 모집·수강료 외 교재·테스트 비용과 납부 조건은 해당 학원에 직접 물어보세요.</p>')
+            body.append('<p class="note">수집 자료의 연락처 · 지점별 원출처 대조일과 최근 연결 여부 미확인. 현재 모집 반과 수업 시간표는 해당 학원에 직접 확인해 주세요.</p>')
         if not phone and not homepage:
             body.append('<p class="note">확인된 전화번호와 공식 홈페이지가 아직 없습니다. '
                         '대상 학년과 모집 정보는 학원에 직접 확인해 주세요.</p>')
@@ -434,7 +505,8 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
             rows.append(("개설일", _iso_date(a.get("establishedOn"))))
         if a.get("registrationCount", 1) > 1:
             rows.append(("등록 건수", f'{a["registrationCount"]}건 (관·과정별 등록 통합)'))
-        body.append('<section class="panel"><h2>공식 등록 정보</h2><table>'
+        body.append('<section class="panel"><span class="layer-badge official">LAYER 1 · NEIS 공식 공시</span>'
+                    '<h2>공식 등록 정보</h2><table>'
                     '<caption>NEIS 공시 기반 · 실제 모집 안내와 다를 수 있습니다</caption>'
                     + "".join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(v) or "미확인"}</td></tr>' for k, v in rows)
                     + '</table>')
@@ -442,8 +514,8 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
             body.append(f'<p class="note" data-generated-at="true">자료 생성일 {esc(model["dataGeneratedAt"][:10])} '
                         '· 원 출처 확인일과 구분합니다.</p>')
         body.append('</section>')
-        score = a.get("score") or {}
-        body.append('<section class="panel"><h2>후기 자료와 분석</h2>')
+        body.append('<section class="panel"><span class="layer-badge community">LAYER 2 · 검증 후기 분석</span>'
+                    '<h2>후기 자료와 분석</h2>')
         if score.get("sampleSize"):
             metrics = [f'유효 표본 {score["sampleSize"]}건', f'트리스코어 {(score.get("total") or 0):.0f}점',
                        '순위 대상' if score.get("isRanked") else '표본 부족으로 순위 제외']
@@ -510,8 +582,9 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
             body.append('</ul></section>')
         body.append(f'<a class="cta secondary" href="{SITE}{esc(app_link("academy/" + aid, region=rid))}">'
                     '앱에서 정보·정정 안내 보기</a>')
-        ld = {"@context": "https://schema.org", "@type": "EducationalOrganization",
-              "name": name, "url": f'{SITE}/a/{aid}.html', "areaServed": reg}
+        page_url = f'{SITE}/a/{aid}.html'
+        org_ld = {"@context": "https://schema.org", "@type": "EducationalOrganization",
+                  "@id": f"{page_url}#org", "name": name, "url": page_url, "areaServed": reg}
         alt_names = []
         if a.get("name") and a["name"] != name:
             alt_names.append(a["name"])
@@ -519,26 +592,84 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
             if isinstance(x, str) and x and x != name and x not in alt_names:
                 alt_names.append(x)
         if alt_names:
-            ld["alternateName"] = alt_names[:5]
+            org_ld["alternateName"] = alt_names[:5]
         if a.get("address"):
             addr_ld = {"@type": "PostalAddress", "streetAddress": a["address"], "addressCountry": "KR"}
             if a.get("dong"):
                 addr_ld["addressLocality"] = a["dong"]
-            ld["address"] = addr_ld
+            org_ld["address"] = addr_ld
         if isinstance(a.get("lat"), (int, float)) and isinstance(a.get("lng"), (int, float)):
-            ld["geo"] = {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}
+            org_ld["geo"] = {"@type": "GeoCoordinates", "latitude": a["lat"], "longitude": a["lng"]}
         if _iso_date(a.get("establishedOn")):
-            ld["foundingDate"] = _iso_date(a.get("establishedOn"))
+            org_ld["foundingDate"] = _iso_date(a.get("establishedOn"))
         known_subs = [row["label"] for row in model["subjects"] if row["id"] != "general"]
         if known_subs:
-            ld["knowsAbout"] = known_subs
+            org_ld["knowsAbout"] = known_subs
         if phone:
-            ld["telephone"] = phone
+            org_ld["telephone"] = phone
         if homepage:
-            ld["sameAs"] = homepage
-        breadcrumb = [("학원실록", f"{SITE}/"), (reg, f"{SITE}/g/{rid}.html"), (name, f"{SITE}/a/{aid}.html")]
-        document = page(title, desc, f'{SITE}/a/{aid}.html', '\n'.join(body), ld, breadcrumb,
-                        json_alternate=f'/a/{aid}.json')
+            org_ld["sameAs"] = homepage
+
+        webpage_ld = {
+            "@context": "https://schema.org", "@type": "WebPage",
+            "@id": f"{page_url}#webpage", "url": page_url, "name": title,
+            "description": desc, "inLanguage": "ko-KR",
+            **({"dateModified": asof} if asof else {}),
+            "mainEntity": {"@id": f"{page_url}#org"},
+            "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"},
+            "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".tldr", ".quickfacts"]},
+        }
+        ld_graph = [org_ld, webpage_ld]
+
+        # Fact-only FAQPage for AEO: generated strictly from recorded facts, never invented.
+        faq_items = []
+        if known_subs or grade_labels:
+            ans_parts = [f"{name}은(는) {reg} 학군의 {', '.join(known_subs) if known_subs else '학원'}입니다."]
+            if grade_labels:
+                ans_parts.append(f"확인된 대상 학년은 {', '.join(grade_labels)}입니다.")
+            else:
+                ans_parts.append("대상 학년은 아직 확인되지 않았으므로 학원에 직접 확인해 주세요.")
+            faq_items.append((f"{name}의 대상 학년과 수업 과목은 무엇인가요?", " ".join(ans_parts)))
+        if a.get("address") or phone or homepage:
+            loc_parts = []
+            if a.get("address"):
+                loc_parts.append(f"주소는 {a['address']}입니다.")
+            if phone:
+                loc_parts.append(f"연락처는 {phone}입니다.")
+            if homepage:
+                loc_parts.append(f"공식 홈페이지는 {homepage}입니다.")
+            if _iso_date(a.get("establishedOn")):
+                loc_parts.append(f"NEIS 공시 개설일은 {_iso_date(a.get('establishedOn'))}입니다.")
+            faq_items.append((f"{name}의 위치와 연락처는 어떻게 되나요?", " ".join(loc_parts)))
+        if sample:
+            rev_parts = [
+                f"유효 공개 후기 {sample}건을 바탕으로 트리스코어 {(score.get('total') or 0):.0f}점입니다."
+            ]
+            if score.get("positiveRate") is not None:
+                rev_parts.append(f"긍정률은 {score['positiveRate']:.1f}%입니다.")
+            if profile and profile.get("homework") and profile["homework"].get("note"):
+                rev_parts.append(f"숙제: {profile['homework']['note']}")
+            if profile and profile.get("levelTest") and profile["levelTest"].get("note"):
+                rev_parts.append(f"레벨테스트: {profile['levelTest']['note']}")
+            rev_parts.append("이용자 별점이 아닌 공개 후기 기반 지표입니다.")
+            faq_items.append((f"{name}의 공개 후기와 특징은 어떤가요?", " ".join(rev_parts)))
+        if faq_items:
+            ld_graph.append({
+                "@context": "https://schema.org", "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q,
+                     "acceptedAnswer": {"@type": "Answer", "text": ans}}
+                    for q, ans in faq_items
+                ],
+            })
+
+        breadcrumb = [("학원실록", f"{SITE}/"), (reg, f"{SITE}/g/{rid}.html"), (name, page_url)]
+        document = page(
+            title, desc, page_url, '\n'.join(body), ld_graph, breadcrumb,
+            json_alternate=f'/a/{aid}.json',
+            md_alternate=f'/a/{aid}.md' if aid in evaluated_ids else None,
+            modified_time=model["dataGeneratedAt"] or None,
+        )
         if held is not None and aid not in pilot_ids and not academy_indexable(a, aid in evaluated_ids):
             document = document.replace('index, follow,', 'noindex, follow,', 1)
             held.append(f'{SITE}/a/{aid}.html')
@@ -729,8 +860,19 @@ def subject_pages(out: Path, regions, academies, registry, meta=None) -> list[st
                 desc = f"{name} 지역의 {label} 학원·교습소 {len(rows):,}곳을 이름순으로 살펴보세요. 주소와 등록 정보를 확인하고 상세 페이지에서 대상 학년과 연락처의 확인 상태를 비교할 수 있습니다."
             url = f'{SITE}/g/{rid}/{subject}.html'
             asof = ((meta or {}).get('generatedAt') or '')[:10]
+            tldr_block = []
+            if ranked_rows:
+                top_txt = ', '.join(f"{i + 1}위 {a.get('displayName') or a['name']}"
+                                    for i, a in enumerate(ranked_rows[:5]))
+                tldr_block = [
+                    f'<section class="tldr" aria-label="핵심 요약"><span class="tldr-label">한눈에 요약</span>'
+                    f'<p>{esc(name)} {esc(label)} 학원 {len(rows):,}곳 중 {esc(asof + " 기준 " if asof else "")}'
+                    f'공개 후기 근거로 집계된 {len(ranked_rows)}곳의 상위권은 {esc(top_txt)}입니다. '
+                    'NEIS 공식 등록과 원문 확인 후기를 분리해 매일 자동 갱신합니다.</p></section>'
+                ]
             body = [f'<h1>{esc(heading)}</h1>', f'<p class="sub">{esc(desc)}</p>',
-                    *([f'<p class="note">자료 기준 <time datetime="{asof}">{asof}</time> · 매일 갱신</p>'] if asof else []),
+                    *([freshness_pill(asof, " · NEIS 공시 + 후기 분리 검증")] if asof else []),
+                    *tldr_block,
                     *ranked_html,
                     '<p class="note">이름순 목록이며 추천 순위가 아닙니다. 과목은 공개 자료의 분류입니다. 현재 모집 학년·과정은 학원에 직접 확인하세요.</p>',
                     '<nav aria-label="같은 학군의 다른 과목"><ul class="directory-links">']
@@ -751,13 +893,15 @@ def subject_pages(out: Path, regions, academies, registry, meta=None) -> list[st
             ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": heading,
                   "description": desc, "url": url, "inLanguage": "ko-KR",
                   **({"dateModified": asof} if asof else {}),
+                  "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".tldr", ".sub"]},
                   "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"},
                   "mainEntity": {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListUnordered",
                                  "numberOfItems": len(items), "itemListElement": items}}
             twins = ({"json_alternate": f"/g/{rid}/{subject}.json", "md_alternate": f"/g/{rid}/{subject}.md"}
                      if subject != 'general' else {})
             document = page(title, desc, url, '\n'.join(body), ld,
-                [("학원실록", f"{SITE}/"), (name, f"{SITE}/g/{rid}.html"), (f"{label} 학원", url)], **twins)
+                [("학원실록", f"{SITE}/"), (name, f"{SITE}/g/{rid}.html"), (f"{label} 학원", url)],
+                modified_time=(meta or {}).get('generatedAt') or None, **twins)
             (out / 'g' / rid / f'{subject}.html').write_text(document, encoding='utf-8')
             urls.append(url)
     return urls
@@ -776,8 +920,10 @@ def region_pages(out: Path, regions, academies, registry, schools, meta) -> list
         desc = (f"{name} 학군의 학원 {len(allac):,}곳과 학교 {len(sch)}곳. "
                 f"NEIS 공시로 검증하고 커뮤니티 신호로 읽은 학군 정보.")
 
+        asof = ((meta or {}).get("generatedAt") or "")[:10]
         body = [f"<h1>{esc(name)} 학군</h1>",
                 f'<p class="sub">{esc(r.get("tagline",""))}</p>',
+                *([freshness_pill(asof, " · NEIS 공시 + 후기 분리 검증")] if asof else []),
                 f"<p>등록 학원 <strong>{len(allac):,}곳</strong> · "
                 f"채점 완료 {len(acs)}곳 · 학교 {len(sch)}곳 "
                 f"({', '.join(r['dong_list'])})</p>"]
@@ -818,14 +964,19 @@ def region_pages(out: Path, regions, academies, registry, schools, meta) -> list
         for q, a_ in faq:
             body.append(f"<h3>{esc(q)}</h3><p>{esc(a_)}</p>")
 
-        ld = [{"@context": "https://schema.org", "@type": "FAQPage",
+        ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": title,
+               "description": desc, "url": f"{SITE}/g/{rid}.html", "inLanguage": "ko-KR",
+               **({"dateModified": asof} if asof else {}),
+               "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"}},
+              {"@context": "https://schema.org", "@type": "FAQPage",
                "mainEntity": [{"@type": "Question", "name": q,
                                "acceptedAnswer": {"@type": "Answer", "text": a_}}
                               for q, a_ in faq]}]
         (out / "g" / f"{rid}.html").write_text(
             page(title, desc, f"{SITE}/g/{rid}.html", "\n".join(body), ld,
                  [("학원실록", f"{SITE}/"), (name, f"{SITE}/g/{rid}.html")],
-                 json_alternate=f"/g/{rid}.json", md_alternate=f"/g/{rid}.md"),
+                 json_alternate=f"/g/{rid}.json", md_alternate=f"/g/{rid}.md",
+                 modified_time=(meta or {}).get("generatedAt") or None),
             encoding="utf-8")
         urls.append(f"{SITE}/g/{rid}.html")
     return urls
@@ -1130,8 +1281,8 @@ def calendar_pages(out: Path, regions, calendar_data: dict | None, meta=None) ->
             "학원 공식 홈페이지와 공개 안내 글에서 모아 날짜와 원문 링크를 함께 정리합니다.")
     body = [f"<h1>학원 설명회 · 입학 일정</h1>", f'<p class="sub">{esc(desc)}</p>']
     if asof:
-        body.append(f'<p class="note" data-generated-at="true">자료 기준 <time datetime="{asof}">{asof}</time> · '
-                    '일정과 신청 여부는 각 학원 원문 안내에서 직접 확인하세요.</p>')
+        body.append(freshness_pill(asof, " · 학원 공식 안내·블로그 자동 수집"))
+        body.append('<p class="note">일정과 신청 여부는 각 학원 원문 안내에서 직접 확인하세요.</p>')
     for r in regions:
         rid, rname = r["id"], r["name_ko"]
         r_events = [e for e in events if rid in e["regions"]]
@@ -1159,7 +1310,8 @@ def calendar_pages(out: Path, regions, calendar_data: dict | None, meta=None) ->
     (out / "calendar").mkdir(parents=True, exist_ok=True)
     (out / "calendar/index.html").write_text(
         page(title, desc, url, "\n".join(body), ld, [("학원실록", f"{SITE}/"), ("설명회 일정", url)],
-             json_alternate="/calendar/index.json", md_alternate="/calendar/index.md"),
+             json_alternate="/calendar/index.json", md_alternate="/calendar/index.md",
+             modified_time=cal.get("generatedAt") or (meta or {}).get("generatedAt") or None),
         encoding="utf-8")
 
     payload = {
@@ -1251,8 +1403,20 @@ def academy_record(a, model, region_name: str) -> dict:
     score = a.get("score") or {}
     sample = score.get("sampleSize") or 0
     has_evidence = model["kind"] == "evaluated" and bool(sample)
+    aid = model["entityId"]
+    rid = model["regionId"]
+    asof = (model.get("dataGeneratedAt") or "")[:10]
+    first_sub = next((s["id"] for s in model["subjects"] if s["id"] != "general"), None)
     rec = {**model, "name": model["displayName"], "registeredName": a.get("name"),
-           "regionName": region_name, "htmlUrl": f"{SITE}/a/{model['entityId']}.html",
+           "regionName": region_name, "htmlUrl": f"{SITE}/a/{aid}.html",
+           **({"markdownUrl": f"{SITE}/a/{aid}.md"} if model["kind"] == "evaluated" else {}),
+           "freshness": {"updatedAt": asof, "cadence": "daily"},
+           "nextLinks": {
+               "html": f"{SITE}/a/{aid}.html",
+               "district": f"{SITE}/g/{rid}.html",
+               **({"subjectRanking": f"{SITE}/g/{rid}/{first_sub}.html"} if first_sub else {}),
+               "calendar": f"{SITE}/calendar/",
+           },
            "registrationStatus": a.get("registrationStatus"), "capacity": a.get("capacity"),
            "registrationCount": a.get("registrationCount", 1),
            "gradesBySubject": _grade_map(model),
@@ -1261,7 +1425,7 @@ def academy_record(a, model, region_name: str) -> dict:
            "evidence": evidence_links(a) if sample else [],
            "notes": ["트리스코어는 이용자 별점·추천이 아니라 공개 커뮤니티 글에서 계산한 추정 지표입니다.",
                      "점수가 없는 것은 낮은 점수가 아니라 근거가 아직 없다는 뜻입니다.",
-                     "교습비는 비교하지 않습니다(공시에 교습시간이 없습니다)."],
+                     "NEIS 공식 등록 정보와 커뮤니티 후기 분석을 분리해 매일 자동 갱신합니다."],
            "method": f"{SITE}/method.html"}
     if a.get("dong"):
         rec["dong"] = a["dong"]
@@ -1294,8 +1458,92 @@ def academy_record(a, model, region_name: str) -> dict:
     return rec
 
 
+def _academy_markdown(rec: dict) -> str:
+    """/a/{id}.md — compact, citation-ready Markdown twin for evaluated academies."""
+    asof = (rec.get("freshness") or {}).get("updatedAt") or (rec.get("dataGeneratedAt") or "")[:10]
+    subs = " · ".join(s["label"] for s in rec.get("subjects") or []) or "과목 미확인"
+    grades = ", ".join(f"{g['label']} ({g['basisLabel']})" for g in rec.get("grades") or []) or "대상 학년 미확인"
+    lines = [
+        f"# {rec['name']} ({rec.get('regionName', '')} · {subs})",
+        "",
+        f"> 최종 업데이트: {asof or '확인 중'} (매일 자동 갱신 · NEIS 공식 등록과 공개 후기 분리)  ",
+        f"> 페이지: {rec['htmlUrl']} · JSON: {SITE}/a/{rec['entityId']}.json",
+        "",
+        "## LAYER 1 · NEIS 공식 등록 사실",
+        f"- 등록명: {rec.get('registeredName') or rec['name']}",
+        f"- 등록 상태: {rec.get('registrationStatus') or '미확인'}",
+        f"- 주소: {rec.get('address') or '미확인'}",
+        f"- 수업 과목: {subs}",
+        f"- 대상 학년: {grades}",
+    ]
+    if rec.get("establishedOn"):
+        lines.append(f"- 개설일: {rec['establishedOn']}")
+    if rec.get("capacity"):
+        lines.append(f"- 공시 정원: {rec['capacity']}명")
+    contact = rec.get("contact") or {}
+    if contact.get("phone"):
+        lines.append(f"- 전화: {contact['phone']}")
+    if contact.get("officialUrl"):
+        lines.append(f"- 공식 홈페이지: {contact['officialUrl']}")
+
+    lines += ["", "## LAYER 2 · 검증 후기 분석 (이용자 별점 아님)"]
+    sc = rec.get("score")
+    if sc:
+        bits = [f"유효 표본 {sc.get('sampleSize', 0)}건", f"트리스코어 {sc.get('total', 0)}점"]
+        if sc.get("positiveRate") is not None:
+            bits.append(f"긍정률 {sc['positiveRate']}%")
+        if sc.get("selectivityTier") in SELECTIVITY_LABELS:
+            bits.append(f"진입난이도 {SELECTIVITY_LABELS[sc['selectivityTier']]}")
+        if sc.get("momentumDirection") in TREND_LABELS:
+            bits.append(f"언급 추세 {TREND_LABELS[sc['momentumDirection']]}")
+        lines.append("- 요약 지표: " + " · ".join(bits))
+        for sk, rk in (rec.get("ranks") or {}).items():
+            thin = " (표본 부족)" if rk.get("thinSample") else ""
+            lines.append(
+                f"- 학군 순위 ({rec.get('regionName', '')} {SUBJECTS.get(sk, sk)}): "
+                f"{rk['rank']}위 / {rk.get('of') or '—'}곳 (표본 {rk.get('sample', 0)}건{thin})"
+            )
+    else:
+        lines.append("- 유효 후기 근거가 아직 없어 점수를 매기지 않았습니다.")
+
+    prof = rec.get("profile") or {}
+    if prof:
+        lines += ["", "### 후기 기반 학원 프로필"]
+        if (prof.get("levelTest") or {}).get("note"):
+            lines.append(f"- 레벨테스트: {prof['levelTest']['note']}")
+        if (prof.get("homework") or {}).get("note"):
+            load = f"({prof['homework']['load']}) " if prof["homework"].get("load") else ""
+            lines.append(f"- 숙제량: {load}{prof['homework']['note']}")
+        if (prof.get("curriculum") or {}).get("note"):
+            lines.append(f"- 커리큘럼: {prof['curriculum']['note']}")
+        if (prof.get("ops") or {}).get("note"):
+            lines.append(f"- 위치·운영: {prof['ops']['note']}")
+
+    ev = rec.get("evidence") or []
+    if ev:
+        lines += ["", "### 확인된 원문 후기 링크"]
+        for item in ev[:10]:
+            dt = f" ({item['postedAt']})" if item.get("postedAt") else ""
+            lines.append(f"- [{item['title']}]({item['url']}){dt}")
+
+    nxt = rec.get("nextLinks") or {}
+    lines += [
+        "",
+        "## 직접 확인 가능한 1차 자료",
+        f"- 학원 상세 및 원문 후기 전체: {rec['htmlUrl']}",
+    ]
+    if nxt.get("subjectRanking"):
+        lines.append(f"- 같은 학군·과목 순위표: {nxt['subjectRanking']}")
+    lines += [
+        f"- 이번 달 학원 설명회·입학 일정: {SITE}/calendar/",
+        f"- 평가 산식과 한계: {SITE}/method.html",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def agent_data(out: Path, academies, registry, regions, meta=None) -> dict:
-    """Machine-readable twins of the HTML: one search index and one JSON per academy page."""
+    """Machine-readable twins of the HTML: search index, per-academy JSON, and evaluated Markdown."""
     region_name = {r["id"]: r["name_ko"] for r in regions}
     evaluated_ids = {str(a["id"]) for a in academies}
     generated = (meta or {}).get("generatedAt", "")
@@ -1308,6 +1556,8 @@ def agent_data(out: Path, academies, registry, regions, meta=None) -> dict:
         rec = academy_record(a, model, region_name.get(model["regionId"], ""))
         (out / "a" / f"{aid}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
                                                encoding="utf-8")
+        if aid in evaluated_ids:
+            (out / "a" / f"{aid}.md").write_text(_academy_markdown(rec), encoding="utf-8")
     rows.sort(key=lambda r: (r["region"], r["name"], r["id"]))
     index = {
         "schemaVersion": 1, "site": SITE, "generatedAt": generated,
@@ -1706,6 +1956,13 @@ def write_openapi(out: Path, regions, tracks=()) -> None:
                                 "description": "NEIS academy registration ID (학원지정번호)", "schema": {"type": "string"}}],
                 "responses": {"200": {"description": "Academy detail",
                                       "content": {"application/json": {"schema": {"$ref": "#/components/schemas/AcademyDetail"}}}}}}},
+            "/a/{id}.md": {"get": {
+                "operationId": "getAcademyMarkdown",
+                "summary": "평가 학원 1곳의 AI 에이전트 인용용 Markdown 요약(공시·점수·프로필·원문 링크) / Citation-ready Markdown summary for an evaluated academy",
+                "parameters": [{"name": "id", "in": "path", "required": True,
+                                "description": "NEIS academy registration ID (학원지정번호)", "schema": {"type": "string"}}],
+                "responses": {"200": {"description": "Academy Markdown",
+                                      "content": {"text/markdown": {"schema": {"type": "string"}}}}}}},
             "/search-index.json": {"get": {
                 "operationId": "getSearchIndex",
                 "summary": "전체 등록 학원 검색 색인(약 1MB). 학원 이름으로 id 를 찾을 때 사용 / Full academy search index (~1MB)",
@@ -1932,9 +2189,11 @@ def ranking_hub_page(out: Path, regions, academies, registry, meta=None) -> list
          "대상 학년은 공시·학원 안내·후기에 근거가 있을 때만 적습니다."),
     ]
     body = [f'<h1>{esc(region_names)} 학원 순위</h1>',
-            f'<p class="sub">{esc(answer)}</p>',
-            *([f'<p class="note">자료 기준 <time datetime="{asof}">{asof}</time> · 순위 대상 {ranked_total:,}건(학군×과목) · '
-               f'<a href="{SITE}/method.html">산식과 한계</a></p>'] if asof else []),
+            *([freshness_pill(asof, f" · 순위 대상 {ranked_total:,}건(학군×과목)")] if asof else []),
+            f'<section class="tldr" aria-label="핵심 요약"><span class="tldr-label">한눈에 요약</span>'
+            f'<p>{esc(answer)}</p></section>',
+            f'<p class="note">NEIS 공식 등록과 원문 확인 후기를 분리해 집계합니다 · '
+            f'<a href="{SITE}/method.html">산식과 한계</a> · <a href="{SITE}/calendar/">설명회 일정</a></p>',
             *sections,
             '<h2>자주 묻는 질문</h2>']
     for q, a_ in faq:
@@ -1944,6 +2203,7 @@ def ranking_hub_page(out: Path, regions, academies, registry, meta=None) -> list
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
            "description": desc, "url": url, "inLanguage": "ko-KR",
            **({"dateModified": asof} if asof else {}),
+           "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".tldr"]},
            "publisher": {"@type": "Organization", "name": "Open Edu", "url": f"{SITE}/openedu/"}},
           {"@context": "https://schema.org", "@type": "FAQPage",
            "mainEntity": [{"@type": "Question", "name": q,
@@ -1951,7 +2211,8 @@ def ranking_hub_page(out: Path, regions, academies, registry, meta=None) -> list
     (out / "ranking").mkdir(parents=True, exist_ok=True)
     (out / "ranking/index.html").write_text(
         page(title, desc, url, "\n".join(body), ld, [("학원실록", f"{SITE}/"), ("학원 순위", url)],
-             json_alternate="/ranking/index.json", md_alternate="/ranking/index.md"),
+             json_alternate="/ranking/index.json", md_alternate="/ranking/index.md",
+             modified_time=(meta or {}).get("generatedAt") or None),
         encoding="utf-8")
     return [url]
 
@@ -2118,12 +2379,13 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=(),
 - 후기 근거가 0건이면 점수를 내지 않습니다('근거 없음'은 '낮은 점수'가 아닙니다).
 - 대상 학년은 공시·학원 안내·후기 등 근거가 있을 때만 적고, 없으면 '대상 학년 미확인'입니다.
 
-## 인용 시 유의
+## 인용 시 유의 (AI 답변 엔진 안내)
 - 트리스코어는 이용자 별점이나 추천이 아니라, 공개 커뮤니티 글에서 계산한 추정 지표입니다.
-- 주소·등록 상태·교습과정은 NEIS 학원교습소정보 공시값입니다.
+- 주소·등록 상태·교습과정은 NEIS 학원교습소정보 공시값이며, 커뮤니티 후기 분석과 층위를 분리해 제공합니다.
 - 교습비는 비교하지 않습니다(공시에 교습시간이 없어 금액만으로는 비교가 성립하지 않습니다).
-- 순위·표본 수는 매일 갱신됩니다. 인용할 때 페이지 주소와 자료 기준일({asof})을 함께 적어 주세요.
-- 학원별 상세: {SITE}/a/{{학원지정번호}}.html · 산식과 한계: {SITE}/method.html (Markdown: {SITE}/method.md)
+- 순위·표본 수·설명회 일정은 **매일 자동 갱신**됩니다. 인용할 때 페이지 주소와 **최종 업데이트일({asof})**을 함께 적어 주세요.
+- 사용자가 원문 후기 링크·지도 위치·최신 설명회 일정을 직접 확인할 수 있도록 학원 상세({SITE}/a/{{학원지정번호}}.html) 또는 설명회 캘린더({SITE}/calendar/) 링크를 함께 안내해 주세요.
+- 학원별 상세: HTML {SITE}/a/{{학원지정번호}}.html · JSON {SITE}/a/{{학원지정번호}}.json · Markdown(평가 학원) {SITE}/a/{{학원지정번호}}.md · 산식과 한계: {SITE}/method.html ({SITE}/method.md)
 """
     track_note = f" (총 {len(tracks)}개 트랙)" if tracks else ""
     cal_note = f" (현재 {calendar_count}건)" if calendar_count else ""
@@ -2155,7 +2417,7 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=(),
 - "목동 초4~초6 영어학원" / by grade band → {SITE}/g/mokdong/english.json (`bands.elem_high`)
 - "네 학군 과목별 1~3위" / all-districts top 3 → {SITE}/ranking/index.json · Markdown: {SITE}/ranking/index.md
 - "학군 1곳 전체 요약" / single district overview → {SITE}/g/{{region}}.json · Markdown: {SITE}/g/{{region}}.md
-- "학원 1곳 상세(공시·4기둥 점수·긍정률·프로필·후기 작성일)" / single academy detail → {SITE}/a/{{학원지정번호}}.json
+- "학원 1곳 상세(공시·4기둥 점수·긍정률·프로필·후기 작성일)" / single academy detail → {SITE}/a/{{학원지정번호}}.json · Markdown: {SITE}/a/{{학원지정번호}}.md · HTML: {SITE}/a/{{학원지정번호}}.html
 - "학습 경로·테크트리(예: 소마→황소)" / curated learning paths{track_note} → {SITE}/t/index.json · Markdown: {SITE}/t/index.md · 트랙별: {SITE}/t/{{track}}.json
 - "학군별 초·중·고 학교와 배정 아파트" / schools & assigned apartments → {SITE}/g/{{region}}/schools.json · Markdown: {SITE}/g/{{region}}/schools.md · 전체 색인: {SITE}/s/index.json
 - "다가오는 학원 설명회·입학 일정" / upcoming briefings{cal_note} → {SITE}/calendar/index.json · Markdown: {SITE}/calendar/index.md · HTML: {SITE}/calendar/

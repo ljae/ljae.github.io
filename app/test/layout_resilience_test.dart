@@ -247,6 +247,9 @@ void main() {
         router.go('/academy/stress-1');
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        expect(find.text('비교 담기'), findsNothing);
+        expect(find.text('교습비'), findsNothing);
+        expect(find.textContaining('업데이트'), findsWidgets);
         await tester.drag(find.byType(ListView).first, const Offset(0, -600));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);

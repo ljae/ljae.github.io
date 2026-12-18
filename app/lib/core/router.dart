@@ -1,4 +1,3 @@
-import '../features/compare/compare_page.dart';
 import '../features/feedback/parent_report_page.dart';
 import '../features/feedback/parent_voice_page.dart';
 import '../features/admin/parent_voice_page.dart';
@@ -69,11 +68,7 @@ final router = GoRouter(
               _fade(SelectionRoute(uri: state.uri, child: const HomePage())),
         ),
 
-        GoRoute(
-          path: '/compare',
-          pageBuilder: (_, state) =>
-              _fade(ComparePage(ids: state.uri.queryParameters['ids'])),
-        ),
+        GoRoute(path: '/compare', redirect: (context, state) => '/rank'),
         GoRoute(
           path: '/feedback',
           pageBuilder: (_, state) => _fade(const ParentVoicePage()),

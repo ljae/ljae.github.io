@@ -18,7 +18,7 @@ void main() {
     );
     expect(find.textContaining('갱신 지연'), findsOneWidget);
     expect(find.textContaining('해당 지점에 확인'), findsOneWidget);
-    expect(find.textContaining('2~3곳'), findsOneWidget);
+    expect(find.textContaining('별점·광고 없이'), findsOneWidget);
   });
 
   testWidgets('unknown generation time asks for confirmation', (tester) async {

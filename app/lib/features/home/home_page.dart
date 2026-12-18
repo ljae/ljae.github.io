@@ -56,7 +56,11 @@ class _HomePageState extends ConsumerState<HomePage> {
           loading: () => Env.parentOpeningEnabled
               ? ListView(
                   children: [
-                    ParentOpening(onExplore: _explore, onSearch: _search),
+                    ParentOpening(
+                      onExplore: _explore,
+                      onSearch: _search,
+                      onOpenCalendar: () => context.go('/calendar'),
+                    ),
                     const ContentLoading(),
                   ],
                 )
@@ -86,7 +90,20 @@ class _HomePageState extends ConsumerState<HomePage> {
             final list = ListView(
               children: [
                 if (Env.parentOpeningEnabled)
-                  ParentOpening(onExplore: _explore, onSearch: _search),
+                  ParentOpening(
+                    onExplore: _explore,
+                    onSearch: _search,
+                    generatedAt: data.meta.generatedAt,
+                    academyCount:
+                        data.meta.evaluatedCount + data.meta.registryCount > 0
+                        ? data.meta.evaluatedCount + data.meta.registryCount
+                        : data.academies.length,
+                    onSelectRegion: (regionId) {
+                      notifier.setRegion(regionId);
+                      _explore();
+                    },
+                    onOpenCalendar: () => context.go('/calendar'),
+                  ),
                 HomeExplore(
                   key: _exploreKey,
                   data: data,
@@ -176,7 +193,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          '데이터 업데이트 ${data.meta.generatedAt.split("T").first} · 교습비·시간표·셔틀은 상담 시 확인해주세요.',
+                          '최종 데이터 업데이트 ${data.meta.generatedAt.split("T").first} (매일 자동 갱신) · 수업 시간표와 셔틀은 학원에 직접 확인해주세요.',
                           style: text.bodySmall,
                         ),
                         const SizedBox(height: 8),
