@@ -1,68 +1,5 @@
 [
  {
-  "academyId": "3000019253",
-  "name": "에프엠에이(FMA)수학교습소",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초4~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/65b7af5ab8368381372f277a",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000050776",
-  "name": "프루브수학교습소",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초5~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/6712095673c35619a8020093",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000025772",
-  "name": "잠룡승천학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 중3~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/65b7af56b8368381372eff2e",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
   "academyId": "3000027539",
   "name": "하이원학원",
   "scope": "학원명·등록번호·주소를 대조한 학년 안내",
@@ -100,27 +37,6 @@
     "sourceScope": "branch",
     "subjects": [
      "english"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000050852",
-  "name": "메멘토수학학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초4~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/69d4331d987dc590832ade13",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
     ]
    }
   ]
@@ -231,90 +147,6 @@
   ]
  },
  {
-  "academyId": "3000042667",
-  "name": "대치프라이드제이어학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초1~중3. 과목: 영어.",
-    "url": "https://www.gangmom.kr/institute/65b7afaeb836838137327d80",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "english"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "25183",
-  "name": "배선영국어학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 중1~고3. 과목: 국어.",
-    "url": "https://www.gangmom.kr/institute/65b7af8fb8368381373175c2",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "korean"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000032396",
-  "name": "황수비수학학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초4~고3. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/65b7af93b83683813731a084",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000037112",
-  "name": "인비젼영어학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초5~중3. 과목: 영어.",
-    "url": "https://www.gangmom.kr/institute/691a7cfcf713b0cfeca8ae73",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "english"
-    ]
-   }
-  ]
- },
- {
   "academyId": "1000036446",
   "name": "짱솔학원",
   "scope": "학원명·등록번호·주소를 대조한 학년 안내",
@@ -349,27 +181,6 @@
     "shortSummary": null,
     "checkedAt": "2026-09-20",
     "kind": "official",
-    "sourceScope": "branch",
-    "subjects": [
-     "english"
-    ]
-   }
-  ]
- },
- {
-  "academyId": "3000020267",
-  "name": "함영원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초5~고2. 과목: 영어.",
-    "url": "https://www.gangmom.kr/institute/65b7af56b8368381372eff66",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
     "sourceScope": "branch",
     "subjects": [
      "english"
@@ -609,27 +420,6 @@
   ]
  },
  {
-  "academyId": "3000051205",
-  "name": "메디컬수학연구소학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초3~고2. 과목: 수학.",
-    "url": "https://www.gangmom.kr/institute/6732f73173c35619a8bc2388",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "math"
-    ]
-   }
-  ]
- },
- {
   "academyId": "10007",
   "name": "시매쓰잠실직영보습학원",
   "scope": "학원명·등록번호·주소를 대조한 학년 안내",
@@ -800,27 +590,6 @@
     ],
     "publishedAt": "2026-01-08",
     "shortSummary": "초2 재원 사례가 보도됐고, 대표는 초2 입학이 가능하지만 권장하지 않는다고 설명했습니다."
-   }
-  ]
- },
- {
-  "academyId": "3002",
-  "name": "씨앤씨학원",
-  "scope": "학원명·등록번호·주소를 대조한 학년 안내",
-  "caveat": "확인한 모집 대상 기준입니다. 선행 교재의 학년은 포함하지 않습니다. 현재 개설 반은 지점에 확인해 주세요.",
-  "notes": [
-   {
-    "topic": "대상 학년",
-    "title": "대상 학년 확인 근거",
-    "summary": "등록명과 주소를 대조한 학원 소개의 명시적 대상: 초1~중3. 과목: 영어.",
-    "url": "https://www.gangmom.kr/institute/6646fc2f3e35976bdd78cc84",
-    "shortSummary": null,
-    "checkedAt": "2026-09-19",
-    "kind": "directory",
-    "sourceScope": "branch",
-    "subjects": [
-     "english"
-    ]
    }
   ]
  },

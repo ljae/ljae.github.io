@@ -5,61 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-18T19:38:59.174160+00:00",
+ "generatedAt": "2026-12-19T18:56:07.881489+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[입시_설명회]2026.12반포세정,the NEXT_반포서초지역 중학교 설명회",
-   "url": "https://blog.naver.com/iwillbee/224507965660",
-   "postedAt": "2026-12-08",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-18"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "【예비고3,2(28,29학년도) 대입 성공전략 설명회 | 대치동수학학원(평....",
-   "url": "https://blog.naver.com/daechidong-math/224510313471",
-   "postedAt": "2026-12-09",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-18"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "산김영준국어논술전문학원 · 12/18(개강)~2/28",
-   "url": "http://sanedu.com",
-   "key": "http://sanedu.com#12/18(개강)~2/28",
-   "postedAt": "2026-12-09",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-18"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "산김영준 개강",
-   "bands": []
-  },
   {
    "title": "[12월 신입생 모집] 목동 과학오르다 중등부 겨울방학 수업 안내",
    "url": "https://blog.naver.com/ordasc/224504254299",
@@ -129,7 +77,7 @@
    "title": "세정학원 · 다가오는 설명회",
    "url": "https://sejungedu.com",
    "key": "https://sejungedu.com#다가오는 설명회",
-   "postedAt": "2026-12-16",
+   "postedAt": "2026-12-19",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -158,6 +106,24 @@
     "2026-12-19"
    ],
    "bands": []
+  },
+  {
+   "title": "2028 입시 변화 알아보기! 대치 예비고3 2028 대입 전략 설명회 12/20 독....",
+   "url": "https://blog.naver.com/seniordoctor/224523046219",
+   "postedAt": "2026-12-19",
+   "kind": "session",
+   "regions": [
+    "daechi"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-20"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
   },
   {
    "title": "[목동 마녀수학] 2027학년도 중등부 설명회 | 고등수학 1등급을 위한 ....",
@@ -276,9 +242,7 @@
    "dates": [
     "2026-12-21",
     "2026-12-25",
-    "2027-01-08",
-    "2027-01-30",
-    "2027-02-13"
+    "2027-01-08"
    ],
    "bands": []
   },
@@ -397,6 +361,23 @@
    ],
    "label": "산김영준 개강",
    "bands": []
+  },
+  {
+   "title": "[대치명인학원 백마캠퍼스] 김주열T 수능국어 정규반 개강 안내 (12/2....",
+   "url": "https://blog.naver.com/myunginbm/224523014264",
+   "postedAt": "2026-12-19",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "명인백마 개강",
+   "source": "blog",
+   "dates": [
+    "2026-12-26"
+   ],
+   "bands": [
+    "high"
+   ]
   },
   {
    "title": "목동에이원과학학원 예비중2 예비중3 겨울방학 통합과학반 개강, 입....",
