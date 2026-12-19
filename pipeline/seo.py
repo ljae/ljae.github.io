@@ -26,7 +26,7 @@ import html
 import json
 import sys
 import re
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 if __package__:
     from .edutree.public_page_model import (SUBJECTS, BANDS, academy_model, app_link,
@@ -108,12 +108,6 @@ def load(name: str):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
 
 
-def won(v) -> str:
-    if not v:
-        return "미공개"
-    return f"{v // 10000}만원" if v % 10000 == 0 else f"{v:,}원"
-
-
 SEARCH_HINT = "학원 이름 · 동네 · 과목 (예: 대치 수학, ㄷㅊ)"
 
 
@@ -170,9 +164,8 @@ def page(title: str, desc: str, canonical: str, body: str,
             "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": n, "item": u}
                 for i, (n, u) in enumerate(breadcrumb)],
-        }, ensure_ascii=False))
-    scripts = "\n".join(
-        f'<script type="application/ld+json">{b.replace(chr(60), chr(92) + "u003c")}</script>' for b in blocks)
+        }, ensure_ascii=False).replace("<", "\\u003c"))
+    scripts = "\n".join(f'<script type="application/ld+json">{b}</script>' for b in blocks)
     chrome_head, chrome_nav = site_chrome(json_alternate, md_alternate)
     freshness_head = ""
     if modified_time:
@@ -383,7 +376,8 @@ def academy_indexable(a, evaluated: bool) -> bool:
 
 
 def academy_pages(out: Path, academies, registry, regions, meta=None,
-                  aliases=None, held: list | None = None) -> list[str]:
+                  aliases=None, held: list | None = None,
+                  models: dict[str, dict] | None = None) -> list[str]:
     """Indexable academy URLs. With [held], pages without evidence are written as
     noindex and their URLs go to [held] instead of the returned (sitemap) list."""
     region_name = {r["id"]: r["name_ko"] for r in regions}
@@ -407,10 +401,14 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
     urls = []
     documents = {}
     (out / "a").mkdir(parents=True, exist_ok=True)
+    generated = (meta or {}).get("generatedAt", "")
     for a in all_entities:
         aid = str(a["id"])
-        model = academy_model(a, evaluated=aid in evaluated_ids,
-                              generated_at=(meta or {}).get("generatedAt", ""))
+        model = (models.get(aid) if models is not None else None)
+        if model is None:
+            model = academy_model(a, evaluated=aid in evaluated_ids, generated_at=generated)
+            if models is not None:
+                models[aid] = model
         name = model["displayName"]
         rid = model["regionId"]
         reg = region_name.get(rid, "")
@@ -484,7 +482,6 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         if homepage:
             body.append(f'<a class="cta" href="{esc(homepage)}" rel="noopener noreferrer">공식 홈페이지</a>')
         if a.get("address"):
-            from urllib.parse import quote
             address_link = "https://map.naver.com/p/search/" + quote(a["address"], safe="")
             body.append(f'<a class="cta secondary" href="{address_link}" rel="noopener noreferrer">주소로 위치 찾기</a>')
         body.append(f'<a class="cta secondary" href="{SITE}/g/{esc(rid)}.html">{esc(reg)} 다른 학원 찾기</a></div></section>')
@@ -1542,22 +1539,28 @@ def _academy_markdown(rec: dict) -> str:
     return "\n".join(lines)
 
 
-def agent_data(out: Path, academies, registry, regions, meta=None) -> dict:
+def agent_data(out: Path, academies, registry, regions, meta=None,
+               models: dict[str, dict] | None = None) -> dict:
     """Machine-readable twins of the HTML: search index, per-academy JSON, and evaluated Markdown."""
     region_name = {r["id"]: r["name_ko"] for r in regions}
     evaluated_ids = {str(a["id"]) for a in academies}
     generated = (meta or {}).get("generatedAt", "")
     rows = []
-    (out / "a").mkdir(parents=True, exist_ok=True)
+    a_dir = out / "a"
+    a_dir.mkdir(parents=True, exist_ok=True)
     for a in list(academies) + list(registry):
         aid = str(a["id"])
-        model = academy_model(a, evaluated=aid in evaluated_ids, generated_at=generated)
+        model = (models.get(aid) if models is not None else None)
+        if model is None:
+            model = academy_model(a, evaluated=aid in evaluated_ids, generated_at=generated)
+            if models is not None:
+                models[aid] = model
         rows.append(index_row(a, model))
         rec = academy_record(a, model, region_name.get(model["regionId"], ""))
-        (out / "a" / f"{aid}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
-                                               encoding="utf-8")
+        (a_dir / f"{aid}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")),
+                                           encoding="utf-8")
         if aid in evaluated_ids:
-            (out / "a" / f"{aid}.md").write_text(_academy_markdown(rec), encoding="utf-8")
+            (a_dir / f"{aid}.md").write_text(_academy_markdown(rec), encoding="utf-8")
     rows.sort(key=lambda r: (r["region"], r["name"], r["id"]))
     index = {
         "schemaVersion": 1, "site": SITE, "generatedAt": generated,
@@ -2655,9 +2658,11 @@ def main(target: str, *, manifest_path=None, previous_manifest=None, allow_remov
     urls += track_pages(out, tracks, academies)
     urls += school_pages(out, schools, regions)
     held: list[str] = []
-    urls += academy_pages(out, academies, registry, regions, meta, aliases, held=held)
+    model_cache: dict[str, dict] = {}
+    urls += academy_pages(out, academies, registry, regions, meta, aliases,
+                          held=held, models=model_cache)
     print(f"학원 상세: 색인 요청 {sum(1 for u in urls if '/a/' in u):,}곳 · 후기 근거 없어 noindex {len(held):,}곳")
-    index = agent_data(out, academies, registry, regions, meta)
+    index = agent_data(out, academies, registry, regions, meta, models=model_cache)
     print(f"검색 색인 {index['count']:,}곳 · 학원별 JSON {index['count']:,}개")
     feeds = agent_feeds(out, regions, academies, registry, meta, schools=schools, techtree=techtree)
     print(f"AI 에이전트용 자료 {feeds['files']:,}개 (학군·과목·학교·테크트리·OpenAPI·well-known)")

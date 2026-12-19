@@ -1,9 +1,6 @@
-import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:edutree/core/env.dart';
 import 'package:edutree/core/theme.dart';
 import 'package:edutree/data/academy_detail.dart';
 import 'package:edutree/data/contact_view_model.dart';
@@ -12,9 +9,7 @@ import 'package:edutree/data/parent_decision.dart';
 import 'package:edutree/data/parent_voice.dart';
 import 'package:edutree/features/home/parent_opening.dart';
 import 'package:edutree/features/feedback/parent_voice_page.dart';
-import 'package:edutree/features/compare/compare_page.dart';
 import 'package:edutree/features/academy/contact.dart';
-import 'package:edutree/data/repository.dart';
 
 void main() {
   test('unsafe contacts are rejected without altering a branch identity', () {
@@ -258,46 +253,4 @@ void main() {
     expect(find.text('전화하기'), findsNothing);
     expect(find.textContaining('공개된 연락처를 아직'), findsOneWidget);
   });
-  testWidgets(
-    'mobile comparison groups candidates under each criterion',
-    (tester) async {
-      dynamic read(String n) =>
-          jsonDecode(File('assets/data/$n.json').readAsStringSync());
-      final rows = (read('academies') as List)
-          .take(2)
-          .map((r) => Academy.fromJson(Map<String, dynamic>.from(r as Map)))
-          .toList();
-      final data = EduTreeData(
-        meta: Meta.fromJson(Map<String, dynamic>.from(read('meta') as Map)),
-        regions: [],
-        tracks: [],
-        academies: rows,
-      );
-      tester.view.physicalSize = const Size(320, 1000);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            dataProvider.overrideWith((_) async => data),
-            registryProvider.overrideWith((_) async => []),
-          ],
-          child: MaterialApp(
-            theme: buildTheme(dark: false),
-            home: Scaffold(
-              body: ComparePage(ids: rows.map((a) => a.id).join(',')),
-            ),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-      expect(find.text('라이딩·셔틀과 하원'), findsOneWidget);
-      expect(find.text('라이딩 메모 작성'), findsNWidgets(2));
-      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(), isNull);
-    },
-    skip: !Env.parentCompareEnabled,
-  );
 }

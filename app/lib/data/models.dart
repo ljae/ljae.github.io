@@ -1274,7 +1274,6 @@ class RegistryEntry {
       : gradeBandsBySubject[subject] ?? const [];
   final String? address;
   final int? capacity;
-  final int? tuitionMonthly;
   final String? registrationStatus;
   final bool isVerified;
   final int registrationCount;
@@ -1297,7 +1296,6 @@ class RegistryEntry {
     this.gradeBandsBySubject = const {},
     this.address,
     this.capacity,
-    this.tuitionMonthly,
     this.registrationStatus,
     required this.isVerified,
     this.registrationCount = 1,

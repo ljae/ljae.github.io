@@ -17,7 +17,7 @@ class ParentConcernBar extends ConsumerWidget {
   final bool compact;
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!Env.parentOpeningEnabled && !Env.parentCompareEnabled) {
+    if (!Env.parentOpeningEnabled) {
       return const SizedBox.shrink();
     }
     final concern = ref.watch(parentConcernProvider);
@@ -77,7 +77,7 @@ class ConcernPreview extends ConsumerWidget {
   const ConcernPreview({super.key, required this.detail, this.compact = false});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!Env.parentOpeningEnabled && !Env.parentCompareEnabled) {
+    if (!Env.parentOpeningEnabled) {
       return const SizedBox.shrink();
     }
     final concern = ref.watch(parentConcernProvider);
@@ -201,7 +201,7 @@ class AcademyDecisionSection extends ConsumerWidget {
   const AcademyDecisionSection({super.key, required this.detail});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!Env.parentOpeningEnabled && !Env.parentCompareEnabled) {
+    if (!Env.parentOpeningEnabled) {
       return const SizedBox.shrink();
     }
     final concern = ref.watch(parentConcernProvider);

@@ -21,9 +21,6 @@ class Env {
   static const parentOpeningEnabled = bool.fromEnvironment(
     'PARENT_OPENING_ENABLED',
   );
-  static const parentCompareEnabled = bool.fromEnvironment(
-    'PARENT_COMPARE_ENABLED',
-  );
   static const parentVoiceEnabled = bool.fromEnvironment(
     'PARENT_VOICE_ENABLED',
   );

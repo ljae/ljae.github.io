@@ -1,16 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:edutree/core/env.dart';
-import 'package:edutree/core/theme.dart';
 import 'package:edutree/data/academy_detail.dart';
-import 'package:edutree/data/comparison_articles.dart';
 import 'package:edutree/data/models.dart';
 import 'package:edutree/data/parent_comparison.dart';
-import 'package:edutree/data/parent_decision.dart';
-import 'package:edutree/data/repository.dart';
 import 'package:edutree/data/source_notes.dart';
-import 'package:edutree/features/compare/compare_page.dart';
 
 Map<String, dynamic> evidence(
   String id,
@@ -288,61 +280,4 @@ void main() {
       );
     },
   );
-
-  for (final size in [320.0, 768.0, 1440.0]) {
-    testWidgets(
-      'comparison remains meaningful at $size and double text size',
-      (tester) async {
-        tester.view.physicalSize = Size(size, 1200);
-        tester.view.devicePixelRatio = 1;
-        addTearDown(tester.view.reset);
-        final a = academy('1', [evidence('a', '숙제를 학원에서 마친 뒤 귀가했어요.')]);
-        final b = academy('2', [evidence('b', '숙제는 집에서 풀고 다음 수업에서 확인했어요.')]);
-        final container = ProviderContainer(
-          overrides: [
-            sourceNotesProvider.overrideWith((_) async => []),
-            comparisonArticlesProvider.overrideWith((_) async => []),
-            academyDetailProvider('1').overrideWith((_) async => a),
-            academyDetailProvider('2').overrideWith((_) async => b),
-          ],
-        );
-        addTearDown(container.dispose);
-        container.read(parentConcernProvider.notifier).choose('homework');
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: MaterialApp(
-              theme: buildTheme(dark: size == 768),
-              home: Scaffold(
-                body: MediaQuery(
-                  data: MediaQueryData(
-                    size: Size(size, 1200),
-                    textScaler: const TextScaler.linear(2),
-                  ),
-                  child: const ComparePage(ids: '1,2'),
-                ),
-              ),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.text('숙제와 집에서의 부담'), findsOneWidget);
-        expect(find.text('“숙제를 학원에서 마친 뒤 귀가했어요.”'), findsOneWidget);
-        expect(find.text('“숙제는 집에서 풀고 다음 수업에서 확인했어요.”'), findsOneWidget);
-        expect(find.text('공통으로 상담에서 확인할 항목'), findsOneWidget);
-        expect(find.text('배우는 내용과 진도'), findsOneWidget);
-        // Exercise the longer cells rather than just the initial viewport.
-        await tester.ensureVisible(find.text('“숙제는 집에서 풀고 다음 수업에서 확인했어요.”'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        container.read(selectionProvider.notifier).setGradeBand('high');
-        await tester.pumpAndSettle();
-        expect(find.text('“숙제를 학원에서 마친 뒤 귀가했어요.”'), findsNothing);
-        expect(find.text('이 조건에서는 수업의 차이를 판단할 자료가 부족해요.'), findsOneWidget);
-        expect(tester.takeException(), isNull);
-        container.read(parentConcernProvider.notifier).choose(null);
-      },
-      skip: !Env.parentCompareEnabled,
-    );
-  }
 }
