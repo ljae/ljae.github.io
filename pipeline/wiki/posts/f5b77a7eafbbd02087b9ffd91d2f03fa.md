@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+광고·홍보 글이다. 담당 선생님과 1시간 동안 댄스 수업을 진행한 원데이 방문 후기이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.40
-- 붙은 학원 16곳 · 과목 english·korean·math·science
+- 붙은 학원 17곳 · 과목 english·korean·math·science
 - 진입난이도 신호: hard
 <!-- /auto:digest -->
 
@@ -30,6 +30,7 @@ stale_after:
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
 - [[../academies/3000026432|더(THE)틴트미술학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/3000041235|제이슨(Jason)영어학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000027420|두원수학교습소]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/25183|배선영국어학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/3000018583|에듀바이스맞춤교육영어교습소]] — 글이 이 권역을 밝힘 · 감성 +0.45

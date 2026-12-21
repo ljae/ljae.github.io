@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+화곡중학교 학생이 생각하는 황소 수학학원과 사과나무학원에 대해 궁금해하며 문의하는 내용이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

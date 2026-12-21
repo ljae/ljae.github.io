@@ -5,27 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-20T19:09:48.384971+00:00",
+ "generatedAt": "2026-12-21T23:22:12.464981+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "2028 입시 변화 알아보기! 대치 예비고3 2028 대입 전략 설명회 12/20 독....",
-   "url": "https://blog.naver.com/seniordoctor/224523046219",
-   "postedAt": "2026-12-19",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-20"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
   {
    "title": "[목동 마녀수학] 2027학년도 중등부 설명회 | 고등수학 1등급을 위한 ....",
    "url": "https://blog.naver.com/witchmath_/224496066903",
@@ -37,47 +19,11 @@
    "label": "마녀 설명회",
    "source": "blog",
    "dates": [
-    "2026-12-20",
     "2026-12-21",
     "2027-01-03"
    ],
    "bands": [
     "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "[반포새움 예비고3 영어] 12/20 개강, 기말 후 2주 그냥 보내기 아깝다....",
-   "url": "https://blog.naver.com/jinnayingjia/224501616240",
-   "postedAt": "2026-12-02",
-   "kind": "open",
-   "regions": [
-    "banpo"
-   ],
-   "label": "새움예비고3 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-20"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "[입시_설명회]반포센티움학원:세화여고합격자설명회2차, 이투스2028....",
-   "url": "https://blog.naver.com/iwillbee/224520872237",
-   "postedAt": "2026-12-17",
-   "kind": "session",
-   "regions": [
-    "banpo"
-   ],
-   "label": "센티움 설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-20"
-   ],
-   "bands": [
     "high"
    ]
   },
@@ -390,7 +336,7 @@
    "title": "반포세정 · 다가오는 설명회",
    "url": "https://banpo.sejungedu.com/",
    "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-18",
+   "postedAt": "2026-12-21",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -659,6 +605,25 @@
    ],
    "label": "유준형화학교습소 개강",
    "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "대공교육학원 · 대치동 공통수학2 겨울방학 특강 | 중학생 고등선행 기본반, 원장 직강 (1/3 개강)",
+   "url": "https://daegong-math.kongddeng.chatgpt.site",
+   "key": "https://daegong-math.kongddeng.chatgpt.site#대치동 공통수학2 겨울방학 특강 | 중학생 고등선행 기본반, 원장 직강 (1/3 개강)",
+   "postedAt": "2026-12-21",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-03"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "대공 개강",
+   "bands": [
+    "middle",
     "high"
    ]
   },

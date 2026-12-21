@@ -1,64 +1,50 @@
 {
- "day": "2026-12-20",
- "previousDay": "2026-12-19",
- "generatedAt": "2026-12-20T19:09:48.384971+00:00",
- "ranked": 507,
- "rankedBefore": 511,
- "entered": 2,
- "left": 6,
- "moved": 237,
+ "day": "2026-12-21",
+ "previousDay": "2026-12-20",
+ "generatedAt": "2026-12-21T23:22:12.464981+00:00",
+ "ranked": 509,
+ "rankedBefore": 507,
+ "entered": 4,
+ "left": 2,
+ "moved": 147,
  "scoringChanged": false,
  "newFirsts": [
   {
-   "name": "비욘드싱잉강남점학원",
-   "region": "대치",
-   "subject": "예체능",
-   "from": 6,
-   "to": 1
-  },
-  {
-   "name": "권's독한과학학원",
-   "region": "잠실",
-   "subject": "과학",
+   "name": "디랩코딩학원",
+   "region": "목동",
+   "subject": "기타",
    "from": 2,
    "to": 1
   },
   {
-   "name": "다올국어교습소",
-   "region": "잠실",
-   "subject": "국어·논술",
-   "from": 2,
-   "to": 1
-  },
-  {
-   "name": "로티스",
-   "region": "잠실",
+   "name": "어셔어학원",
+   "region": "반포",
    "subject": "영어",
-   "from": 4,
+   "from": 6,
    "to": 1
   }
  ],
- "newFirstCount": 4,
+ "newFirstCount": 2,
  "topRises": [
   {
-   "name": "개념상상학원",
-   "region": "대치",
+   "name": "오어댄스학원",
+   "region": "반포",
+   "subject": "기타",
+   "from": 14,
+   "to": 6
+  },
+  {
+   "name": "빌리발레스튜디오학원",
+   "region": "목동",
+   "subject": "예체능",
+   "from": 20,
+   "to": 15
+  },
+  {
+   "name": "서연고학원",
+   "region": "반포",
    "subject": "수학",
-   "from": 59,
-   "to": 47
-  },
-  {
-   "name": "비탑영어학원",
-   "region": "대치",
-   "subject": "영어",
-   "from": 54,
-   "to": 43
-  },
-  {
-   "name": "세정학원",
-   "region": "대치",
-   "subject": "영어",
-   "from": 19,
+   "from": 15,
    "to": 11
   }
  ],
@@ -67,8 +53,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 65,
-  "homepageEvents": 12,
+  "calendarCount": 63,
+  "homepageEvents": 13,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -95,47 +81,13 @@
     ],
     "news": [],
     "newAcademies": [],
-    "goneAcademies": [
-     {
-      "name": "곽쌤수학학원",
-      "bands": []
-     },
-     {
-      "name": "라온발레학원",
-      "bands": []
-     },
-     {
-      "name": "맘끄취미미술학원",
-      "bands": []
-     },
-     {
-      "name": "모든에듀케이션학원",
-      "bands": []
-     },
-     {
-      "name": "바른교육대치관학원",
-      "bands": []
-     }
-    ]
+    "goneAcademies": []
    },
    "elem_high": {
     "label": "초4~초6",
     "ranking": {
      "newFirsts": [],
-     "rises": [
-      {
-       "name": "픽스아카데미",
-       "subject": "수학",
-       "from": 9,
-       "to": 6
-      },
-      {
-       "name": "생각이크는수학학원",
-       "subject": "수학",
-       "from": 10,
-       "to": 7
-      }
-     ]
+     "rises": []
     },
     "thisWeek": [
      {
@@ -154,88 +106,17 @@
       "bands": []
      }
     ],
-    "news": [
-     {
-      "title": "오늘 중등 학부모설명회, 대치·서초에서 나눌 예비 중1 수학 이야기",
-      "url": "https://blog.naver.com/realmath11/224523497643",
-      "postedAt": "2026-12-20",
-      "kind": "session",
-      "regions": [
-       "daechi",
-       "banpo"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high",
-       "middle"
-      ]
-     }
-    ],
+    "news": [],
     "newAcademies": [],
-    "goneAcademies": [
-     {
-      "name": "곽쌤수학학원",
-      "bands": []
-     },
-     {
-      "name": "라온발레학원",
-      "bands": []
-     },
-     {
-      "name": "맘끄취미미술학원",
-      "bands": []
-     },
-     {
-      "name": "모든에듀케이션학원",
-      "bands": []
-     },
-     {
-      "name": "바른교육대치관학원",
-      "bands": []
-     }
-    ]
+    "goneAcademies": []
    },
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "해빛나인어학원",
-       "subject": "영어",
-       "from": 2,
-       "to": 1
-      }
-     ],
-     "rises": [
-      {
-       "name": "세정학원",
-       "subject": "영어",
-       "from": 6,
-       "to": 3
-      }
-     ]
+     "newFirsts": [],
+     "rises": []
     },
     "thisWeek": [
-     {
-      "title": "2028 입시 변화 알아보기! 대치 예비고3 2028 대입 전략 설명회 12/20 독....",
-      "url": "https://blog.naver.com/seniordoctor/224523046219",
-      "postedAt": "2026-12-19",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-20"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
      {
       "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
       "url": "https://blog.naver.com/tm_math/224496756617",
@@ -269,96 +150,36 @@
        "middle",
        "high"
       ]
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "오늘 중등 학부모설명회, 대치·서초에서 나눌 예비 중1 수학 이야기",
-      "url": "https://blog.naver.com/realmath11/224523497643",
-      "postedAt": "2026-12-20",
-      "kind": "session",
+      "title": "[청담어학원 대치브랜치] 중등관 겨울학기 개강 안내ㅣTO- Prime 12월 2....",
+      "url": "https://blog.naver.com/cdi_daechi/224504446310",
+      "postedAt": "2026-12-04",
+      "kind": "open",
       "regions": [
-       "daechi",
-       "banpo"
+       "daechi"
       ],
-      "label": "설명회",
+      "label": "청담브랜치 개강",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2026-12-28"
+      ],
       "bands": [
-       "elem_high",
        "middle"
       ]
      }
     ],
+    "news": [],
     "newAcademies": [],
-    "goneAcademies": [
-     {
-      "name": "곽쌤수학학원",
-      "bands": []
-     },
-     {
-      "name": "라온발레학원",
-      "bands": []
-     },
-     {
-      "name": "맘끄취미미술학원",
-      "bands": []
-     },
-     {
-      "name": "모든에듀케이션학원",
-      "bands": []
-     },
-     {
-      "name": "바른교육대치관학원",
-      "bands": []
-     }
-    ]
+    "goneAcademies": []
    },
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "대치탑영어학원",
-       "subject": "영어",
-       "from": 3,
-       "to": 1
-      },
-      {
-       "name": "비욘드싱잉강남점학원",
-       "subject": "예체능",
-       "from": 2,
-       "to": 1
-      }
-     ],
-     "rises": [
-      {
-       "name": "세정학원",
-       "subject": "영어",
-       "from": 6,
-       "to": 2
-      }
-     ]
+     "newFirsts": [],
+     "rises": []
     },
     "thisWeek": [
-     {
-      "title": "2028 입시 변화 알아보기! 대치 예비고3 2028 대입 전략 설명회 12/20 독....",
-      "url": "https://blog.naver.com/seniordoctor/224523046219",
-      "postedAt": "2026-12-19",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-20"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
      {
       "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
       "url": "https://blog.naver.com/duxenglishilsan/224503062928",
@@ -443,32 +264,29 @@
        "middle",
        "high"
       ]
+     },
+     {
+      "title": "대치여학생독학재수스마트정일학원 · 1차 개강 2026.12.28",
+      "url": "http://www.smartjungil.co.kr",
+      "key": "http://www.smartjungil.co.kr#1차 개강 2026.12.28",
+      "postedAt": "2026-12-11",
+      "kind": "open",
+      "source": "homepage",
+      "dates": [
+       "2026-12-28"
+      ],
+      "regions": [
+       "daechi"
+      ],
+      "label": "대치여학생독학재수스마트정일학원 개강",
+      "bands": [
+       "high"
+      ]
      }
     ],
     "news": [],
     "newAcademies": [],
-    "goneAcademies": [
-     {
-      "name": "곽쌤수학학원",
-      "bands": []
-     },
-     {
-      "name": "라온발레학원",
-      "bands": []
-     },
-     {
-      "name": "맘끄취미미술학원",
-      "bands": []
-     },
-     {
-      "name": "모든에듀케이션학원",
-      "bands": []
-     },
-     {
-      "name": "바른교육대치관학원",
-      "bands": []
-     }
-    ]
+    "goneAcademies": []
    }
   }
  }
