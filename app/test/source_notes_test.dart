@@ -13,6 +13,29 @@ void main() {
   testWidgets('grade evidence is loaded and joined to its exact academy', (
     tester,
   ) async {
+    // Use a self-contained fixture instead of an expiring live entry so
+    // routine reviewBy expiry in assets/data/grade_sources.json cannot block
+    // deploys.
+    final gradeFixture = [
+      {
+        'academyId': '3000027539',
+        'name': '하이원학원',
+        'scope': '학원명·등록번호·주소를 대조한 학년 안내',
+        'caveat': '확인한 모집 대상 기준입니다.',
+        'notes': [
+          {
+            'topic': '대상 학년',
+            'title': '대상 학년 확인 근거',
+            'summary': '공식 수업 안내에 중등부와 고등부가 있습니다.',
+            'url': 'https://www.highonemath.com/program.html',
+            'checkedAt': '2026-09-20',
+            'kind': 'official',
+            'sourceScope': 'branch',
+            'subjects': ['math'],
+          },
+        ],
+      },
+    ];
     rootBundle.clear();
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
@@ -23,6 +46,9 @@ void main() {
           message.lengthInBytes,
         ),
       );
+      if (path == 'assets/data/grade_sources.json') {
+        return ByteData.sublistView(utf8.encode(jsonEncode(gradeFixture)));
+      }
       return ByteData.sublistView(File(path).readAsBytesSync());
     });
     addTearDown(() {
