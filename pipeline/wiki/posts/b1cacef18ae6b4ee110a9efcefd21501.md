@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+2027학년도 신입생 설명회 안내 글이며, 광고·홍보로 보인다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

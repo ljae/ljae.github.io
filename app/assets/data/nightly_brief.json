@@ -1,51 +1,36 @@
 {
- "day": "2026-12-21",
- "previousDay": "2026-12-20",
- "generatedAt": "2026-12-21T23:22:12.464981+00:00",
- "ranked": 509,
- "rankedBefore": 507,
- "entered": 4,
+ "day": "2026-12-22",
+ "previousDay": "2026-12-21",
+ "generatedAt": "2026-12-22T21:11:42.591911+00:00",
+ "ranked": 512,
+ "rankedBefore": 509,
+ "entered": 5,
  "left": 2,
- "moved": 147,
+ "moved": 160,
  "scoringChanged": false,
- "newFirsts": [
-  {
-   "name": "디랩코딩학원",
-   "region": "목동",
-   "subject": "기타",
-   "from": 2,
-   "to": 1
-  },
-  {
-   "name": "어셔어학원",
-   "region": "반포",
-   "subject": "영어",
-   "from": 6,
-   "to": 1
-  }
- ],
- "newFirstCount": 2,
+ "newFirsts": [],
+ "newFirstCount": 0,
  "topRises": [
   {
-   "name": "오어댄스학원",
-   "region": "반포",
-   "subject": "기타",
-   "from": 14,
-   "to": 6
-  },
-  {
-   "name": "빌리발레스튜디오학원",
-   "region": "목동",
-   "subject": "예체능",
-   "from": 20,
-   "to": 15
-  },
-  {
-   "name": "서연고학원",
-   "region": "반포",
+   "name": "수학의열쇠학원",
+   "region": "대치",
    "subject": "수학",
-   "from": 15,
-   "to": 11
+   "from": 65,
+   "to": 40
+  },
+  {
+   "name": "에이급수학학원",
+   "region": "대치",
+   "subject": "수학",
+   "from": 23,
+   "to": 18
+  },
+  {
+   "name": "서초청담어학원",
+   "region": "반포",
+   "subject": "영어",
+   "from": 12,
+   "to": 8
   }
  ],
  "daechi": {
@@ -53,8 +38,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 63,
-  "homepageEvents": 13,
+  "calendarCount": 65,
+  "homepageEvents": 15,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -77,9 +62,51 @@
        "2026-12-24"
       ],
       "bands": []
+     },
+     {
+      "title": "대치동 국어학원 초등 겨울방학 2027 | 기파랑 입학테스트 예약 12/24·....",
+      "url": "https://blog.naver.com/studiousweet/224526827454",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "대치동 생크(생각이 크는 수학) 총정리｜누적테스트·입학시험·커....",
+      "url": "https://blog.naver.com/onesononedaughter/224527046669",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 PSA 개포 영어유치원 설명회 정리 — 외국인학교 건물과 운동장....",
+      "url": "https://blog.naver.com/soup_sos/224526128427",
+      "postedAt": "2026-12-22",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -104,9 +131,51 @@
        "2026-12-24"
       ],
       "bands": []
+     },
+     {
+      "title": "대치동 국어학원 초등 겨울방학 2027 | 기파랑 입학테스트 예약 12/24·....",
+      "url": "https://blog.naver.com/studiousweet/224526827454",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "대치동 생크(생각이 크는 수학) 총정리｜누적테스트·입학시험·커....",
+      "url": "https://blog.naver.com/onesononedaughter/224527046669",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 PSA 개포 영어유치원 설명회 정리 — 외국인학교 건물과 운동장....",
+      "url": "https://blog.naver.com/soup_sos/224526128427",
+      "postedAt": "2026-12-22",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -114,7 +183,14 @@
     "label": "중등",
     "ranking": {
      "newFirsts": [],
-     "rises": []
+     "rises": [
+      {
+       "name": "에이급수학학원",
+       "subject": "수학",
+       "from": 12,
+       "to": 9
+      }
+     ]
     },
     "thisWeek": [
      {
@@ -126,6 +202,21 @@
        "daechi"
       ],
       "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치동 국어학원 초등 겨울방학 2027 | 기파랑 입학테스트 예약 12/24·....",
+      "url": "https://blog.naver.com/studiousweet/224526827454",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
       "source": "blog",
       "dates": [
        "2026-12-24"
@@ -169,7 +260,51 @@
       ]
      }
     ],
-    "news": [],
+    "news": [
+     {
+      "title": "대치동 생크(생각이 크는 수학) 총정리｜누적테스트·입학시험·커....",
+      "url": "https://blog.naver.com/onesononedaughter/224527046669",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "대치동 중등 수학학원 겨울방학 개강｜1월 8일, 정규 선행·현행과 ....",
+      "url": "https://blog.naver.com/primarymath_academy/224527159923",
+      "postedAt": "2026-12-22",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-08"
+      ],
+      "bands": [
+       "middle"
+      ]
+     },
+     {
+      "title": "2027 PSA 개포 영어유치원 설명회 정리 — 외국인학교 건물과 운동장....",
+      "url": "https://blog.naver.com/soup_sos/224526128427",
+      "postedAt": "2026-12-22",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     }
+    ],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -206,6 +341,21 @@
        "daechi"
       ],
       "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-24"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치동 국어학원 초등 겨울방학 2027 | 기파랑 입학테스트 예약 12/24·....",
+      "url": "https://blog.naver.com/studiousweet/224526827454",
+      "postedAt": "2026-12-22",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
       "source": "blog",
       "dates": [
        "2026-12-24"
@@ -264,27 +414,36 @@
        "middle",
        "high"
       ]
-     },
+     }
+    ],
+    "news": [
      {
-      "title": "대치여학생독학재수스마트정일학원 · 1차 개강 2026.12.28",
-      "url": "http://www.smartjungil.co.kr",
-      "key": "http://www.smartjungil.co.kr#1차 개강 2026.12.28",
-      "postedAt": "2026-12-11",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-12-28"
-      ],
+      "title": "대치동 생크(생각이 크는 수학) 총정리｜누적테스트·입학시험·커....",
+      "url": "https://blog.naver.com/onesononedaughter/224527046669",
+      "postedAt": "2026-12-22",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "대치여학생독학재수스마트정일학원 개강",
-      "bands": [
-       "high"
-      ]
+      "label": "테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 PSA 개포 영어유치원 설명회 정리 — 외국인학교 건물과 운동장....",
+      "url": "https://blog.naver.com/soup_sos/224526128427",
+      "postedAt": "2026-12-22",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
+      "source": "blog",
+      "dates": [],
+      "bands": []
      }
     ],
-    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    }
