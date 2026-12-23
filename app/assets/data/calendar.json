@@ -5,60 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-22T21:11:42.591911+00:00",
+ "generatedAt": "2026-12-23T21:06:55.350552+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "공통수학2 개강 #목동수학학원",
-   "url": "https://blog.naver.com/highmath_viewscience/224519245606",
-   "postedAt": "2026-12-16",
-   "kind": "open",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "공통 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-22"
-   ],
-   "bands": []
-  },
-  {
-   "title": "송파메가스터디학원 · 2027 정시 지원전략 설명회",
-   "url": "https://russelsp.megastudy.net/",
-   "key": "https://russelsp.megastudy.net/#2027 정시 지원전략 설명회",
-   "postedAt": "2026-12-14",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-22"
-   ],
-   "regions": [
-    "jamsil"
-   ],
-   "label": "메가 설명회",
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "해커스어학원 · 12/22★유학설명회",
-   "url": "http://www.hackers.ac/",
-   "key": "http://www.hackers.ac/#12/22★유학설명회",
-   "postedAt": "2026-12-20",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-22"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "해커스 설명회",
-   "bands": [
-    "high"
-   ]
-  },
   {
    "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
    "url": "https://blog.naver.com/duxenglishilsan/224503062928",
@@ -663,6 +612,21 @@
    ]
   },
   {
+   "title": "[2028학년도 편입] 김영편입 잠실캠퍼스 1·2월 정규과정 개강 안내｜....",
+   "url": "https://blog.naver.com/kimyoung_jamsil/224527854002",
+   "postedAt": "2026-12-23",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "김영편입 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
    "title": "[반포리브영어학원] 2027년 1월 신규반 개강 안내 | 월·금반 1/4, 화·....",
    "url": "https://blog.naver.com/banpo_riv_english/224523747647",
    "postedAt": "2026-12-20",
@@ -913,6 +877,24 @@
    "bands": []
   },
   {
+   "title": "대치동 과학학원 예비고2 화학 특강 1월 7일 개강",
+   "url": "https://blog.naver.com/iruriedu/224525934229",
+   "postedAt": "2026-12-23",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-07"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
    "title": "[커리큘럼] 뉴파인 반포본원 초중등관 \"12월\" 대개강 중3 수학 프로그....",
    "url": "https://blog.naver.com/newfine_elemid/224494895650",
    "postedAt": "2026-11-27",
@@ -1078,7 +1060,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-20",
+   "postedAt": "2026-12-23",
    "kind": "session",
    "source": "homepage",
    "dates": [
