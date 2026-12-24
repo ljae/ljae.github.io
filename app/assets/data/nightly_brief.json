@@ -1,36 +1,36 @@
 {
- "day": "2026-12-23",
- "previousDay": "2026-12-22",
- "generatedAt": "2026-12-23T21:06:55.350552+00:00",
- "ranked": 515,
- "rankedBefore": 512,
- "entered": 4,
- "left": 1,
- "moved": 133,
+ "day": "2026-12-24",
+ "previousDay": "2026-12-23",
+ "generatedAt": "2026-12-24T21:01:28.603472+00:00",
+ "ranked": 516,
+ "rankedBefore": 515,
+ "entered": 5,
+ "left": 3,
+ "moved": 181,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
   {
-   "name": "필립영어학원",
+   "name": "대치IDA학원",
    "region": "대치",
-   "subject": "영어",
-   "from": 40,
-   "to": 23
+   "subject": "수학",
+   "from": 71,
+   "to": 34
+  },
+  {
+   "name": "목동해법독서논술교습소",
+   "region": "목동",
+   "subject": "국어·논술",
+   "from": 14,
+   "to": 4
   },
   {
    "name": "빌리발레스튜디오학원",
    "region": "목동",
    "subject": "예체능",
-   "from": 16,
-   "to": 7
-  },
-  {
-   "name": "빌리발레스튜디오학원",
-   "region": "반포",
-   "subject": "예체능",
-   "from": 16,
-   "to": 8
+   "from": 7,
+   "to": 3
   }
  ],
  "daechi": {
@@ -38,7 +38,7 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 64,
+  "calendarCount": 63,
   "homepageEvents": 14,
   "rooms": {
    "elem_low": {
@@ -77,31 +77,61 @@
        "2026-12-24"
       ],
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "대치동 수학학원 입학테스트, 시간이 부족한 아이는 어떻게 준비해....",
-      "url": "https://blog.naver.com/hnc_jenny/224528135934",
-      "postedAt": "2026-12-23",
-      "kind": "test",
+      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
+      "url": "https://dhnews.co.kr/news/view/1065574613987068",
+      "postedAt": "2026-12-24",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
-      "source": "blog",
-      "dates": [],
+      "label": "명인 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-25"
+      ],
       "bands": []
      },
      {
-      "title": "대치 뉴디멘션 영어 2027 윈터 스쿨 개강 안내",
-      "url": "https://blog.naver.com/anewdimension/224528492170",
-      "postedAt": "2026-12-23",
+      "title": "[대치 초등관]1월 개강시간표 안내",
+      "url": "https://blog.naver.com/dpmath/224490361876",
+      "postedAt": "2026-12-05",
       "kind": "open",
       "regions": [
        "daechi"
       ],
       "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-31"
+      ],
+      "bands": []
+     }
+    ],
+    "news": [
+     {
+      "title": "[다산 대치학당] 초등 1~6학년 전 과목 개강, 공부의 기본부터 탄탄하....",
+      "url": "https://blog.naver.com/hakdang22/224529725302",
+      "postedAt": "2026-12-24",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "다산학당 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 폴리 대치 영어유치원 설명회 정리 — 리딩은 탄탄하게, 라이팅....",
+      "url": "https://blog.naver.com/soup_sos/224528899714",
+      "postedAt": "2026-12-24",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -146,31 +176,61 @@
        "2026-12-24"
       ],
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "대치동 수학학원 입학테스트, 시간이 부족한 아이는 어떻게 준비해....",
-      "url": "https://blog.naver.com/hnc_jenny/224528135934",
-      "postedAt": "2026-12-23",
-      "kind": "test",
+      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
+      "url": "https://dhnews.co.kr/news/view/1065574613987068",
+      "postedAt": "2026-12-24",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
-      "source": "blog",
-      "dates": [],
+      "label": "명인 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-25"
+      ],
       "bands": []
      },
      {
-      "title": "대치 뉴디멘션 영어 2027 윈터 스쿨 개강 안내",
-      "url": "https://blog.naver.com/anewdimension/224528492170",
-      "postedAt": "2026-12-23",
+      "title": "[대치 초등관]1월 개강시간표 안내",
+      "url": "https://blog.naver.com/dpmath/224490361876",
+      "postedAt": "2026-12-05",
       "kind": "open",
       "regions": [
        "daechi"
       ],
       "label": "개강",
+      "source": "blog",
+      "dates": [
+       "2026-12-31"
+      ],
+      "bands": []
+     }
+    ],
+    "news": [
+     {
+      "title": "[다산 대치학당] 초등 1~6학년 전 과목 개강, 공부의 기본부터 탄탄하....",
+      "url": "https://blog.naver.com/hakdang22/224529725302",
+      "postedAt": "2026-12-24",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "다산학당 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 폴리 대치 영어유치원 설명회 정리 — 리딩은 탄탄하게, 라이팅....",
+      "url": "https://blog.naver.com/soup_sos/224528899714",
+      "postedAt": "2026-12-24",
+      "kind": "session",
+      "regions": [
+       "daechi"
+      ],
+      "label": "설명회",
       "source": "blog",
       "dates": [],
       "bands": []
@@ -182,22 +242,8 @@
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "미래탐구학원",
-       "subject": "과학",
-       "from": 2,
-       "to": 1
-      }
-     ],
-     "rises": [
-      {
-       "name": "필립영어학원",
-       "subject": "영어",
-       "from": 16,
-       "to": 8
-      }
-     ]
+     "newFirsts": [],
+     "rises": []
     },
     "thisWeek": [
      {
@@ -227,6 +273,21 @@
       "source": "blog",
       "dates": [
        "2026-12-24"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
+      "url": "https://dhnews.co.kr/news/view/1065574613987068",
+      "postedAt": "2026-12-24",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "명인 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-25"
       ],
       "bands": []
      },
@@ -288,53 +349,22 @@
     ],
     "news": [
      {
-      "title": "대치동 수학학원 입학테스트, 시간이 부족한 아이는 어떻게 준비해....",
-      "url": "https://blog.naver.com/hnc_jenny/224528135934",
-      "postedAt": "2026-12-23",
-      "kind": "test",
+      "title": "[다산 대치학당] 초등 1~6학년 전 과목 개강, 공부의 기본부터 탄탄하....",
+      "url": "https://blog.naver.com/hakdang22/224529725302",
+      "postedAt": "2026-12-24",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
+      "label": "다산학당 개강",
       "source": "blog",
       "dates": [],
       "bands": []
      },
      {
-      "title": "대치 뉴디멘션 영어 2027 윈터 스쿨 개강 안내",
-      "url": "https://blog.naver.com/anewdimension/224528492170",
-      "postedAt": "2026-12-23",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치동 과학학원 예비고2 화학 특강 1월 7일 개강",
-      "url": "https://blog.naver.com/iruriedu/224525934229",
-      "postedAt": "2026-12-23",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [
-       "2027-01-07"
-      ],
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
-     {
-      "title": "2027 수능 만점자 최민서가 대치동 설명회에서 밝힌 중3부터 삼수까....",
-      "url": "https://blog.naver.com/leejin_edu/224527567346",
-      "postedAt": "2026-12-23",
+      "title": "2027 폴리 대치 영어유치원 설명회 정리 — 리딩은 탄탄하게, 라이팅....",
+      "url": "https://blog.naver.com/soup_sos/224528899714",
+      "postedAt": "2026-12-24",
       "kind": "session",
       "regions": [
        "daechi"
@@ -342,10 +372,7 @@
       "label": "설명회",
       "source": "blog",
       "dates": [],
-      "bands": [
-       "middle",
-       "high"
-      ]
+      "bands": []
      }
     ],
     "newAcademies": [],
@@ -354,34 +381,17 @@
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [],
-     "rises": [
+     "newFirsts": [
       {
-       "name": "메이드학원",
-       "subject": "수학",
-       "from": 12,
-       "to": 9
+       "name": "대치청담어학학원",
+       "subject": "영어",
+       "from": null,
+       "to": 1
       }
-     ]
+     ],
+     "rises": []
     },
     "thisWeek": [
-     {
-      "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
-      "url": "https://blog.naver.com/duxenglishilsan/224503062928",
-      "postedAt": "2026-12-03",
-      "kind": "session",
-      "regions": [
-       "daechi"
-      ],
-      "label": "설명회",
-      "source": "blog",
-      "dates": [
-       "2026-12-23"
-      ],
-      "bands": [
-       "high"
-      ]
-     },
      {
       "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
       "url": "https://blog.naver.com/tm_math/224496756617",
@@ -409,6 +419,21 @@
       "source": "blog",
       "dates": [
        "2026-12-24"
+      ],
+      "bands": []
+     },
+     {
+      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
+      "url": "https://dhnews.co.kr/news/view/1065574613987068",
+      "postedAt": "2026-12-24",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "명인 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-25"
       ],
       "bands": []
      },
@@ -468,9 +493,22 @@
     ],
     "news": [
      {
-      "title": "대치동 고1 입시설명회 일정, 12월 학생부 세특·과목 선택과 참석 조....",
-      "url": "https://blog.naver.com/foldinnara/224528530677",
-      "postedAt": "2026-12-23",
+      "title": "[다산 대치학당] 초등 1~6학년 전 과목 개강, 공부의 기본부터 탄탄하....",
+      "url": "https://blog.naver.com/hakdang22/224529725302",
+      "postedAt": "2026-12-24",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "다산학당 개강",
+      "source": "blog",
+      "dates": [],
+      "bands": []
+     },
+     {
+      "title": "2027 폴리 대치 영어유치원 설명회 정리 — 리딩은 탄탄하게, 라이팅....",
+      "url": "https://blog.naver.com/soup_sos/224528899714",
+      "postedAt": "2026-12-24",
       "kind": "session",
       "regions": [
        "daechi"
@@ -478,50 +516,7 @@
       "label": "설명회",
       "source": "blog",
       "dates": [],
-      "bands": [
-       "high"
-      ]
-     },
-     {
-      "title": "대치동 수학학원 입학테스트, 시간이 부족한 아이는 어떻게 준비해....",
-      "url": "https://blog.naver.com/hnc_jenny/224528135934",
-      "postedAt": "2026-12-23",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "테스트",
-      "source": "blog",
-      "dates": [],
       "bands": []
-     },
-     {
-      "title": "대치 뉴디멘션 영어 2027 윈터 스쿨 개강 안내",
-      "url": "https://blog.naver.com/anewdimension/224528492170",
-      "postedAt": "2026-12-23",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "개강",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "[대치동 실기학원] 2028학년도 중앙대학교 문예창작과 수시반 개강 ....",
-      "url": "https://blog.naver.com/mnjj1004/224528375120",
-      "postedAt": "2026-12-23",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "실기 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "high"
-      ]
      }
     ],
     "newAcademies": [],

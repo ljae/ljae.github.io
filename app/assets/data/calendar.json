@@ -5,59 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-23T21:06:55.350552+00:00",
+ "generatedAt": "2026-12-24T21:01:28.603472+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "2027 수능 영어 분석 & 대치동 입시 전략! 12월 23일 신입생 설명회",
-   "url": "https://blog.naver.com/duxenglishilsan/224503062928",
-   "postedAt": "2026-12-03",
-   "kind": "session",
-   "regions": [
-    "daechi"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-23"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "목동 국어하기좋은날 양천관 12/23 고3 · N수 설명회 | 2028 수능 국어 ....",
-   "url": "https://blog.naver.com/rainbowmilkcow/224513626592",
-   "postedAt": "2026-12-12",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-23"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
-   "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
-   "postedAt": "2026-12-02",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "씨사이트 설명회",
-   "source": "news",
-   "dates": [
-    "2026-12-23",
-    "2027-01-09"
-   ],
-   "bands": []
-  },
   {
    "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
    "url": "https://blog.naver.com/tm_math/224496756617",
@@ -89,6 +39,21 @@
    "bands": []
   },
   {
+   "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
+   "url": "https://dhnews.co.kr/news/view/1065574613987068",
+   "postedAt": "2026-12-24",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "명인 개강",
+   "source": "news",
+   "dates": [
+    "2026-12-25"
+   ],
+   "bands": []
+  },
+  {
    "title": "산김영준국어논술전문학원 · 12/25(개강)~2/21",
    "url": "http://sanedu.com",
    "key": "http://sanedu.com#12/25(개강)~2/21",
@@ -101,7 +66,7 @@
    "regions": [
     "banpo"
    ],
-   "label": "산김영준 개강",
+   "label": "산김영준국원 개강",
    "bands": []
   },
   {
@@ -249,7 +214,7 @@
    "title": "반포세정 · 다가오는 설명회",
    "url": "https://banpo.sejungedu.com/",
    "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-21",
+   "postedAt": "2026-12-24",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -429,7 +394,7 @@
    "regions": [
     "daechi"
    ],
-   "label": "재원 개강",
+   "label": "재수 개강",
    "source": "news",
    "dates": [
     "2026-12-31"
@@ -960,6 +925,21 @@
     "middle",
     "high"
    ]
+  },
+  {
+   "title": "목동씨사이트학원, 2028 약술형 논술 설명회 12월 개최",
+   "url": "https://www.lecturernews.com/news/articleView.html?idxno=214832",
+   "postedAt": "2026-12-02",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "씨사이트 설명회",
+   "source": "news",
+   "dates": [
+    "2027-01-09"
+   ],
+   "bands": []
   },
   {
    "title": "목동씨사이트학원, 2028학년도 약술형 논술 개념반 1월 개강",
