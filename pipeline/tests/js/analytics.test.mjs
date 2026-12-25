@@ -85,3 +85,24 @@ test('the Google command queue uses the documented arguments-object contract',()
  assert.ok(b.window.dataLayer.some(r=>r[0]==='config'));
  assert.ok(b.window.dataLayer.some(r=>r[0]==='event' && r[1]==='page_view'));
 });
+
+test('AI referrers attach origin-only ai_source without leaking paths',()=>{
+ const cases=[
+  ['https://chatgpt.com/c/private-thread','chatgpt'],
+  ['https://www.perplexity.ai/search?q=secret','perplexity'],
+  ['https://claude.ai/chat/abc','claude'],
+  ['https://gemini.google.com/app','gemini'],
+  ['https://copilot.microsoft.com/chats/1','copilot'],
+  ['https://www.google.com/search?q=private',undefined],
+ ];
+ for(const [referrer,expected] of cases){
+  const b=browser('https://openedu4u.com/','granted');
+  b.document.referrer=referrer;
+  b.route('https://openedu4u.com/#/academy/456');
+  const events=b.window.dataLayer.filter(r=>r[0]==='event' && r[1]==='page_view');
+  const last=events.at(-1)[2];
+  assert.equal(last.ai_source,expected);
+  assert.equal(JSON.stringify(last).includes('private-thread'),false);
+  assert.equal(JSON.stringify(last).includes('secret'),false);
+ }
+});

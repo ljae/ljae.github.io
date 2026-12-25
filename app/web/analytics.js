@@ -32,6 +32,21 @@
   // Google processes arguments objects; arrays silently bypass the tag command queue.
   function gtag() { (window.dataLayer = window.dataLayer || []).push(arguments); }
   const safeReferrer = () => { try { return new URL(document.referrer).origin; } catch (_) { return ''; } };
+  const AI_REFERRERS = [
+    ['chatgpt.com', 'chatgpt'],
+    ['chat.openai.com', 'chatgpt'],
+    ['perplexity.ai', 'perplexity'],
+    ['claude.ai', 'claude'],
+    ['gemini.google.com', 'gemini'],
+    ['copilot.microsoft.com', 'copilot'],
+  ];
+  const aiSource = () => {
+    try {
+      const host = new URL(document.referrer).hostname.toLowerCase();
+      const hit = AI_REFERRERS.find(([domain]) => host === domain || host.endsWith('.' + domain));
+      return hit ? hit[1] : null;
+    } catch (_) { return null; }
+  };
   function track() {
     const page = publicPage(location.href);
     window['ga-disable-' + ID] = choice !== 'granted' || !page;
@@ -53,8 +68,9 @@
       document.head.appendChild(script);
     }
     if (page !== lastPage) {
+      const ai = aiSource();
       gtag('set', 'page_location', page);
-      gtag('event', 'page_view', {...(DEBUG ? {debug_mode: true} : {}), page_location: page, page_referrer: safeReferrer(), page_title: page.includes('/a/') ? '학원 상세 · 학원실록' : page.includes('/s/') ? '학교 정보 · 학원실록' : '학원 탐색 · 학원실록'});
+      gtag('event', 'page_view', {...(DEBUG ? {debug_mode: true} : {}), ...(ai ? {ai_source: ai} : {}), page_location: page, page_referrer: safeReferrer(), page_title: page.includes('/a/') ? '학원 상세 · 학원실록' : page.includes('/s/') ? '학교 정보 · 학원실록' : '학원 탐색 · 학원실록'});
       lastPage = page;
     }
   }

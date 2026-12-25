@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26",
+  "description": "RSI experiment ledger tracking AI-agent traffic hypotheses, baselines, 14-day outcomes, and keep/revert verdicts.",
+  "experiments": [
+    {
+      "id": "rsi-2026-12-w4-h1",
+      "hypothesisId": "H1",
+      "title": "Shard /search-index.json into compact /g/<region>/<subject>.json endpoints",
+      "tier": 1,
+      "surfaces": ["/g/daechi/math.json", "/llms.txt", "/openapi.json"],
+      "expectedEffect": "Reduce per-query agent token load below 50 KB so retrieval bots stop truncating the 1.35 MB search-index.json monolith.",
+      "changeRef": null,
+      "baselineWindow": ["2026-12-12", "2026-12-25"],
+      "baseline": null,
+      "evalWindow": null,
+      "result": null,
+      "verdict": "proposed",
+      "notes": "Seeded from docs/RSI_AI_TRAFFIC_DESIGN.md."
+    },
+    {
+      "id": "rsi-2026-12-w4-h2",
+      "hypothesisId": "H2",
+      "title": "Add query-aligned task routing table to /llms.txt",
+      "tier": 1,
+      "surfaces": ["/llms.txt"],
+      "expectedEffect": "Enable 1-hop URL selection for top GSC and benchmark Korean parent queries.",
+      "changeRef": null,
+      "baselineWindow": ["2026-12-12", "2026-12-25"],
+      "baseline": null,
+      "evalWindow": null,
+      "result": null,
+      "verdict": "proposed",
+      "notes": "Seeded from docs/RSI_AI_TRAFFIC_DESIGN.md."
+    },
+    {
+      "id": "rsi-2026-12-w4-h3",
+      "hypothesisId": "H3",
+      "title": "Add hub-to-unindexed internal links from /g/<region>/<subject>.html",
+      "tier": 2,
+      "surfaces": ["/g/daechi/math.html", "/g/mokdong/english.html", "/g/banpo/math.html", "/g/jamsil/math.html"],
+      "expectedEffect": "Reduce the 73 GSC 'Discovered - currently not indexed' pages and improve crawler discovery.",
+      "changeRef": null,
+      "baselineWindow": ["2026-12-12", "2026-12-25"],
+      "baseline": null,
+      "evalWindow": null,
+      "result": null,
+      "verdict": "proposed",
+      "notes": "Seeded from docs/RSI_AI_TRAFFIC_DESIGN.md."
+    }
+  ]
+}
