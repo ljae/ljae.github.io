@@ -23,6 +23,13 @@ def _sample_site():
         "/llms-full.txt": "피아이어학원 대치 영어\n",
         "/openapi.json": json.dumps({"openapi": "3.1.0", "paths": {"/search-index.json": {}}}),
         "/.well-known/agent-card.json": json.dumps({"name": "Hakwon Silok"}),
+        "/ranking/index.json": json.dumps({"regions": ["daechi"]}),
+        "/g/daechi.json": json.dumps({"region": "daechi"}),
+        "/g/daechi/math.json": json.dumps({"region": "daechi", "subject": "math"}),
+        "/g/daechi/math.md": "# 대치 수학\n",
+        "/g/mokdong/english.json": json.dumps({"region": "mokdong", "subject": "english"}),
+        "/g/daechi/schools.json": json.dumps({"region": "daechi", "schools": []}),
+        "/s/index.json": json.dumps({"schools": []}),
         "/search-index.json": json.dumps({"academies": academies}, ensure_ascii=False),
         "/sitemap.xml": "<urlset></urlset>",
     }

@@ -25,6 +25,13 @@ ENDPOINTS: tuple[tuple[str, str, int, bool], ...] = (
     ("/llms-full.txt", "text", 64 * 1024, True),
     ("/openapi.json", "json", 24 * 1024, True),
     ("/.well-known/agent-card.json", "json", 16 * 1024, True),
+    ("/ranking/index.json", "json", 96 * 1024, True),
+    ("/g/daechi.json", "json", 32 * 1024, True),
+    ("/g/daechi/math.json", "json", 64 * 1024, True),
+    ("/g/daechi/math.md", "text", 24 * 1024, True),
+    ("/g/mokdong/english.json", "json", 64 * 1024, True),
+    ("/g/daechi/schools.json", "json", 128 * 1024, True),
+    ("/s/index.json", "json", 64 * 1024, True),
     ("/search-index.json", "json", 256 * 1024, True),
     ("/sitemap.xml", "text", 1024 * 1024, True),
 )

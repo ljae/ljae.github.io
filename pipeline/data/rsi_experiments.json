@@ -6,17 +6,22 @@
     {
       "id": "rsi-2026-12-w4-h1",
       "hypothesisId": "H1",
-      "title": "Shard /search-index.json into compact /g/<region>/<subject>.json endpoints",
+      "title": "Add per-region compact search index shards alongside /search-index.json (1.35 MB)",
       "tier": 1,
-      "surfaces": ["/g/daechi/math.json", "/llms.txt", "/openapi.json"],
-      "expectedEffect": "Reduce per-query agent token load below 50 KB so retrieval bots stop truncating the 1.35 MB search-index.json monolith.",
+      "surfaces": ["/g/daechi/search-index.json", "/search-index.json", "/llms.txt", "/openapi.json"],
+      "expectedEffect": "District/subject feeds (/g/{region}/{subject}.json) are already 13-52 KB; sharding the remaining 1.35 MB full academy search index reduces name-lookup token cost for agents.",
       "changeRef": null,
       "baselineWindow": ["2026-12-12", "2026-12-25"],
-      "baseline": null,
+      "baseline": {
+        "searchIndexBytes": 1356991,
+        "compactShardHealth": "7/7 HTTP 200 (7.7-75 KB)",
+        "benchmarkMatched": "40/40",
+        "usabilityScore": 94.04
+      },
       "evalWindow": null,
       "result": null,
       "verdict": "proposed",
-      "notes": "Seeded from docs/RSI_AI_TRAFFIC_DESIGN.md."
+      "notes": "Updated 2026-12-26 after confirming /g/{region}/{subject}.json and .md shards are already live on origin/main."
     },
     {
       "id": "rsi-2026-12-w4-h2",

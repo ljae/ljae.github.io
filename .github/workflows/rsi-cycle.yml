@@ -1,0 +1,109 @@
+name: RSI AI-traffic evaluation cycle
+
+# Weekly deterministic check of AI-agent readiness, compact shard budgets,
+# fact parity, and benchmark query usability. Writes a summary and retains
+# the full JSON report as an artifact for 14-day keep/revert tracking.
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Mondays 11:00 KST (after search-growth.yml)
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Base URL to evaluate'
+        type: string
+        default: 'https://openedu4u.com'
+      fail_unhealthy:
+        description: 'Fail the workflow if parity/endpoint/robots checks fail'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rsi-ai-traffic-cycle
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /pipeline/growth/
+            /pipeline/data/rsi_benchmark_queries.json
+            /pipeline/data/rsi_experiments.json
+            /pipeline/tests/test_rsi_eval.py
+            /app/assets/data/academies.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: python -m pip install pytest
+
+      - name: Verify RSI evaluator unit tests
+        run: PYTHONPATH=. python -m pytest pipeline/tests/test_rsi_eval.py -q
+
+      - name: Run live AI-agent readiness & benchmark eval
+        id: rsi_eval
+        run: |
+          ARGS="--base-url ${{ inputs.target_url || 'https://openedu4u.com' }} --output rsi-eval-report.json"
+          if [ "${{ inputs.fail_unhealthy }}" != "false" ]; then
+            ARGS="$ARGS --fail-unhealthy"
+          fi
+          PYTHONPATH=. python -m pipeline.growth.rsi_eval $ARGS
+
+      - name: Retain RSI eval report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rsi-eval-report
+          path: rsi-eval-report.json
+          if-no-files-found: warn
+          retention-days: 90
+
+      - name: Write cycle summary and hypothesis status
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          report_path = Path('rsi-eval-report.json')
+          ledger_path = Path('pipeline/data/rsi_experiments.json')
+          lines = ['## RSI AI-Agent Traffic Cycle']
+          if report_path.exists():
+              r = json.loads(report_path.read_text(encoding='utf-8'))
+              b = r['benchmark']
+              f = r['fitness']
+              lines += [
+                  f"- Healthy: `{r['healthy']}`",
+                  f"- Fact parity: `{r['factParity']['ok']}` ({r['factParity']['checked']} checked)",
+                  f"- Benchmark: **{b['matched']}/{b['total']}** ({b['accuracy']*100:.1f}%) · avg hops `{b['avgHops']}` · avg est tokens `{b['avgEstimatedTokens']:,}` · usability **`{b['usabilityScore']}`**",
+                  f"- Fitness: retrieval=`{f['agentRetrieval']}` · citations/refs=`{f['citationsAndReferrals']}` · usability=`{f['agentUsability']}` · search=`{f['humanSearchGrowth']}`",
+              ]
+              if r['budgetWarnings']:
+                  lines.append('- Budget warnings:')
+                  for w in r['budgetWarnings']:
+                      lines.append(f"  - `{w['path']}`: {w['bytes']:,} B (soft budget {w['budget']:,} B)")
+              if b['unresolved']:
+                  lines.append(f"- Unresolved benchmark queries: {len(b['unresolved'])}")
+              if r['failures']:
+                  lines.append('- Failures:')
+                  for err in r['failures']:
+                      lines.append(f"  - `{err['path']}` (status {err['status']}): {err.get('error')}")
+          else:
+              lines.append('- Evaluation report was not generated.')
+          if ledger_path.exists():
+              exps = json.loads(ledger_path.read_text(encoding='utf-8')).get('experiments', [])
+              pending = [e for e in exps if e.get('verdict') in ('proposed', 'pending', 'observing')]
+              lines.append(f"- Experiment ledger: {len(pending)} active/proposed of {len(exps)} total")
+              for e in pending[:5]:
+                  lines.append(f"  - `{e['hypothesisId']}` [{e['verdict']}]: {e['title']}")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+              out.write('\n'.join(lines) + '\n')
+          PY
