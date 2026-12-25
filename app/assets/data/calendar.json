@@ -5,39 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-24T21:01:28.603472+00:00",
+ "generatedAt": "2026-12-25T20:34:44.536339+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "[2027 깊은생각 대치 개강일 총정리] 11월 30일부터 12월 24일까지! 학년....",
-   "url": "https://blog.naver.com/tm_math/224496756617",
-   "postedAt": "2026-11-29",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-24"
-   ],
-   "bands": []
-  },
-  {
-   "title": "대치동 국어학원 초등 겨울방학 2027 | 기파랑 입학테스트 예약 12/24·....",
-   "url": "https://blog.naver.com/studiousweet/224526827454",
-   "postedAt": "2026-12-22",
-   "kind": "test",
-   "regions": [
-    "daechi"
-   ],
-   "label": "테스트",
-   "source": "blog",
-   "dates": [
-    "2026-12-24"
-   ],
-   "bands": []
-  },
   {
    "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
    "url": "https://dhnews.co.kr/news/view/1065574613987068",
@@ -66,7 +36,7 @@
    "regions": [
     "banpo"
    ],
-   "label": "산김영준국원 개강",
+   "label": "산김영준 개강",
    "bands": []
   },
   {
@@ -154,6 +124,22 @@
     "elem_high",
     "middle"
    ]
+  },
+  {
+   "title": "목동임페리얼학원 · 2027 윈터시즌 · 12월 26일 개강",
+   "url": "https://imperialwith.com",
+   "key": "https://imperialwith.com#2027 윈터시즌 · 12월 26일 개강",
+   "postedAt": "2026-12-25",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-26"
+   ],
+   "regions": [
+    "mokdong"
+   ],
+   "label": "임페리얼 개강",
+   "bands": []
   },
   {
    "title": "반포 예비고1 겨울특강 12월26일~순차 개강 통합과학,화학,생명과학",
@@ -319,6 +305,21 @@
    ]
   },
   {
+   "title": "책나무 목동금강4차 독서논술 교습소 개원 학부모 설명회(1차 마감! ....",
+   "url": "https://blog.naver.com/booktree1560/224530380713",
+   "postedAt": "2026-12-25",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "설명회",
+   "source": "blog",
+   "dates": [
+    "2026-12-28"
+   ],
+   "bands": []
+  },
+  {
    "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
    "url": "https://www.gosiweek.com/article/1065600078444365",
    "postedAt": "2026-11-23",
@@ -434,6 +435,22 @@
    "bands": [
     "high"
    ]
+  },
+  {
+   "title": "목동임페리얼학원 · * 누적 수강생은 개원 이래 목동임페리얼학원에서 개강한 강의를 수강한 총 학생 수입니다. (자체 집계)",
+   "url": "https://imperialwith.com",
+   "key": "https://imperialwith.com#* 누적 수강생은 개원 이래 목동임페리얼학원에서 개강한 강의를 수강한 총 학생 수입니다. (자체 집계)",
+   "postedAt": "2026-12-25",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-01"
+   ],
+   "regions": [
+    "mokdong"
+   ],
+   "label": "임페리얼 개강",
+   "bands": []
   },
   {
    "title": "[잠실 하이니티 영어학원] 2027년 1-2월 예비고1(현 중3) 정규반 개강 ....",

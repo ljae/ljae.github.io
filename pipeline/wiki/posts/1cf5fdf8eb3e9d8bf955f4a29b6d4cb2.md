@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 -0.38 (부정) · 신뢰도 0.39
-- 붙은 학원 1곳 · 과목 korean
+- 붙은 학원 2곳 · 과목 korean
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -29,6 +29,7 @@ stale_after:
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
 - [[../academies/3000033425|카이로스논술학원]] — 글이 이 권역을 밝힘 · 감성 -0.38
+- [[../academies/3000042916|태산학원]] — 글이 이 권역을 밝힘 · 감성 -0.38
 <!-- /auto:edges -->
 
 ## 검수

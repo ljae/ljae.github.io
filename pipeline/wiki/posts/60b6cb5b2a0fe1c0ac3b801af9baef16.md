@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+프린서플 어학원 6개월 차에 알파투비 시험에 합격했다. 글투로 보아 광고·홍보로 보인다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원
