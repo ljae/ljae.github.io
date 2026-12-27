@@ -20,7 +20,7 @@ stale_after:
 ## 요약
 <!-- auto:digest -->
 - 감성 +0.00 (중립) · 신뢰도 0.43 · **스팸 배제**
-- 붙은 학원 2곳 · 과목 english·math
+- 붙은 학원 3곳 · 과목 english·math
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -30,6 +30,7 @@ stale_after:
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
 - [[../academies/3000027160|신정송현학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/3000025406|미래지향해법영어학원]] — 글이 이 권역을 밝힘 · 감성 +0.00
 - [[../academies/18719|목동깡수학과학]] — 글이 이 권역을 밝힘 · 감성 +0.00
 <!-- /auto:edges -->
 

@@ -25,6 +25,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+학원 학생들이 '제8회 전국 학생 AI 경진대회'의 AI 코딩 부문, Pre AI 부문, 교과연계 AI 탐구 부문에 참가하여 은상과 다수의 장려상을 수상했다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

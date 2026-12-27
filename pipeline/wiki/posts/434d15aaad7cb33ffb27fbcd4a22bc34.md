@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+가천대학교 2025학년도 수시전형 일정을 안내하는 글이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

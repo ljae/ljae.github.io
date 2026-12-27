@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+대치동에서 듀오링고 단기집중 과정을 모집하는 광고·홍보 글이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+서울특별시교육청에 등록된 수학교습소이다. 목동서로 일대에 위치한다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원
