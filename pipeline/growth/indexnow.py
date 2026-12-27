@@ -42,7 +42,8 @@ def main(argv=None) -> int:
     p.add_argument("--days", type=int, default=2, help="lastmod window when not --all")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args(argv)
-    with urllib.request.urlopen(f"https://{HOST}/sitemap.xml", timeout=60) as r:
+    sreq = urllib.request.Request(f"https://{HOST}/sitemap.xml", headers={"User-Agent": "OpenEdu-IndexNow/1.0 (+https://openedu4u.com/llms.txt)"})
+    with urllib.request.urlopen(sreq, timeout=60) as r:
         xml = r.read().decode("utf-8")
     since = None if args.all else date.today() - timedelta(days=args.days)
     urls = changed_urls(xml, since)

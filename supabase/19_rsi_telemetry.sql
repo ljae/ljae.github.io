@@ -12,8 +12,9 @@ create table if not exists public.rsi_agent_traffic_daily (
     'google_ext','applebot_ext','meta_agent','other_agent'
   )),
   path_group text not null check (path_group in (
-    'robots_txt','llms_txt','llms_full','openapi','agent_card',
-    'ranking_hub','region_json','region_md','school_json',
+    'home','robots_txt','llms_txt','llms_full','openapi','agent_card',
+    'ranking_hub','region_json','region_md','school_json','school_html',
+    'track_html','explore','method','openedu_site','static_asset',
     'search_index','academy_json','academy_html','ranking_html',
     'sitemap','other'
   )),

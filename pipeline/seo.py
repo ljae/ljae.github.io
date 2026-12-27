@@ -569,13 +569,23 @@ def academy_pages(out: Path, academies, registry, regions, meta=None,
         candidates = []
         for subject in a.get("subjects") or []:
             candidates.extend(groups.get((rid, subject), []))
-        related = list({str(c["id"]): c for c in candidates if str(c["id"]) != aid}.values())[:6]
+        def _peer_key(c):
+            cs = c.get("score") or {}
+            sample = cs.get("sampleSize") or 0
+            ranked = 0 if cs.get("isRanked") and sample else 1
+            return (ranked, -(sample), -(cs.get("total") or 0), str(c.get("displayName") or c.get("name") or ""))
+        deduped = list({str(c["id"]): c for c in candidates if str(c["id"]) != aid}.values())
+        deduped.sort(key=_peer_key)
+        related = deduped[:6]
         if related:
             body.append(f'<section class="panel"><h2>{esc(reg)} 같은 과목의 다른 학원</h2>'
-                        '<p class="note">추천 순위가 아닙니다. 대상 학년은 각 상세에서 확인하세요.</p><ul class="related">')
+                        '<p class="note">추천 순위가 아니며 후기 표본이 있는 학원을 먼저 보여줍니다. 대상 학년은 각 상세에서 확인하세요.</p><ul class="related">')
             for c in related:
+                cs = c.get("score") or {}
+                sample = cs.get("sampleSize") or 0
+                sub = f'후기 근거 {sample}건 · {c.get("address") or ""}'.rstrip(' ·') if sample else (c.get("address") or '')
                 body.append(f'<li><a href="{SITE}/a/{esc(c["id"])}.html">{esc(c.get("displayName") or c["name"])}</a>'
-                            f'<small>{esc(c.get("address"))}</small></li>')
+                            f'<small>{esc(sub)}</small></li>')
             body.append('</ul></section>')
         body.append(f'<a class="cta secondary" href="{SITE}{esc(app_link("academy/" + aid, region=rid))}">'
                     '앱에서 정보·정정 안내 보기</a>')

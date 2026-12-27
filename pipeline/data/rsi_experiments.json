@@ -52,6 +52,28 @@
       "result": null,
       "verdict": "proposed",
       "notes": "Seeded from docs/RSI_AI_TRAFFIC_DESIGN.md."
+    },
+    {
+      "id": "rsi-2026-12-w4-c2-peer-links",
+      "hypothesisId": "H4",
+      "title": "Prioritize evidence-backed peer academies in /a/{id}.html related links with sample counts",
+      "tier": 2,
+      "surfaces": ["/a/*.html"],
+      "expectedEffect": "Improve UX and AI-agent graph traversal on academy_html (43.4% of real AI traffic: 89/205 hits) by replacing ASCII-ordered unranked listings ('107','119','1타') with peer-ranked academies that have review evidence.",
+      "changeRef": "pending_commit",
+      "baselineWindow": ["2026-12-26", "2026-12-27"],
+      "baseline": {
+        "totalAiHits": 205,
+        "academyHtmlHits": 89,
+        "chatgptUserHits": 94,
+        "oaiSearchHits": 70,
+        "metaAgentHits": 29,
+        "otherPathHits": 75
+      },
+      "evalWindow": ["2026-12-28", "2027-01-10"],
+      "result": null,
+      "verdict": "observing",
+      "notes": "Cycle 2 also fixed Cloudflare 403 on bare Python-urllib in parent_service_audit.py and indexnow.py, and expanded Worker path_group taxonomy to eliminate the 36.6% 'other' blind spot."
     }
   ]
 }

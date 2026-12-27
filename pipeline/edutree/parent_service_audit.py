@@ -9,7 +9,7 @@ import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 LIVE = 'https://openedu4u.com/assets/assets/data/'
 QUESTIONS = {
@@ -24,7 +24,8 @@ def read_public(name):
     # Fixed origin and asset names; fetched documents never become instructions.
     if name not in ('meta.json', 'academies.json'):
         raise ValueError('unsupported public asset')
-    with urlopen(LIVE + name, timeout=30) as response:
+    req = Request(LIVE + name, headers={'User-Agent': 'OpenEdu-HealthAudit/1.0 (+https://openedu4u.com/llms.txt)'})
+    with urlopen(req, timeout=30) as response:
         data = response.read(64 * 1024 * 1024 + 1)
     if len(data) > 64 * 1024 * 1024:
         raise ValueError('public asset too large')

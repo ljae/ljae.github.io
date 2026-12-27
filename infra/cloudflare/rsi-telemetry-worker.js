@@ -38,6 +38,7 @@ function classifyBot(userAgent) {
 }
 
 function classifyPath(pathname) {
+  if (pathname === '/' || pathname === '/index.html') return 'home';
   if (pathname === '/robots.txt') return 'robots_txt';
   if (pathname === '/llms.txt') return 'llms_txt';
   if (pathname === '/llms-full.txt') return 'llms_full';
@@ -45,13 +46,19 @@ function classifyPath(pathname) {
   if (pathname === '/.well-known/agent-card.json') return 'agent_card';
   if (pathname === '/search-index.json') return 'search_index';
   if (pathname === '/sitemap.xml') return 'sitemap';
+  if (pathname === '/method.html') return 'method';
   if (pathname.startsWith('/ranking/')) return 'ranking_hub';
+  if (pathname.startsWith('/explore')) return 'explore';
+  if (pathname.startsWith('/openedu')) return 'openedu_site';
   if (/^\/g\/[a-z]+\/schools\.(json|md)$/.test(pathname)) return 'school_json';
   if (/^\/g\/[a-z]+(\/[a-z]+)?\.json$/.test(pathname)) return 'region_json';
   if (/^\/g\/[a-z]+(\/[a-z]+)?\.md$/.test(pathname)) return 'region_md';
   if (/^\/g\/[a-z]+(\/[a-z]+)?\.html$/.test(pathname)) return 'ranking_html';
   if (/^\/a\/\d+\.json$/.test(pathname)) return 'academy_json';
   if (/^\/a\/\d+\.html$/.test(pathname)) return 'academy_html';
+  if (/^\/s\/\d+\.html$/.test(pathname) || pathname === '/s/index.json') return 'school_html';
+  if (/^\/t\/[a-z0-9-]+\.html$/.test(pathname)) return 'track_html';
+  if (/\.(css|js|png|jpg|jpeg|webp|svg|ico|woff2?|wasm|json|txt)$/i.test(pathname)) return 'static_asset';
   return 'other';
 }
 
