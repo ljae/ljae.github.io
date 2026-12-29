@@ -5,112 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-27T19:54:29.228716+00:00",
+ "generatedAt": "2026-12-29T00:48:51.944204+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "반포 예비고3 겨울특강 12월26일~ 순차 개강 2028 수능 통합과학,화학,....",
-   "url": "https://blog.naver.com/pharoseducation/224489678360",
-   "postedAt": "2026-11-24",
-   "kind": "open",
-   "regions": [
-    "banpo"
-   ],
-   "label": "개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-27"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "송파미술학원 넥스트 12월 27일 미대입시 겨울방학 설명회｜중학생·....",
-   "url": "https://blog.naver.com/myappkorea/224506156173",
-   "postedAt": "2026-12-06",
-   "kind": "session",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-27"
-   ],
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "송파미술학원 넥스트, 12월 27일 미대입시 겨울방학 설명회 안내",
-   "url": "https://blog.naver.com/designnext1/224504824780",
-   "postedAt": "2026-12-05",
-   "kind": "session",
-   "regions": [
-    "jamsil"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-27"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "[청담어학원 대치브랜치] 중등관 겨울학기 개강 안내ㅣTO- Prime 12월 2....",
-   "url": "https://blog.naver.com/cdi_daechi/224504446310",
-   "postedAt": "2026-12-04",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "청담브랜치 개강",
-   "source": "blog",
-   "dates": [
-    "2026-12-28"
-   ],
-   "bands": [
-    "middle"
-   ]
-  },
-  {
-   "title": "대치여학생독학재수스마트정일학원 · 1차 개강 2026.12.28",
-   "url": "http://www.smartjungil.co.kr",
-   "key": "http://www.smartjungil.co.kr#1차 개강 2026.12.28",
-   "postedAt": "2026-12-11",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-28"
-   ],
-   "regions": [
-    "daechi"
-   ],
-   "label": "대치여학생독학재수스마트정일학원 개강",
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "책나무 목동금강4차 독서논술 교습소 개원 학부모 설명회(1차 마감! ....",
-   "url": "https://blog.naver.com/booktree1560/224530380713",
-   "postedAt": "2026-12-25",
-   "kind": "session",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "설명회",
-   "source": "blog",
-   "dates": [
-    "2026-12-28"
-   ],
-   "bands": []
-  },
   {
    "title": "반포세정 · 다가오는 설명회",
    "url": "https://banpo.sejungedu.com/",
@@ -151,7 +48,7 @@
    "title": "세정학원 · 다가오는 설명회",
    "url": "https://sejungedu.com",
    "key": "https://sejungedu.com#다가오는 설명회",
-   "postedAt": "2026-12-22",
+   "postedAt": "2026-12-29",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -852,6 +749,21 @@
    "bands": []
   },
   {
+   "title": "약술형 논술학원 목동씨사이트, 2028학년도 개념반 1월 개강",
+   "url": "https://www.thepowernews.co.kr/view.php?ud=20261228154205920437600e7ec7_7",
+   "postedAt": "2026-12-29",
+   "kind": "open",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "개강",
+   "source": "news",
+   "dates": [
+    "2027-01-09"
+   ],
+   "bands": []
+  },
+  {
    "title": "[반포리브영어학원] 2027 겨울방학 문법특강 개강일 변경 안내 (1/11·1....",
    "url": "https://blog.naver.com/banpo_riv_english/224501793440",
    "postedAt": "2026-12-02",
@@ -914,6 +826,23 @@
    ]
   },
   {
+   "title": "[홍성범 영어학원/방이동] 27학년도 2월 1일개강 고등학교 배정후 pre-....",
+   "url": "https://blog.naver.com/hongacademy19/224534009395",
+   "postedAt": "2026-12-28",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "홍성범영 개강",
+   "source": "blog",
+   "dates": [
+    "2027-02-01"
+   ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
    "title": "목동 THE플랜 예비중2.3 과학학습 설명회)+ 12/17(목) 7pm",
    "url": "https://blog.naver.com/dalbong13/224503309934",
    "postedAt": "2026-12-03",
@@ -935,7 +864,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-26",
+   "postedAt": "2026-12-29",
    "kind": "session",
    "source": "homepage",
    "dates": [
@@ -963,6 +892,22 @@
     "jamsil"
    ],
    "label": "러셀송파종합관학원 개강",
+   "bands": []
+  },
+  {
+   "title": "대치720입시학원 · 3월 1일 정규반 개강",
+   "url": "https://daechi720.com/",
+   "key": "https://daechi720.com/#3월 1일 정규반 개강",
+   "postedAt": "2026-12-09",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-03-01"
+   ],
+   "regions": [
+    "daechi"
+   ],
+   "label": "720 개강",
    "bands": []
   }
  ]

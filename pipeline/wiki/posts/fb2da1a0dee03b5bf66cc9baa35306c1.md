@@ -25,6 +25,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+등록된 학생 후기가 0개이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

@@ -1,51 +1,36 @@
 {
- "day": "2026-12-27",
- "previousDay": "2026-12-25",
- "generatedAt": "2026-12-27T19:54:29.228716+00:00",
- "ranked": 530,
- "rankedBefore": 518,
- "entered": 14,
+ "day": "2026-12-29",
+ "previousDay": "2026-12-27",
+ "generatedAt": "2026-12-29T00:48:51.944204+00:00",
+ "ranked": 533,
+ "rankedBefore": 530,
+ "entered": 5,
  "left": 2,
- "moved": 240,
+ "moved": 152,
  "scoringChanged": false,
- "newFirsts": [
-  {
-   "name": "허니키즈스피치학원",
-   "region": "목동",
-   "subject": "기타",
-   "from": null,
-   "to": 1
-  },
-  {
-   "name": "해커스어학원",
-   "region": "반포",
-   "subject": "영어",
-   "from": 3,
-   "to": 1
-  }
- ],
- "newFirstCount": 2,
+ "newFirsts": [],
+ "newFirstCount": 0,
  "topRises": [
   {
-   "name": "서울엘리트학원",
+   "name": "오하운폴댄스학원",
    "region": "대치",
-   "subject": "수학",
-   "from": 45,
+   "subject": "예체능",
+   "from": 12,
+   "to": 5
+  },
+  {
+   "name": "선경어학원",
+   "region": "대치",
+   "subject": "영어",
+   "from": 21,
    "to": 16
   },
   {
-   "name": "위대한학원",
+   "name": "두각",
    "region": "대치",
    "subject": "수학",
-   "from": 67,
-   "to": 57
-  },
-  {
-   "name": "대치수학의바다학원",
-   "region": "대치",
-   "subject": "수학",
-   "from": 64,
-   "to": 55
+   "from": 29,
+   "to": 24
   }
  ],
  "daechi": {
@@ -53,7 +38,7 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 57,
+  "calendarCount": 54,
   "homepageEvents": 13,
   "rooms": {
    "elem_low": {
@@ -109,45 +94,34 @@
       ],
       "label": "720 개강",
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "[개강안내] 2027 배재고 145기 합격자반 채경T 국어 (대치 다원교육)-체....",
-      "url": "https://blog.naver.com/chaek23/224533007709",
-      "postedAt": "2026-12-27",
+      "title": "도개고 영어, 어휘가 44.8%｜대치영어 도개고 전담반 1월 4일 개강",
+      "url": "https://blog.naver.com/daechi_official/224515371101",
+      "postedAt": "2026-12-14",
       "kind": "open",
       "regions": [
        "daechi"
       ],
       "label": "개강",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2027-01-04"
+      ],
       "bands": []
-     },
+     }
+    ],
+    "news": [
      {
-      "title": "대치동 학원 겨울 방학 수학 특강 개강(수찬학원 대치) 안내드립니....",
-      "url": "https://blog.naver.com/sd9220/224532554766",
-      "postedAt": "2026-12-27",
-      "kind": "open",
+      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
+      "url": "https://blog.naver.com/hnc_jenny/224534364085",
+      "postedAt": "2026-12-28",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "수찬 개강",
+      "label": "테스트",
       "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
-      "url": "https://dhnews.co.kr/news/view/1065574613987068",
-      "postedAt": "2026-12-24",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "명인 개강",
-      "source": "news",
       "dates": [],
       "bands": []
      }
@@ -158,7 +132,14 @@
    "elem_high": {
     "label": "초4~초6",
     "ranking": {
-     "newFirsts": [],
+     "newFirsts": [
+      {
+       "name": "홍익아트미술교습소",
+       "subject": "예체능",
+       "from": null,
+       "to": 1
+      }
+     ],
      "rises": []
     },
     "thisWeek": [
@@ -208,45 +189,52 @@
       ],
       "label": "720 개강",
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "[개강안내] 2027 배재고 145기 합격자반 채경T 국어 (대치 다원교육)-체....",
-      "url": "https://blog.naver.com/chaek23/224533007709",
-      "postedAt": "2026-12-27",
+      "title": "대치동 예비중2 수학 | 함수학 MS반 공통수학2 1월 4일 개강 & 11/28 설....",
+      "url": "https://blog.naver.com/hahmmath/224481192001",
+      "postedAt": "2026-11-17",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-04"
+      ],
+      "bands": [
+       "elem_high",
+       "middle"
+      ]
+     },
+     {
+      "title": "도개고 영어, 어휘가 44.8%｜대치영어 도개고 전담반 1월 4일 개강",
+      "url": "https://blog.naver.com/daechi_official/224515371101",
+      "postedAt": "2026-12-14",
       "kind": "open",
       "regions": [
        "daechi"
       ],
       "label": "개강",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2027-01-04"
+      ],
       "bands": []
-     },
+     }
+    ],
+    "news": [
      {
-      "title": "대치동 학원 겨울 방학 수학 특강 개강(수찬학원 대치) 안내드립니....",
-      "url": "https://blog.naver.com/sd9220/224532554766",
-      "postedAt": "2026-12-27",
-      "kind": "open",
+      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
+      "url": "https://blog.naver.com/hnc_jenny/224534364085",
+      "postedAt": "2026-12-28",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "수찬 개강",
+      "label": "테스트",
       "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
-      "url": "https://dhnews.co.kr/news/view/1065574613987068",
-      "postedAt": "2026-12-24",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "명인 개강",
-      "source": "news",
       "dates": [],
       "bands": []
      }
@@ -259,44 +247,20 @@
     "ranking": {
      "newFirsts": [
       {
-       "name": "씨앤에이논술학원",
-       "subject": "국어·논술",
-       "from": 2,
+       "name": "두각",
+       "subject": "과학",
+       "from": null,
        "to": 1
       }
      ],
-     "rises": [
-      {
-       "name": "이든수학",
-       "subject": "수학",
-       "from": 6,
-       "to": 3
-      }
-     ]
+     "rises": []
     },
     "thisWeek": [
-     {
-      "title": "[청담어학원 대치브랜치] 중등관 겨울학기 개강 안내ㅣTO- Prime 12월 2....",
-      "url": "https://blog.naver.com/cdi_daechi/224504446310",
-      "postedAt": "2026-12-04",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "청담브랜치 개강",
-      "source": "blog",
-      "dates": [
-       "2026-12-28"
-      ],
-      "bands": [
-       "middle"
-      ]
-     },
      {
       "title": "세정학원 · 다가오는 설명회",
       "url": "https://sejungedu.com",
       "key": "https://sejungedu.com#다가오는 설명회",
-      "postedAt": "2026-12-22",
+      "postedAt": "2026-12-29",
       "kind": "session",
       "source": "homepage",
       "dates": [
@@ -376,45 +340,37 @@
       ],
       "label": "720 개강",
       "bands": []
+     },
+     {
+      "title": "대치동 예비중2 수학 | 함수학 MS반 공통수학2 1월 4일 개강 & 11/28 설....",
+      "url": "https://blog.naver.com/hahmmath/224481192001",
+      "postedAt": "2026-11-17",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "공통 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-04"
+      ],
+      "bands": [
+       "elem_high",
+       "middle"
+      ]
      }
     ],
     "news": [
      {
-      "title": "[개강안내] 2027 배재고 145기 합격자반 채경T 국어 (대치 다원교육)-체....",
-      "url": "https://blog.naver.com/chaek23/224533007709",
-      "postedAt": "2026-12-27",
-      "kind": "open",
+      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
+      "url": "https://blog.naver.com/hnc_jenny/224534364085",
+      "postedAt": "2026-12-28",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "테스트",
       "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치동 학원 겨울 방학 수학 특강 개강(수찬학원 대치) 안내드립니....",
-      "url": "https://blog.naver.com/sd9220/224532554766",
-      "postedAt": "2026-12-27",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수찬 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
-      "url": "https://dhnews.co.kr/news/view/1065574613987068",
-      "postedAt": "2026-12-24",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "명인 개강",
-      "source": "news",
       "dates": [],
       "bands": []
      }
@@ -425,42 +381,17 @@
    "high": {
     "label": "고등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "대치탑영어학원",
-       "subject": "영어",
-       "from": 2,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": [
       {
-       "name": "이든수학",
-       "subject": "수학",
-       "from": 11,
-       "to": 4
+       "name": "대치수능선배",
+       "subject": "국어·논술",
+       "from": 7,
+       "to": 3
       }
      ]
     },
     "thisWeek": [
-     {
-      "title": "대치여학생독학재수스마트정일학원 · 1차 개강 2026.12.28",
-      "url": "http://www.smartjungil.co.kr",
-      "key": "http://www.smartjungil.co.kr#1차 개강 2026.12.28",
-      "postedAt": "2026-12-11",
-      "kind": "open",
-      "source": "homepage",
-      "dates": [
-       "2026-12-28"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "대치여학생독학재수스마트정일학원 개강",
-      "bands": [
-       "high"
-      ]
-     },
      {
       "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
       "url": "https://www.gosiweek.com/article/1065600078444365",
@@ -482,7 +413,7 @@
       "title": "세정학원 · 다가오는 설명회",
       "url": "https://sejungedu.com",
       "key": "https://sejungedu.com#다가오는 설명회",
-      "postedAt": "2026-12-22",
+      "postedAt": "2026-12-29",
       "kind": "session",
       "source": "homepage",
       "dates": [
@@ -545,45 +476,36 @@
       "bands": [
        "high"
       ]
+     },
+     {
+      "title": "대치동 재수학원 멘토스, 31일 소수정예 선행반 개강…2028학년도 수능 ...",
+      "url": "https://www.gosiweek.com/article/1065587102366926",
+      "postedAt": "2026-12-16",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "재원 개강",
+      "source": "news",
+      "dates": [
+       "2026-12-31"
+      ],
+      "bands": [
+       "high"
+      ]
      }
     ],
     "news": [
      {
-      "title": "[개강안내] 2027 배재고 145기 합격자반 채경T 국어 (대치 다원교육)-체....",
-      "url": "https://blog.naver.com/chaek23/224533007709",
-      "postedAt": "2026-12-27",
-      "kind": "open",
+      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
+      "url": "https://blog.naver.com/hnc_jenny/224534364085",
+      "postedAt": "2026-12-28",
+      "kind": "test",
       "regions": [
        "daechi"
       ],
-      "label": "개강",
+      "label": "테스트",
       "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치동 학원 겨울 방학 수학 특강 개강(수찬학원 대치) 안내드립니....",
-      "url": "https://blog.naver.com/sd9220/224532554766",
-      "postedAt": "2026-12-27",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "수찬 개강",
-      "source": "blog",
-      "dates": [],
-      "bands": []
-     },
-     {
-      "title": "대치명인학원 온라인 플랫폼 Mi-ON, 이지영 통합사회 라이브 개강",
-      "url": "https://dhnews.co.kr/news/view/1065574613987068",
-      "postedAt": "2026-12-24",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "명인 개강",
-      "source": "news",
       "dates": [],
       "bands": []
      }

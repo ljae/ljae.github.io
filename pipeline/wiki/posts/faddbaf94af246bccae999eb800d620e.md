@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+초등학생부터 고등학생까지 바이엘 교습을 진행한다. 예능(중) 계열의 교습과정이 등록되어 있다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원
