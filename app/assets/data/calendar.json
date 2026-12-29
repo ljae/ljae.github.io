@@ -5,7 +5,7 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-29T00:48:51.944204+00:00",
+ "generatedAt": "2026-12-29T22:20:32.181735+00:00",
  "windowDays": 62,
  "events": [
   {
@@ -125,6 +125,24 @@
    "dates": [
     "2026-12-31"
    ],
+   "bands": [
+    "high"
+   ]
+  },
+  {
+   "title": "클래스원독학재수학원 · 2026년 12월 31일 개강 · 사전 등록 2개월 100만 원",
+   "url": "https://classone.me.kr/",
+   "key": "https://classone.me.kr/#2026년 12월 31일 개강 · 사전 등록 2개월 100만 원",
+   "postedAt": "2026-12-29",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2026-12-31"
+   ],
+   "regions": [
+    "mokdong"
+   ],
+   "label": "원독학재원 개강",
    "bands": [
     "high"
    ]
@@ -794,6 +812,21 @@
    "bands": []
   },
   {
+   "title": "[목동 정이조 본원]⭐2027학년도 3월 개강 설명회 안내⭐",
+   "url": "https://blog.naver.com/cyjenglish20/224535725066",
+   "postedAt": "2026-12-29",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "정이조본원 설명회",
+   "source": "blog",
+   "dates": [
+    "2027-01-16"
+   ],
+   "bands": []
+  },
+  {
    "title": "[정이조영어학원 목동본원]3월 개강 학부모 설명회",
    "url": "https://blog.naver.com/cyjenglish20/224503188835",
    "postedAt": "2026-12-03",
@@ -805,6 +838,21 @@
    "source": "blog",
    "dates": [
     "2027-01-16"
+   ],
+   "bands": []
+  },
+  {
+   "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
+   "url": "https://blog.naver.com/studiousweet/224534241651",
+   "postedAt": "2026-12-29",
+   "kind": "test",
+   "regions": [
+    "daechi"
+   ],
+   "label": "테스트",
+   "source": "blog",
+   "dates": [
+    "2027-01-23"
    ],
    "bands": []
   },

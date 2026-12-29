@@ -1,36 +1,36 @@
 {
  "day": "2026-12-29",
  "previousDay": "2026-12-27",
- "generatedAt": "2026-12-29T00:48:51.944204+00:00",
- "ranked": 533,
+ "generatedAt": "2026-12-29T22:20:32.181735+00:00",
+ "ranked": 541,
  "rankedBefore": 530,
- "entered": 5,
- "left": 2,
- "moved": 152,
+ "entered": 15,
+ "left": 4,
+ "moved": 255,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
+  {
+   "name": "원(元)수학",
+   "region": "대치",
+   "subject": "수학",
+   "from": 40,
+   "to": 28
+  },
+  {
+   "name": "피크어학원",
+   "region": "대치",
+   "subject": "영어",
+   "from": 63,
+   "to": 55
+  },
   {
    "name": "오하운폴댄스학원",
    "region": "대치",
    "subject": "예체능",
    "from": 12,
    "to": 5
-  },
-  {
-   "name": "선경어학원",
-   "region": "대치",
-   "subject": "영어",
-   "from": 21,
-   "to": 16
-  },
-  {
-   "name": "두각",
-   "region": "대치",
-   "subject": "수학",
-   "from": 29,
-   "to": 24
   }
  ],
  "daechi": {
@@ -38,8 +38,8 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 54,
-  "homepageEvents": 13,
+  "calendarCount": 57,
+  "homepageEvents": 14,
   "rooms": {
    "elem_low": {
     "label": "예비초~초3",
@@ -113,16 +113,18 @@
     ],
     "news": [
      {
-      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
-      "url": "https://blog.naver.com/hnc_jenny/224534364085",
-      "postedAt": "2026-12-28",
+      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
+      "url": "https://blog.naver.com/studiousweet/224534241651",
+      "postedAt": "2026-12-29",
       "kind": "test",
       "regions": [
        "daechi"
       ],
       "label": "테스트",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2027-01-23"
+      ],
       "bands": []
      }
     ],
@@ -134,8 +136,8 @@
     "ranking": {
      "newFirsts": [
       {
-       "name": "홍익아트미술교습소",
-       "subject": "예체능",
+       "name": "역사화랑",
+       "subject": "국어·논술",
        "from": null,
        "to": 1
       }
@@ -226,9 +228,25 @@
     ],
     "news": [
      {
-      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
-      "url": "https://blog.naver.com/hnc_jenny/224534364085",
-      "postedAt": "2026-12-28",
+      "title": "[대치동 깊은생각 입학테스트] 초6 레벨 3·4·5 합격! 중3-1까지 선행....",
+      "url": "https://blog.naver.com/tm_math/224535628266",
+      "postedAt": "2026-12-29",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "깊은생각입학 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_high",
+       "middle"
+      ]
+     },
+     {
+      "title": "대치동 깊은생각 입학테스트 합격  초6 학생들 레벨 3·4·5 합격",
+      "url": "https://blog.naver.com/tmedu303/224535478404",
+      "postedAt": "2026-12-29",
       "kind": "test",
       "regions": [
        "daechi"
@@ -236,6 +254,23 @@
       "label": "테스트",
       "source": "blog",
       "dates": [],
+      "bands": [
+       "elem_high"
+      ]
+     },
+     {
+      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
+      "url": "https://blog.naver.com/studiousweet/224534241651",
+      "postedAt": "2026-12-29",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "테스트",
+      "source": "blog",
+      "dates": [
+       "2027-01-23"
+      ],
       "bands": []
      }
     ],
@@ -247,9 +282,9 @@
     "ranking": {
      "newFirsts": [
       {
-       "name": "두각",
+       "name": "아카로드학원",
        "subject": "과학",
-       "from": null,
+       "from": 3,
        "to": 1
       }
      ],
@@ -362,16 +397,34 @@
     ],
     "news": [
      {
-      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
-      "url": "https://blog.naver.com/hnc_jenny/224534364085",
-      "postedAt": "2026-12-28",
+      "title": "[대치동 깊은생각 입학테스트] 초6 레벨 3·4·5 합격! 중3-1까지 선행....",
+      "url": "https://blog.naver.com/tm_math/224535628266",
+      "postedAt": "2026-12-29",
+      "kind": "test",
+      "regions": [
+       "daechi"
+      ],
+      "label": "깊은생각입학 테스트",
+      "source": "blog",
+      "dates": [],
+      "bands": [
+       "elem_high",
+       "middle"
+      ]
+     },
+     {
+      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
+      "url": "https://blog.naver.com/studiousweet/224534241651",
+      "postedAt": "2026-12-29",
       "kind": "test",
       "regions": [
        "daechi"
       ],
       "label": "테스트",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2027-01-23"
+      ],
       "bands": []
      }
     ],
@@ -382,14 +435,7 @@
     "label": "고등",
     "ranking": {
      "newFirsts": [],
-     "rises": [
-      {
-       "name": "대치수능선배",
-       "subject": "국어·논술",
-       "from": 7,
-       "to": 3
-      }
-     ]
+     "rises": []
     },
     "thisWeek": [
      {
@@ -497,16 +543,18 @@
     ],
     "news": [
      {
-      "title": "대치동 수학학원 입학테스트, 오답 복습을 열심히 하는데도 같은 유....",
-      "url": "https://blog.naver.com/hnc_jenny/224534364085",
-      "postedAt": "2026-12-28",
+      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
+      "url": "https://blog.naver.com/studiousweet/224534241651",
+      "postedAt": "2026-12-29",
       "kind": "test",
       "regions": [
        "daechi"
       ],
       "label": "테스트",
       "source": "blog",
-      "dates": [],
+      "dates": [
+       "2027-01-23"
+      ],
       "bands": []
      }
     ],

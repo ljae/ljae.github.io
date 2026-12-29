@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+등록된 학생 후기와 평균 점수가 모두 0개 및 0.0점이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

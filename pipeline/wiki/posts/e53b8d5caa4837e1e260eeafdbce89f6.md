@@ -19,9 +19,10 @@ stale_after:
 
 ## 요약
 <!-- auto:digest -->
-- 감성 -0.38 (부정) · 신뢰도 0.38
-- 붙은 학원 2곳 · 과목 korean·science
-- 등급반 언급: regular
+- 감성 -0.08 (약부정) · 신뢰도 0.44 · 스팸 0.20
+- 붙은 학원 1곳 · 과목 science
+- 진입난이도 신호: hard
+- 등급반 언급: advanced·regular·top
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
@@ -29,8 +30,7 @@ stale_after:
 
 ## 이 글이 붙은 학원
 <!-- auto:edges -->
-- [[../academies/1000036288|미래탐구학원]] — 글이 이 권역을 밝힘 · 감성 -0.38
-- [[../academies/18941|여상진수리논술]] — 글이 이 권역을 밝힘 · 감성 +0.00
+- [[../academies/1000036288|미래탐구학원]] — 글이 이 권역을 밝힘 · 감성 -0.08
 <!-- /auto:edges -->
 
 ## 검수
