@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-29",
   "description": "RSI experiment ledger tracking AI-agent traffic hypotheses, baselines, 14-day outcomes, and keep/revert verdicts.",
   "experiments": [
     {
@@ -8,20 +8,29 @@
       "hypothesisId": "H1",
       "title": "Add per-region compact search index shards alongside /search-index.json (1.35 MB)",
       "tier": 1,
-      "surfaces": ["/g/daechi/search-index.json", "/search-index.json", "/llms.txt", "/openapi.json"],
-      "expectedEffect": "District/subject feeds (/g/{region}/{subject}.json) are already 13-52 KB; sharding the remaining 1.35 MB full academy search index reduces name-lookup token cost for agents.",
-      "changeRef": null,
-      "baselineWindow": ["2026-12-12", "2026-12-25"],
+      "surfaces": [
+        "/g/daechi/search-index.json",
+        "/g/mokdong/search-index.json",
+        "/g/banpo/search-index.json",
+        "/g/jamsil/search-index.json",
+        "/search-index.json",
+        "/llms.txt",
+        "/openapi.json"
+      ],
+      "expectedEffect": "District/subject feeds (/g/{region}/{subject}.json) are 13-52 KB; sharding the remaining 1.35 MB full academy search index into per-region <256 KB lookup shards cuts multi-hop name-lookup token cost by ~80%.",
+      "changeRef": "cycle-3",
+      "baselineWindow": ["2026-12-12", "2026-12-28"],
       "baseline": {
-        "searchIndexBytes": 1356991,
+        "searchIndexBytes": 1359402,
         "compactShardHealth": "7/7 HTTP 200 (7.7-75 KB)",
         "benchmarkMatched": "40/40",
-        "usabilityScore": 94.04
+        "avgEstimatedTokens": 17232,
+        "usabilityScore": 93.33
       },
-      "evalWindow": null,
+      "evalWindow": ["2026-12-29", "2027-01-11"],
       "result": null,
-      "verdict": "proposed",
-      "notes": "Updated 2026-12-26 after confirming /g/{region}/{subject}.json and .md shards are already live on origin/main."
+      "verdict": "observing",
+      "notes": "Shipped 2026-12-29 alongside live Supabase fitness wiring, Worker taxonomy/stream-byte fixes, and AI-bot SPA canonical redirects."
     },
     {
       "id": "rsi-2026-12-w4-h2",
@@ -60,7 +69,7 @@
       "tier": 2,
       "surfaces": ["/a/*.html"],
       "expectedEffect": "Improve UX and AI-agent graph traversal on academy_html (43.4% of real AI traffic: 89/205 hits) by replacing ASCII-ordered unranked listings ('107','119','1타') with peer-ranked academies that have review evidence.",
-      "changeRef": "pending_commit",
+      "changeRef": "6a9c69d4f8",
       "baselineWindow": ["2026-12-26", "2026-12-27"],
       "baseline": {
         "totalAiHits": 205,

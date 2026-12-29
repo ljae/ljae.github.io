@@ -1582,10 +1582,33 @@ def agent_data(out: Path, academies, registry, regions, meta=None,
                    "grades": "과목별 근거 있는 학년 구간", "ranks": "과목별 {rank, of, sample, score, thinSample}",
                    "sample": "후기 근거 수", "kind": "evaluated | registry_only", "url": "HTML", "json": "상세 JSON"},
         "regions": region_name, "subjects": SUBJECTS, "bands": BANDS,
+        "regionShards": {rid: f"{SITE}/g/{rid}/search-index.json" for rid in region_name},
         "count": len(rows), "academies": rows,
     }
     (out / "search-index.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")),
                                            encoding="utf-8")
+    for rid, rname in region_name.items():
+        shard_rows = []
+        for r in rows:
+            if r["region"] != rid:
+                continue
+            compact = {"id": r["id"], "name": r["name"], "subjects": r["subjects"], "kind": r["kind"]}
+            for opt_key in ("registeredName", "aka", "grades", "ranks", "sample"):
+                if opt_key in r:
+                    compact[opt_key] = r[opt_key]
+            shard_rows.append(compact)
+        shard_dir = out / "g" / rid
+        shard_dir.mkdir(parents=True, exist_ok=True)
+        shard = {
+            "schemaVersion": 1, "site": SITE, "generatedAt": generated,
+            "region": rid, "regionName": rname,
+            "urlTemplate": "/a/{id}.html", "jsonTemplate": "/a/{id}.json",
+            "about": f"{rname} 학군 경량 학원 이름·ID 검색 색인. 주소·공시·후기 근거 상세는 /a/{{id}}.json 에 있습니다.",
+            "subjects": SUBJECTS, "bands": BANDS,
+            "count": len(shard_rows), "academies": shard_rows,
+        }
+        (shard_dir / "search-index.json").write_text(
+            json.dumps(shard, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return index
 
 
@@ -1852,6 +1875,7 @@ def agent_feeds(out: Path, regions, academies, registry, meta=None,
             "subjects": hub_subjects,
             "schoolsJson": f"{SITE}/g/{rid}/schools.json",
             "schoolsMarkdown": f"{SITE}/g/{rid}/schools.md",
+            "searchIndexJson": f"{SITE}/g/{rid}/search-index.json",
             "sourcePage": f"{SITE}/g/{rid}.html", "markdown": f"{SITE}/g/{rid}.md",
             "method": f"{SITE}/method.html", "notes": AGENT_NOTES,
         }
@@ -1949,6 +1973,11 @@ def write_openapi(out: Path, regions, tracks=()) -> None:
                 "summary": "학군별 초·중·고등학교와 배정 아파트 단지 / Schools and assigned apartment complexes in a district",
                 "parameters": [{"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}}],
                 "responses": {"200": {"description": "District schools & apartments", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
+            "/g/{region}/search-index.json": {"get": {
+                "operationId": "getRegionSearchIndex",
+                "summary": "학군별 경량 학원 이름·ID 검색 색인(60~220KB, 1.3MB 전체 색인 대신 권장) / Compact per-district academy search index shard",
+                "parameters": [{"name": "region", "in": "path", "required": True, "schema": {"type": "string", "enum": region_ids}}],
+                "responses": {"200": {"description": "Compact district search index", "content": {"application/json": {"schema": {"type": "object"}}}}}}},
             "/t/index.json": {"get": {
                 "operationId": "getLearningPaths",
                 "summary": "학년·과목별 학습 경로(테크트리) 및 진학 목표 목록 / Curated academy learning-path tracks and milestones",
@@ -2434,7 +2463,7 @@ def write_llms_txt(out: Path, counts: dict, meta, regions=(), entities=(),
 - "학습 경로·테크트리(예: 소마→황소)" / curated learning paths{track_note} → {SITE}/t/index.json · Markdown: {SITE}/t/index.md · 트랙별: {SITE}/t/{{track}}.json
 - "학군별 초·중·고 학교와 배정 아파트" / schools & assigned apartments → {SITE}/g/{{region}}/schools.json · Markdown: {SITE}/g/{{region}}/schools.md · 전체 색인: {SITE}/s/index.json
 - "다가오는 학원 설명회·입학 일정" / upcoming briefings{cal_note} → {SITE}/calendar/index.json · Markdown: {SITE}/calendar/index.md · HTML: {SITE}/calendar/
-- "학원 이름으로 id 찾기" / search all academies by name (~1MB) → {SITE}/search-index.json (사람용 검색: {SITE}/explore/?q=검색어)
+- "학원 이름으로 id 찾기(학군별 경량 색인 권장)" / search academies by name in one district (60~220 KB) → {SITE}/g/{{region}}/search-index.json (전체 ~1.3MB: {SITE}/search-index.json · 사람용 검색: {SITE}/explore/?q=검색어)
 - "평가 산식과 한계" / scoring methodology → {SITE}/method.md · HTML: {SITE}/method.html
 - 에이전트 자동 탐색 / Machine Discovery:
   - OpenAPI 3.1 명세: {SITE}/openapi.json

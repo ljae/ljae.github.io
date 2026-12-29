@@ -51,6 +51,9 @@ jobs:
 
       - name: Run live AI-agent readiness & benchmark eval
         id: rsi_eval
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
         run: |
           ARGS="--base-url ${{ inputs.target_url || 'https://openedu4u.com' }} --output rsi-eval-report.json"
           if [ "${{ inputs.fail_unhealthy }}" != "false" ]; then
@@ -80,12 +83,20 @@ jobs:
               r = json.loads(report_path.read_text(encoding='utf-8'))
               b = r['benchmark']
               f = r['fitness']
+              t = r.get('telemetry')
               lines += [
                   f"- Healthy: `{r['healthy']}`",
                   f"- Fact parity: `{r['factParity']['ok']}` ({r['factParity']['checked']} checked)",
                   f"- Benchmark: **{b['matched']}/{b['total']}** ({b['accuracy']*100:.1f}%) · avg hops `{b['avgHops']}` · avg est tokens `{b['avgEstimatedTokens']:,}` · usability **`{b['usabilityScore']}`**",
-                  f"- Fitness: retrieval=`{f['agentRetrieval']}` · citations/refs=`{f['citationsAndReferrals']}` · usability=`{f['agentUsability']}` · search=`{f['humanSearchGrowth']}`",
+                  f"- Fitness: **composite=`{f.get('composite')}`** (active weight `{f.get('activeWeight')}`) · retrieval=`{f['agentRetrieval']}` · citations/refs=`{f['citationsAndReferrals']}` · usability=`{f['agentUsability']}` · search=`{f['humanSearchGrowth']}`",
               ]
+              if t:
+                  lines.append(
+                      f"- Edge telemetry ({t['daysObserved']}d): `{t['totalHits']}` total hits · `{t['retrievalHits']}` retrieval · "
+                      f"4xx/5xx `{t['errorRate']*100:.2f}%` · unclassified `other` `{t['otherShare']*100:.1f}%`"
+                  )
+                  for warn in t.get('warnings') or []:
+                      lines.append(f"  - Telemetry warning: `{warn}`")
               if r['budgetWarnings']:
                   lines.append('- Budget warnings:')
                   for w in r['budgetWarnings']:

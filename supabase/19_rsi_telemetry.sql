@@ -16,7 +16,7 @@ create table if not exists public.rsi_agent_traffic_daily (
     'ranking_hub','region_json','region_md','school_json','school_html',
     'track_html','explore','method','openedu_site','static_asset',
     'search_index','academy_json','academy_html','ranking_html',
-    'sitemap','other'
+    'sitemap','spa_route','other'
   )),
   status_class text not null check (status_class in ('2xx','3xx','4xx','5xx')),
   hits bigint not null default 0 check (hits >= 0),
@@ -27,6 +27,29 @@ create table if not exists public.rsi_agent_traffic_daily (
 
 create index if not exists rsi_agent_traffic_day_idx
   on public.rsi_agent_traffic_daily(day desc, bot_family);
+
+-- Idempotent constraint upgrade for existing deployments when path_group taxonomy expands.
+do $$
+begin
+  if exists (
+    select 1
+    from pg_constraint
+    where conrelid = 'public.rsi_agent_traffic_daily'::regclass
+      and conname = 'rsi_agent_traffic_daily_path_group_check'
+      and pg_get_constraintdef(oid) not like '%spa_route%'
+  ) then
+    alter table public.rsi_agent_traffic_daily
+      drop constraint rsi_agent_traffic_daily_path_group_check;
+    alter table public.rsi_agent_traffic_daily
+      add constraint rsi_agent_traffic_daily_path_group_check check (path_group in (
+        'home','robots_txt','llms_txt','llms_full','openapi','agent_card',
+        'ranking_hub','region_json','region_md','school_json','school_html',
+        'track_html','explore','method','openedu_site','static_asset',
+        'search_index','academy_json','academy_html','ranking_html',
+        'sitemap','spa_route','other'
+      ));
+  end if;
+end $$;
 
 create table if not exists public.rsi_experiments (
   id text primary key,
@@ -66,7 +89,7 @@ create or replace function public.rsi_ingest_agent_traffic(p_rows jsonb)
 returns jsonb
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, pg_temp
 as $$
 declare
   v_count int := 0;
