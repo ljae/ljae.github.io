@@ -5,64 +5,9 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-29T22:20:32.181735+00:00",
+ "generatedAt": "2026-12-31T01:04:42.624271+00:00",
  "windowDays": 62,
  "events": [
-  {
-   "title": "반포세정 · 다가오는 설명회",
-   "url": "https://banpo.sejungedu.com/",
-   "key": "https://banpo.sejungedu.com/#다가오는 설명회",
-   "postedAt": "2026-12-27",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-29"
-   ],
-   "regions": [
-    "banpo"
-   ],
-   "label": "반포세정 설명회",
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
-  {
-   "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
-   "url": "https://www.gosiweek.com/article/1065600078444365",
-   "postedAt": "2026-11-23",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "재수 개강",
-   "source": "news",
-   "dates": [
-    "2026-12-30"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "세정학원 · 다가오는 설명회",
-   "url": "https://sejungedu.com",
-   "key": "https://sejungedu.com#다가오는 설명회",
-   "postedAt": "2026-12-29",
-   "kind": "session",
-   "source": "homepage",
-   "dates": [
-    "2026-12-30"
-   ],
-   "regions": [
-    "daechi"
-   ],
-   "label": "세정 설명회",
-   "bands": [
-    "middle",
-    "high"
-   ]
-  },
   {
    "title": "[대치 초등관]1월 개강시간표 안내",
    "url": "https://blog.naver.com/dpmath/224490361876",
@@ -196,6 +141,24 @@
    "bands": []
   },
   {
+   "title": "[예비고1 영어] 대치동 김현진T 배재고 내신영어 합격자반 개강(1/2 ....",
+   "url": "https://blog.naver.com/aritenglish/224537394118",
+   "postedAt": "2026-12-31",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "예비고1 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-02"
+   ],
+   "bands": [
+    "middle",
+    "high"
+   ]
+  },
+  {
    "title": "[잠실 하이니티 영어학원] 2027년 1-2월 예비고1(현 중3) 정규반 개강 ....",
    "url": "https://blog.naver.com/highnity/224521852843",
    "postedAt": "2026-12-18",
@@ -227,6 +190,22 @@
     "2027-01-02",
     "2027-01-05"
    ],
+   "bands": []
+  },
+  {
+   "title": "러셀강남학원 · 01. 02(토) 개강",
+   "url": "https://russelgn.megastudy.net",
+   "key": "https://russelgn.megastudy.net#01. 02(토) 개강",
+   "postedAt": "2026-12-31",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-01-02"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "러셀 개강",
    "bands": []
   },
   {
@@ -588,6 +567,24 @@
    "bands": []
   },
   {
+   "title": "목동씨사이트학원, 2028학년도 약술형 논술 설명회 1월 개최",
+   "url": "https://www.globalepic.co.kr/view.php?ud=20261230085529787837600e7ec7_29",
+   "postedAt": "2026-12-30",
+   "kind": "session",
+   "regions": [
+    "mokdong"
+   ],
+   "label": "씨사이트 설명회",
+   "source": "news",
+   "dates": [
+    "2027-01-06",
+    "2027-01-09",
+    "2027-01-13",
+    "2027-01-30"
+   ],
+   "bands": []
+  },
+  {
    "title": "선화동 목동 학원 | 중앙위너스학원 정규/특강수업 개강일 안내",
    "url": "https://blog.naver.com/winners_edu3735/224510335636",
    "postedAt": "2026-12-09",
@@ -891,6 +888,22 @@
    ]
   },
   {
+   "title": "러셀강남학원 · 02. 01(월) 개강",
+   "url": "https://russelgn.megastudy.net",
+   "key": "https://russelgn.megastudy.net#02. 01(월) 개강",
+   "postedAt": "2026-12-31",
+   "kind": "open",
+   "source": "homepage",
+   "dates": [
+    "2027-02-01"
+   ],
+   "regions": [
+    "banpo"
+   ],
+   "label": "러셀 개강",
+   "bands": []
+  },
+  {
    "title": "목동 THE플랜 예비중2.3 과학학습 설명회)+ 12/17(목) 7pm",
    "url": "https://blog.naver.com/dalbong13/224503309934",
    "postedAt": "2026-12-03",
@@ -956,6 +969,21 @@
     "daechi"
    ],
    "label": "720 개강",
+   "bands": []
+  },
+  {
+   "title": "송파 영어학원 초등 새학기 2027 | YBM ECC 송파잠실 3/3 개강·크레오 송....",
+   "url": "https://blog.naver.com/studiousweet/224534176629",
+   "postedAt": "2026-12-28",
+   "kind": "open",
+   "regions": [
+    "jamsil"
+   ],
+   "label": "개강",
+   "source": "blog",
+   "dates": [
+    "2027-03-03"
+   ],
    "bands": []
   }
  ]

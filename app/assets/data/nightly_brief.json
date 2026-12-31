@@ -1,36 +1,36 @@
 {
- "day": "2026-12-29",
- "previousDay": "2026-12-27",
- "generatedAt": "2026-12-29T22:20:32.181735+00:00",
- "ranked": 541,
- "rankedBefore": 530,
- "entered": 15,
- "left": 4,
- "moved": 255,
+ "day": "2026-12-31",
+ "previousDay": "2026-12-29",
+ "generatedAt": "2026-12-31T01:04:42.624271+00:00",
+ "ranked": 543,
+ "rankedBefore": 541,
+ "entered": 3,
+ "left": 1,
+ "moved": 170,
  "scoringChanged": false,
  "newFirsts": [],
  "newFirstCount": 0,
  "topRises": [
   {
-   "name": "원(元)수학",
-   "region": "대치",
-   "subject": "수학",
-   "from": 40,
-   "to": 28
-  },
-  {
-   "name": "피크어학원",
+   "name": "프린서플어학원",
    "region": "대치",
    "subject": "영어",
-   "from": 63,
-   "to": 55
+   "from": 53,
+   "to": 31
   },
   {
-   "name": "오하운폴댄스학원",
-   "region": "대치",
+   "name": "정이조영어학원",
+   "region": "목동",
+   "subject": "영어",
+   "from": 17,
+   "to": 4
+  },
+  {
+   "name": "배우앤배움아트센터학원",
+   "region": "반포",
    "subject": "예체능",
-   "from": 12,
-   "to": 5
+   "from": 25,
+   "to": 13
   }
  ],
  "daechi": {
@@ -38,7 +38,7 @@
   "scoringChanged": false,
   "searched": true,
   "bannedCount": 1,
-  "calendarCount": 57,
+  "calendarCount": 59,
   "homepageEvents": 14,
   "rooms": {
    "elem_low": {
@@ -109,39 +109,32 @@
        "2027-01-04"
       ],
       "bands": []
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
-      "url": "https://blog.naver.com/studiousweet/224534241651",
-      "postedAt": "2026-12-29",
-      "kind": "test",
+      "title": "[매쓰몽 대치1관] 2027 초등 겨울 방학 특강 (1월 개강)",
+      "url": "https://blog.naver.com/mathmong21/224507812071",
+      "postedAt": "2026-12-07",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
+      "label": "개강",
       "source": "blog",
       "dates": [
-       "2027-01-23"
+       "2027-01-07",
+       "2027-01-11"
       ],
       "bands": []
      }
     ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    },
    "elem_high": {
     "label": "초4~초6",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "역사화랑",
-       "subject": "국어·논술",
-       "from": null,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": []
     },
     "thisWeek": [
@@ -224,92 +217,35 @@
        "2027-01-04"
       ],
       "bands": []
-     }
-    ],
-    "news": [
-     {
-      "title": "[대치동 깊은생각 입학테스트] 초6 레벨 3·4·5 합격! 중3-1까지 선행....",
-      "url": "https://blog.naver.com/tm_math/224535628266",
-      "postedAt": "2026-12-29",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "깊은생각입학 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high",
-       "middle"
-      ]
      },
      {
-      "title": "대치동 깊은생각 입학테스트 합격  초6 학생들 레벨 3·4·5 합격",
-      "url": "https://blog.naver.com/tmedu303/224535478404",
-      "postedAt": "2026-12-29",
-      "kind": "test",
+      "title": "[매쓰몽 대치1관] 2027 초등 겨울 방학 특강 (1월 개강)",
+      "url": "https://blog.naver.com/mathmong21/224507812071",
+      "postedAt": "2026-12-07",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high"
-      ]
-     },
-     {
-      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
-      "url": "https://blog.naver.com/studiousweet/224534241651",
-      "postedAt": "2026-12-29",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "테스트",
+      "label": "개강",
       "source": "blog",
       "dates": [
-       "2027-01-23"
+       "2027-01-07",
+       "2027-01-11"
       ],
       "bands": []
      }
     ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    },
    "middle": {
     "label": "중등",
     "ranking": {
-     "newFirsts": [
-      {
-       "name": "아카로드학원",
-       "subject": "과학",
-       "from": 3,
-       "to": 1
-      }
-     ],
+     "newFirsts": [],
      "rises": []
     },
     "thisWeek": [
-     {
-      "title": "세정학원 · 다가오는 설명회",
-      "url": "https://sejungedu.com",
-      "key": "https://sejungedu.com#다가오는 설명회",
-      "postedAt": "2026-12-29",
-      "kind": "session",
-      "source": "homepage",
-      "dates": [
-       "2026-12-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "세정 설명회",
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
      {
       "title": "[대치 초등관]1월 개강시간표 안내",
       "url": "https://blog.naver.com/dpmath/224490361876",
@@ -324,6 +260,24 @@
        "2026-12-31"
       ],
       "bands": []
+     },
+     {
+      "title": "[예비고1 영어] 대치동 김현진T 배재고 내신영어 합격자반 개강(1/2 ....",
+      "url": "https://blog.naver.com/aritenglish/224537394118",
+      "postedAt": "2026-12-31",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비고1 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-02"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
      },
      {
       "title": "대치 수리논술 정규반 개강 안내 (2028) : 1/2 감마·베타 · 1/5 감마 · 1....",
@@ -395,39 +349,7 @@
       ]
      }
     ],
-    "news": [
-     {
-      "title": "[대치동 깊은생각 입학테스트] 초6 레벨 3·4·5 합격! 중3-1까지 선행....",
-      "url": "https://blog.naver.com/tm_math/224535628266",
-      "postedAt": "2026-12-29",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "깊은생각입학 테스트",
-      "source": "blog",
-      "dates": [],
-      "bands": [
-       "elem_high",
-       "middle"
-      ]
-     },
-     {
-      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
-      "url": "https://blog.naver.com/studiousweet/224534241651",
-      "postedAt": "2026-12-29",
-      "kind": "test",
-      "regions": [
-       "daechi"
-      ],
-      "label": "테스트",
-      "source": "blog",
-      "dates": [
-       "2027-01-23"
-      ],
-      "bands": []
-     }
-    ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    },
@@ -438,42 +360,6 @@
      "rises": []
     },
     "thisWeek": [
-     {
-      "title": "대치동 재수학원 멘토스 2028년 조기재수선행반 12월 1일 개강",
-      "url": "https://www.gosiweek.com/article/1065600078444365",
-      "postedAt": "2026-11-23",
-      "kind": "open",
-      "regions": [
-       "daechi"
-      ],
-      "label": "재수 개강",
-      "source": "news",
-      "dates": [
-       "2026-12-30"
-      ],
-      "bands": [
-       "high"
-      ]
-     },
-     {
-      "title": "세정학원 · 다가오는 설명회",
-      "url": "https://sejungedu.com",
-      "key": "https://sejungedu.com#다가오는 설명회",
-      "postedAt": "2026-12-29",
-      "kind": "session",
-      "source": "homepage",
-      "dates": [
-       "2026-12-30"
-      ],
-      "regions": [
-       "daechi"
-      ],
-      "label": "세정 설명회",
-      "bands": [
-       "middle",
-       "high"
-      ]
-     },
      {
       "title": "[대치 초등관]1월 개강시간표 안내",
       "url": "https://blog.naver.com/dpmath/224490361876",
@@ -539,25 +425,44 @@
       "bands": [
        "high"
       ]
-     }
-    ],
-    "news": [
+     },
      {
-      "title": "대치동 초등 수학학원 입학시험 1~2월 | 소마·CMS·필즈·시매쓰·황소....",
-      "url": "https://blog.naver.com/studiousweet/224534241651",
-      "postedAt": "2026-12-29",
-      "kind": "test",
+      "title": "겨울방학 고등수학특강, 1월 1일 개강 대치동 주연학원 1관 개별진도",
+      "url": "https://blog.naver.com/munhwa82/224519503934",
+      "postedAt": "2026-12-16",
+      "kind": "open",
       "regions": [
        "daechi"
       ],
-      "label": "테스트",
+      "label": "주연 개강",
       "source": "blog",
       "dates": [
-       "2027-01-23"
+       "2027-01-01"
       ],
-      "bands": []
+      "bands": [
+       "high"
+      ]
+     },
+     {
+      "title": "[예비고1 영어] 대치동 김현진T 배재고 내신영어 합격자반 개강(1/2 ....",
+      "url": "https://blog.naver.com/aritenglish/224537394118",
+      "postedAt": "2026-12-31",
+      "kind": "open",
+      "regions": [
+       "daechi"
+      ],
+      "label": "예비고1 개강",
+      "source": "blog",
+      "dates": [
+       "2027-01-02"
+      ],
+      "bands": [
+       "middle",
+       "high"
+      ]
      }
     ],
+    "news": [],
     "newAcademies": [],
     "goneAcademies": []
    }
