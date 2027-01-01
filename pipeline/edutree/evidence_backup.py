@@ -21,7 +21,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 HEADER = b'OpenEdu-cache-v1\0'
 TAG = 'evidence-checkpoints'
 FILES = ('mention_store.json.gz', 'first_seen.json', 'collect_history.json',
-         'neis_academies.json', 'profiles.json', 'claim_llm.json',
+         'neis_academies.json', 'neis_sync.json', 'profiles.json', 'claim_llm.json',
          'post_summaries.json', 'blog_texts.json', 'source_health.json')
 MAX_BYTES = 512 * 1024 * 1024
 # The gzip-compressed archive has a separate limit from its expanded JSON.

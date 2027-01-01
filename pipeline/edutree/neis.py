@@ -7,18 +7,21 @@
 """
 from __future__ import annotations
 
+from datetime import datetime, timedelta, timezone
 import json
+from pathlib import Path
 import re
 import time
 from typing import Iterator
 
 import requests
 
-from . import config
+from . import config, source_health
 
 ENDPOINT = "https://open.neis.go.kr/hub/acaInsTiInfo"
 PAGE_SIZE = 1000
 TIMEOUT = 20
+MAX_CACHE_STALE_DAYS = 14
 
 # NEIS 응답 필드 → 내부 필드. 응답에 없는 키는 조용히 무시한다.
 FIELD_MAP = {
@@ -51,6 +54,10 @@ class NeisError(RuntimeError):
     pass
 
 
+class NeisTransientError(NeisError):
+    """네트워크·DNS·시간초과·5xx 등 일시적 원격 장애. 인증·스키마 오류와 구분한다."""
+
+
 def _request(page: int, atpt_code: str, admst_zone: str | None) -> dict:
     params = {
         "KEY": config.NEIS_API_KEY,
@@ -61,23 +68,29 @@ def _request(page: int, atpt_code: str, admst_zone: str | None) -> dict:
     }
     if admst_zone:
         params["ADMST_ZONE_NM"] = admst_zone
-    # NEIS 는 가끔 읽기 시간 초과·5xx 를 낸다. 한 번의 시간 초과로 야간 수집 전체가
-    # 죽으면 그날 랭킹이 갱신되지 않는다(2026-11-28). 짧게 물러서며 다시 시도한다.
+    # NEIS 는 가끔 읽기 시간 초과·5xx·해외 DNS 장애를 낸다. 한 번의 시간 초과로
+    # 야간 수집 전체가 죽으면 그날 랭킹이 갱신되지 않는다(2026-11-28, 2026-12-31).
+    # 4xx 인증/요청 오류나 응답 형식 깨짐은 재시도·캐시 폴백하지 않는다.
     last: Exception | None = None
-    for attempt in range(5):
+    attempts = 5
+    for attempt in range(attempts):
         try:
             resp = requests.get(ENDPOINT, params=params, timeout=TIMEOUT)
             if resp.status_code >= 500 or resp.status_code == 429:
                 raise requests.HTTPError(f"HTTP {resp.status_code}", response=resp)
             resp.raise_for_status()
-            return resp.json()
-        except (requests.Timeout, requests.ConnectionError, requests.HTTPError, ValueError) as exc:
+            try:
+                return resp.json()
+            except ValueError as exc:
+                raise NeisError(f"NEIS 응답이 유효한 JSON 이 아닙니다: {exc}") from exc
+        except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as exc:
             if isinstance(exc, requests.HTTPError) and exc.response is not None \
                     and exc.response.status_code < 500 and exc.response.status_code != 429:
                 raise
             last = exc
-            time.sleep(min(60, 5 * 2 ** attempt))
-    raise NeisError(f"NEIS 요청이 5번 연속 실패했습니다: {last}")
+            if attempt < attempts - 1:
+                time.sleep(min(60, 5 * 2 ** attempt))
+    raise NeisTransientError(f"NEIS 요청이 {attempts}번 연속 실패했습니다: {last}") from last
 
 
 def _rows(payload: dict) -> tuple[list[dict], int]:
@@ -440,3 +453,114 @@ def fetch_all() -> list[dict]:
     cache = config.CACHE_DIR / "neis_academies.json"
     cache.write_text(json.dumps(academies, ensure_ascii=False, indent=2), encoding="utf-8")
     return academies
+
+
+def _cache_reference_time(sync_meta_path: Path, export_meta_path: Path) -> datetime | None:
+    """마지막 실시간 NEIS 동기화 시각을 찾는다. 폴백 회차가 시계를 되감지 못하게 분리한다."""
+    for path, key, require_live in (
+        (sync_meta_path, "syncedAt", False),
+        (export_meta_path, "generatedAt", True),
+    ):
+        if not path.is_file():
+            continue
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+            if require_live and payload.get("mode") != "live":
+                continue
+            raw = str(payload.get(key) or "").replace("Z", "+00:00")
+            dt = datetime.fromisoformat(raw)
+            if dt.tzinfo is not None:
+                return dt
+        except (OSError, ValueError, TypeError, AttributeError):
+            continue
+    return None
+
+
+def load_validated_cache(
+    cache_path: Path | None = None,
+    *,
+    max_age_days: int = MAX_CACHE_STALE_DAYS,
+    now: datetime | None = None,
+) -> tuple[list[dict], datetime]:
+    """검증된 직전 NEIS 학원 캐시를 읽는다. 비어 있거나 학군이 빠졌거나 오래되면 거부한다."""
+    target = cache_path or (config.CACHE_DIR / "neis_academies.json")
+    if not target.is_file():
+        raise NeisError("검증된 NEIS 캐시(neis_academies.json)가 없습니다.")
+    try:
+        rows = json.loads(target.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise NeisError(f"NEIS 캐시를 읽을 수 없습니다: {exc}") from exc
+    if not isinstance(rows, list) or not rows:
+        raise NeisError("NEIS 캐시가 비어 있습니다.")
+
+    expected_regions = {r["id"] for r in config.regions()}
+    present_regions = {
+        r.get("region_id")
+        for r in rows
+        if isinstance(r, dict) and r.get("id") and r.get("region_id")
+    }
+    missing_regions = sorted(expected_regions - present_regions)
+    if missing_regions:
+        raise NeisError(f"NEIS 캐시에 학군이 누락되어 있습니다: {', '.join(missing_regions)}")
+
+    current = now or datetime.now(timezone.utc)
+    sync_meta_path = target.parent / "neis_sync.json"
+    ref_time = _cache_reference_time(sync_meta_path, config.EXPORT_DIR / "meta.json")
+    if ref_time is None:
+        raise NeisError("NEIS 캐시 기준 시각을 확인할 수 없어 폴백을 거부합니다.")
+    age_days = (current - ref_time).total_seconds() / 86400
+    if age_days < -0.05 or age_days > max_age_days:
+        raise NeisError(
+            f"NEIS 캐시가 {age_days:.1f}일 경과해 허용 범위(0~{max_age_days}일)를 벗어났습니다."
+        )
+    return rows, ref_time
+
+
+def fetch_all_or_cached(
+    *,
+    max_cache_age_days: int = MAX_CACHE_STALE_DAYS,
+    now: datetime | None = None,
+) -> list[dict]:
+    """실시간 NEIS 수집을 시도하고, 일시 네트워크/DNS/5xx 장애일 때만 검증된 캐시로 이어간다.
+
+    schools.py·schooldistrict.py 와 같은 원칙: 외부 원장의 일시 연결 장애로 네이버·다음
+    후기 수집과 재채점 전체를 잃지 않되, 인증/스키마 오류나 장기(14일 초과) 미동기화는 막는다.
+    """
+    current = now or datetime.now(timezone.utc)
+    sync_meta = config.CACHE_DIR / "neis_sync.json"
+    try:
+        rows = fetch_all()
+    except NeisTransientError as exc:
+        cached, ref_time = load_validated_cache(max_age_days=max_cache_age_days, now=current)
+        sync_meta.parent.mkdir(parents=True, exist_ok=True)
+        # Preserve original live syncedAt so consecutive fallback runs never reset the 14-day clock.
+        sync_meta.write_text(
+            json.dumps(
+                {
+                    "syncedAt": ref_time.isoformat(),
+                    "lastFallbackAt": current.isoformat(),
+                    "count": len(cached),
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        source_health.record("neis", "cached_fallback", len(cached))
+        source_health.save()
+        age_days = (current - ref_time).total_seconds() / 86400
+        print(
+            f"::warning::NEIS 일시 연결 실패 — 검증된 직전 NEIS 캐시({len(cached):,}곳, "
+            f"{age_days:.1f}일 전 동기화)로 네이버·다음 수집 및 재채점을 계속합니다: {exc}"
+        )
+        return cached
+
+    sync_meta.parent.mkdir(parents=True, exist_ok=True)
+    sync_meta.write_text(
+        json.dumps({"syncedAt": current.isoformat(), "count": len(rows)}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    source_health.record("neis", "available", len(rows))
+    source_health.save()
+    return rows

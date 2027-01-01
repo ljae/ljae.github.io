@@ -36,7 +36,7 @@ def load_academies(from_cache: bool = False) -> tuple[list[dict], str]:
     if config.HAS_NEIS:
         from . import neis
         print("NEIS 수집 중…")
-        rows = neis.fetch_all()
+        rows = neis.fetch_all_or_cached()
         return _prepare_live(rows), "live"
 
     # demo 모드는 통합하지 않는다. 시드 주소가 '강남구 대치동' 수준이라
