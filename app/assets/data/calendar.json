@@ -5,140 +5,26 @@
   "jamsil",
   "banpo"
  ],
- "generatedAt": "2026-12-31T01:04:42.624271+00:00",
+ "generatedAt": "2027-01-02T00:15:58.670814+00:00",
  "windowDays": 62,
  "events": [
   {
-   "title": "[대치 초등관]1월 개강시간표 안내",
-   "url": "https://blog.naver.com/dpmath/224490361876",
-   "postedAt": "2026-12-05",
+   "title": "[반포·잠원] 예비중학생 중등 문학 특강 안내1월 2일 개강",
+   "url": "https://blog.naver.com/fugazi12/224538592930",
+   "postedAt": "2026-12-31",
    "kind": "open",
    "regions": [
-    "daechi"
+    "banpo"
    ],
-   "label": "개강",
+   "label": "예비중학생 개강",
    "source": "blog",
    "dates": [
-    "2026-12-31"
-   ],
-   "bands": []
-  },
-  {
-   "title": "대치 메이드존, '2027 윈터스쿨' 12월 31일 개강… 고등·N수생 겨울방학...",
-   "url": "https://www.koreadaily.com/article/20261126224737677",
-   "postedAt": "2026-11-27",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "개강",
-   "source": "news",
-   "dates": [
-    "2026-12-31"
+    "2027-01-02"
    ],
    "bands": [
-    "high"
+    "elem_high",
+    "middle"
    ]
-  },
-  {
-   "title": "대치동 재수학원 멘토스, 12월 31일 선행반 개강",
-   "url": "https://www.gosiweek.com/article/1065597591770542",
-   "postedAt": "2026-12-08",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "재수 개강",
-   "source": "news",
-   "dates": [
-    "2026-12-31"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "대치동 재수학원 멘토스, 31일 소수정예 선행반 개강…2028학년도 수능 ...",
-   "url": "https://www.gosiweek.com/article/1065587102366926",
-   "postedAt": "2026-12-16",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "재원 개강",
-   "source": "news",
-   "dates": [
-    "2026-12-31"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "클래스원독학재수학원 · 2026년 12월 31일 개강 · 사전 등록 2개월 100만 원",
-   "url": "https://classone.me.kr/",
-   "key": "https://classone.me.kr/#2026년 12월 31일 개강 · 사전 등록 2개월 100만 원",
-   "postedAt": "2026-12-29",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2026-12-31"
-   ],
-   "regions": [
-    "mokdong"
-   ],
-   "label": "원독학재원 개강",
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "[목동 프로세스 논술] 2028학년도 논술 정규반 1월 개강 안내",
-   "url": "https://blog.naver.com/process_m/224512652759",
-   "postedAt": "2026-12-11",
-   "kind": "open",
-   "regions": [
-    "mokdong"
-   ],
-   "label": "프로세스 개강",
-   "source": "blog",
-   "dates": [
-    "2027-01-01"
-   ],
-   "bands": []
-  },
-  {
-   "title": "겨울방학 고등수학특강, 1월 1일 개강 대치동 주연학원 1관 개별진도",
-   "url": "https://blog.naver.com/munhwa82/224519503934",
-   "postedAt": "2026-12-16",
-   "kind": "open",
-   "regions": [
-    "daechi"
-   ],
-   "label": "주연 개강",
-   "source": "blog",
-   "dates": [
-    "2027-01-01"
-   ],
-   "bands": [
-    "high"
-   ]
-  },
-  {
-   "title": "목동임페리얼학원 · * 누적 수강생은 개원 이래 목동임페리얼학원에서 개강한 강의를 수강한 총 학생 수입니다. (자체 집계)",
-   "url": "https://imperialwith.com",
-   "key": "https://imperialwith.com#* 누적 수강생은 개원 이래 목동임페리얼학원에서 개강한 강의를 수강한 총 학생 수입니다. (자체 집계)",
-   "postedAt": "2026-12-25",
-   "kind": "open",
-   "source": "homepage",
-   "dates": [
-    "2027-01-01"
-   ],
-   "regions": [
-    "mokdong"
-   ],
-   "label": "임페리얼 개강",
-   "bands": []
   },
   {
    "title": "[예비고1 영어] 대치동 김현진T 배재고 내신영어 합격자반 개강(1/2 ....",
@@ -327,6 +213,37 @@
    "source": "blog",
    "dates": [
     "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
+   "title": "[대치동 수학학원] 기하 내신 정복반, 1월 4일(월) 개강 — 내신을 준....",
+   "url": "https://blog.naver.com/sunoleumkice/224539922748",
+   "postedAt": "2027-01-02",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "기하 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04"
+   ],
+   "bands": []
+  },
+  {
+   "title": "[대치동 수학학원] 수리논술 기본반, 1월 4일(월) 개강 — 깊이 생각....",
+   "url": "https://blog.naver.com/sunoleumkice/224539873305",
+   "postedAt": "2027-01-01",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "수리 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-04",
+    "2027-01-06"
    ],
    "bands": []
   },
@@ -565,6 +482,23 @@
     "2027-01-04"
    ],
    "bands": []
+  },
+  {
+   "title": "[대치동 수학학원] 수능반 Mindset 미적분Ⅰ · 대수, 1월 6일(수) 개강 ....",
+   "url": "https://blog.naver.com/sunoleumkice/224539977013",
+   "postedAt": "2027-01-02",
+   "kind": "open",
+   "regions": [
+    "daechi"
+   ],
+   "label": "수능반 개강",
+   "source": "blog",
+   "dates": [
+    "2027-01-06"
+   ],
+   "bands": [
+    "high"
+   ]
   },
   {
    "title": "목동씨사이트학원, 2028학년도 약술형 논술 설명회 1월 개최",
@@ -925,7 +859,7 @@
    "title": "메이드학원 · 2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
    "url": "https://made.madeedu.co.kr/branches/daechi",
    "key": "https://made.madeedu.co.kr/branches/daechi#2/4,7일 2027학년도 입시 설명회 안내 [주제 : N수 성공을 위한 대입 전략]",
-   "postedAt": "2026-12-29",
+   "postedAt": "2027-01-02",
    "kind": "session",
    "source": "homepage",
    "dates": [

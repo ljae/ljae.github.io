@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+이 글은 비상수학교습소의 등록일자와 위치 등 학원 정보를 안내하는 내용이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

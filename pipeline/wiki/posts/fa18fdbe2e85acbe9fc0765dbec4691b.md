@@ -24,6 +24,7 @@ stale_after:
 <!-- /auto:digest -->
 
 <!-- auto:summary -->
+관할청명과 등록일자, 주변 지도 및 교통정보를 제공하는 내용이다.
 <!-- /auto:summary -->
 
 ## 이 글이 붙은 학원

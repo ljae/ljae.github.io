@@ -632,6 +632,7 @@
 - [3000048112](academies/3000048112.md) — ?
 - [수놀음수능교육센터학원](academies/3000048148.md) — daechi
 - [코리아엔터아카데미학원](academies/3000048167.md) — daechi
+- [이든영어학원](academies/3000048195.md) — banpo
 - [대치투에스에듀학원](academies/3000048230.md) — daechi
 - [애니포스웹툰학원](academies/3000048278.md) — daechi
 - [페리코드럼학원](academies/3000048285.md) — mokdong
